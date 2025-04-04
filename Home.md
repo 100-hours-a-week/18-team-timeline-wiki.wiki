@@ -35,13 +35,13 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| selina.jo(조해인) | 풀스택 | - |
-| zoe.hong(조해인)| 풀스택 | - |
-| ian.ryu(류창현)| 클라우드 | - |
-| eric.hwang(황찬영) | 클라우드 | - |
-| cinnamon.lee(이현정) | 클라우드 | - |
-| james.lee(이찬행) | 인공지능 | - |
-| cole.choi(최유락) | 인공지능 | - |
+| selina | 풀스택 | - |
+| zoe | 풀스택 | - |
+| ian | 클라우드 | - |
+| eric | 클라우드 | - |
+| cinnamon | 클라우드 | - |
+| james | 인공지능 | - |
+| cole | 인공지능 | - |
 
 <br>
 
@@ -73,6 +73,11 @@
 
 ## API 명세서
 - [Google Sheet](#)
+
+<br>
+
+## 논의 사항 문서화
+- [Google Sheet](https://docs.google.com/spreadsheets/d/14ajG1qUVJVdDhGfsLVEvzcfNCx7D6mBCHpbOlg7Obrg/edit?gid=0#gid=0)
 
 <br>
 
