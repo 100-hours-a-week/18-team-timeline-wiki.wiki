@@ -39,7 +39,7 @@
 | zoe | 풀스택 | - |
 | ian | 클라우드 | - |
 | eric | 클라우드 | - |
-| cinamon | 클라우드 | - |
+| cinnamon | 클라우드 | - |
 | james | 인공지능 | - |
 | cole | 인공지능 | - |
 
