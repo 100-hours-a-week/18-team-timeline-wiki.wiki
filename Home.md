@@ -52,7 +52,7 @@
 | Frontend | Vue, Tailwind CSS                      |
 | Backend  | SQL, Uvicorn, Redis                    |
 | AI       | FastAPI, Llama, KoBART, LangChain      |
-| Cloud.   | Docker, AWS                            |
+| Cloud    | Docker, AWS                            |
 
 <br>
 
