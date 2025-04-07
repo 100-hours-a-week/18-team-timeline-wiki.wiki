@@ -55,8 +55,8 @@
 
 | 분류      | 기술 |
 |----------|----------------------------------------|
-| Frontend | Vue, Tailwind CSS                      |
-| Backend  | SQL, Uvicorn, Redis                    |
+| Frontend | React, Vue, Typescript, Zustand, Tailwind CSS|
+| Backend  | Java, Spring Boot, MySQL, JPA, JWT, Redis, Swagger|
 | AI       | FastAPI, Ollama, LangGraph, LangChain      |
 | Cloud    | Docker, AWS                            |
 
