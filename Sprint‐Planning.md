@@ -96,4 +96,4 @@
 | 8        | 23       | ElasticSearch 탐구 및 연동 실험         | 3              | ian.ryu, eric.hwang, cinnamon.lee | 로그 검색 고도화를 위한 오픈서치 시스템 조사 및 PoC 진행               |
 
 
-**플래닝 포인트 합계: 0**
+**플래닝 포인트 합계: 88**
