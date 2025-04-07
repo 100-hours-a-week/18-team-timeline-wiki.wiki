@@ -47,11 +47,12 @@
 
 ## 기술 스택
 
-| 분류 | 기술 |
-|------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| 분류      | 기술 |
+|----------|----------------------------------------|
+| Frontend | Vue, Tailwind CSS                      |
+| Backend  | SQL, Uvicorn, Redis                    |
+| AI       | FastAPI, Llama, KoBART, LangChain      |
+| Cloud.   | Docker, AWS                            |
 
 <br>
 
