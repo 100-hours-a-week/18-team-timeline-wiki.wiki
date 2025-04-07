@@ -126,7 +126,7 @@ deploy |
 <br />
 
 ## ERD
-> ERD 이미지 또는 링크 삽입
+> [ERD_cloud](https://app.diagrams.net/#G1_ShA7ZD2W9PVB5Ufzrb0RiqsFiKmOTEq#%7B%22pageId%22%3A%22l4m6HhqSB6jjyAyGtgIZ%22%7D)
 
 <br />
 
