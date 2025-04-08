@@ -121,10 +121,10 @@
 
 | 스프린트 | 우선 순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
 |----------|-------------|--------|------------------|----------|------|
-| 2 | 2 | 1차 아키텍처 설계 및 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 간단한 형태로 설계할 것이므로 시간 적게 소요 |
-| 2 | 2 | 2차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 2 | 2 | 1차 아키텍처 설계 및 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 간단한 형태로 구현할 것이므로 검토 적을 것으로 예 |
+| 2 | 2 | 2차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | CI/CD, Slack 연동 등 고려하여 검토 |
 | 2 | 3 | 3차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | 부하 분산 포함, 중간 난이도 |
-| 2 | 4 | 4차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 운영 레벨 아키텍처 검토 필요 |
+| 2 | 4 | 4차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 운영 도구 포함 아키텍처 검토 |
 | 3 | 2 | 1차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
 | 3 | 3 | S3 버킷 및 정적 파일 설정 | 1 | eric.hwang | 정책 설정과 퍼블릭 액세스 차단 등 기본 작업만 포함되어 작업량이 적음 |
 | 3 | 3 | Cloudwatch Agent 구축 | 2 | eric.hwang | 에이전트 설치 및 로그 수집 구성 필요, 기본적인 구성이나 연동 테스트 포함 |
@@ -148,7 +148,10 @@
 | 8 | 3 | 4차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
 | 8 | 4 | 부하 분산 설계 및 구축 | 4 | eric.hwang, cinnamon.lee, ian.ryu | ALB 등 부하 분산 설계와 실제 설정이 포함되어 작업량 큼 |
 | 8 | 5 | 보안 취약점 분석 | 2 | eric.hwang | 보안 스캔 및 정책 점검 위주의 단독 작업으로 시간은 중간 수준 |
-| 9 | 2 | Grafana 설정
+| 9 | 2 | Grafana 설정 | 1 | eric.hwang | 기본 시각화 도구 구성만 포함되어 있어 상대적으로 간단함 |
+| 9 | 3 | Prometheus 설정 | 3 | ian.ryu | 메트릭 수집 도구로 서비스 연동까지 포함되어 설정 범위가 큼 |
+| 9 | 4 | 보안 취약점 방어 구축 | 4 | eric.hwang, cinnamon.lee | 그룹 설정, 정책 적용, 테스트 등 포함된 작업으로 시간 소요 큼 |
+| 9 | 5 | Elastic search 도입 검토 | 2 | cinnamon.lee | 로그 탐색을 위한 초기 구조 설계와 검토 중심으로 시간은 보통 수준 |
 
 
 **플래닝 포인트 합계: 88**
