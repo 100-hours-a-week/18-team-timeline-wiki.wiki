@@ -147,3 +147,37 @@
 
 
 **플래닝 포인트 합계: 88**
+
+| 스프린트 | 우선 순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
+|----------|-------------|--------|------------------|----------|------|
+| 2 | 2 | 1차 아키텍처 설계 및 검토 | 3 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 2 | 2 | 2차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 2 | 3 | 3차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 2 | 4 | 4차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 3 | 2 | 1차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 3 | 3 | S3 버킷 및 정적 파일 설정 | 1 | eric.hwang | |
+| 3 | 3 | Cloudwatch Agent 구축 | 2 | eric.hwang | |
+| 3 | 3 | DNS 설정 | 1 | ian.ryu | |
+| 4 | 2 | ECS 초기 구성 | 3 | cinnamon.lee, ian.ryu | |
+| 4 | 3 | v1 주요 기능 클라우드로 전환 작업 | 6 | eric.hwang, ian.ryu | |
+| 4 | 4 | RDS 인스턴스 구성 | 3 | cinnamon.lee | |
+| 5 | 2 | 2차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 5 | 2 | 2차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 5 | 5 | Terraform 기반 인프라화 | 4 | eric.hwang, ian.ryu | |
+| 5 | 6 | CI/CD 기초 구성 | 3 | cinnamon.lee | |
+| 6 | 2 | v2 기능 클라우드 전환 작업 | 4 | ian.ryu, eric.hwang | |
+| 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | |
+| 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | |
+| 7 | 2 | 3차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 7 | 3 | 3차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 7 | 4 | 컨테이너 오케스트레이션 환경 전환 | 3 | ian.ryu | |
+| 7 | 5 | 상태 기반 헬스 모니터링 체계 전환 | 2 | cinnamon.lee, eric.hwang | |
+| 7 | 6 | 헬스 모니터링 기반 Auto Healing 구성 | 2 | cinnamon.lee, eric.hwang | |
+| 8 | 2 | 4차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 8 | 3 | 4차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 8 | 4 | 부하 분산 설계 및 구축 | 4 | eric.hwang, cinnamon.lee, ian.ryu | |
+| 8 | 5 | 보안 취약점 분석 | 2 | eric.hwang | |
+| 9 | 2 | Grafana 설정 | 1 | eric.hwang | |
+| 9 | 3 | Prometheus 설정 | 3 | ian.ryu | |
+| 9 | 4 | 보안 취약점 방어 구축 | 4 | eric.hwang, cinnamon.lee | |
+| 9 | 5 | Elastic search 도입 검토 | 2 | cinnamon.lee | |
