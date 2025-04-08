@@ -133,19 +133,19 @@
 | 3 | 2 | ECS 초기 구성 | 3 | cinnamon.lee, ian.ryu | 초기 환경 설정과 태스크 정의가 포함되어 있으며, 인프라 연동도 일부 요구됨 |
 | 4 | 3 | v1 주요 기능 클라우드로 전환 작업 | 6 | eric.hwang, ian.ryu | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
 | 4 | 4 | RDS 인스턴스 구성 | 3 | cinnamon.lee | 보안 그룹, 서브넷 그룹 등 포함되며 연동 테스트도 필요함 |
-| 5 | 2 | 2차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 5 | 2 | 2차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 설계 단계에서 완성도에 따라 난이도가 갈릴 것으로 보임 |
 | 5 | 2 | 2차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
 | 5 | 5 | Terraform 기반 인프라화 | 4 | eric.hwang, ian.ryu | 모듈 구조 설계, 초기 적용, 검증까지 포함되어 있어 시간이 많이 소요됨 |
 | 5 | 6 | CI/CD 기초 구성 | 3 | cinnamon.lee | 코드 배포 자동화를 위한 파이프라인 기본 구성으로 비교적 단독 진행 가능 |
 | 6 | 2 | v2 기능 클라우드 전환 작업 | 4 | ian.ryu, eric.hwang | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
 | 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | 여러 파이프라인을 통합하고 연동 구조까지 잡아야 하므로 검토와 테스트 범위가 큼 |
 | 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | 연동 방식 조사 중심이므로 구현보다는 정보 수집 및 정리가 주 목적 |
-| 7 | 2 | 3차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 7 | 2 | 3차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 설계 단계에서 완성도에 따라 난이도가 갈릴 것으로 보임 |
 | 7 | 3 | 3차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
 | 7 | 4 | 컨테이너 오케스트레이션 환경 전환 | 3 | ian.ryu | ECS에서 EKS로 전환 시 고려사항 많고 설정 변경도 많아 비교적 복잡함 |
 | 7 | 5 | 상태 기반 헬스 모니터링 체계 전환 | 2 | cinnamon.lee, eric.hwang | 단순 로그 수집을 넘어 상태 기반 감지 기능을 새로 구성해야 함 |
 | 7 | 6 | 헬스 모니터링 기반 Auto Healing 구성 | 2 | cinnamon.lee, eric.hwang | 모니터링 시스템과 연계한 복구 자동화 설정으로 연동 요소가 있음 |
-| 8 | 2 | 4차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 8 | 2 | 4차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 설계 단계에서 완성도에 따라 난이도가 갈릴 것으로 보임 |
 | 8 | 3 | 4차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
 | 8 | 4 | 부하 분산 설계 및 구축 | 4 | eric.hwang, cinnamon.lee, ian.ryu | ALB 등 부하 분산 설계와 실제 설정이 포함되어 작업량 큼 |
 | 8 | 5 | 보안 취약점 분석 | 2 | eric.hwang | 보안 스캔 및 정책 점검 위주의 단독 작업으로 시간은 중간 수준 |
