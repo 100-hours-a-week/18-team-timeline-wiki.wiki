@@ -119,65 +119,36 @@
 
 ## 스프린트 플래닝 포커 카드 (클라우드)
 
-| 스프린트 | 우선순위 | 업무명                          | 플래닝 포인트 | 담당자                           | 이유                                                                 |
-|----------|----------|----------------------------------|----------------|----------------------------------|----------------------------------------------------------------------|
-| 2        | 1        | 1차 아키텍처 설계 및 검토           | 5              | eric.hwang, cinnamon.lee, ian.ryu | 작성된 기능 설계서 및 타팀 설계와 연동하여 여러 사항 검토해야하므로 난이도 높음         |
-| 5        | 2        | 2차 아키텍처 설계 및 검토           | 5              | eric.hwang, cinnamon.lee, ian.ryu | 로그 시스템, Slack 연동 및 CI/CD 파이프라인에 대한 실현 가능성 포함한 검토 필요     |
-| 5        | 3        | 3차 아키텍처 설계 및 검토           | 5              | eric.hwang, cinnamon.lee, ian.ryu | EKS 및 IaC 실현 가능성을 포함한 검토 진행 필요                          |
-| 5        | 4        | 4차 아키텍처 설계 및 검토           | 5              | eric.hwang, cinnamon.lee, ian.ryu | Grafana, Prometheus, 부하분산 등 운영 레벨 아키텍처 검토 필요           |
-| 3        | 5        | 1차 VPC 구축 및 검토               | 4              | ian.ryu, eric.hwang, cinnamon.lee | 인프라 기초 구성으로 정확하고 신중한 설계 필요                          |
-| 4        | 6        | 2차 VPC 구축 및 검토               | 4              | ian.ryueric.hwang, cinnamon.lee | 아키텍처 기반 네트워크 안정성 확보를 위한 후속 작업                     |
-| 5        | 7        | 3차 VPC 구축 및 검토               | 4              | ian.ryu, eric.hwang, cinnamon.lee | 실제 운영 흐름과 리소스 배치를 고려한 세밀한 재검토 필요                 |
-| 6        | 8        | 4차 VPC 구축 검토                  | 4              | ian.ryu, eric.hwang, cinnamon.lee | 부하 테스트 대응과 향후 확장 고려한 검토 필요                          |
-| 5        | 9        | Terraform 초기 설정                | 4              | ian.ryu, eric.hwang, cinnamon.lee | IaC 적용을 위한 중요 초기 환경 구성                                   |
-| 5        | 10       | ECS 초기 구축                      | 2              | cinnamon.lee                      | 컨테이너 오케스트레이션 도입 초기 설정 및 테스트 단계                    |
-| 5        | 11       | EKS 환경 구축                       | 4              | ian.ryu                           | ECS → EKS 전환을 위한 클러스터 구성 및 적용 작업                        |
-| 3        | 12       | S3 버킷 및 정적 파일 설정            | 3              | eric.hwang                        | 정적 리소스 배포 환경 구성 및 접근 정책 설정 필요                        |
-| 4        | 13       | CloudFront 설정                     | 2              | eric.hwang                        | S3 연동 및 CDN 구성으로 퍼포먼스 향상 및 HTTPS 적용                    |
-| 5        | 14       | CI/CD 구축                          | 5              | cinnamon.lee                      | 배포 자동화를 위한 전체 파이프라인 설계 및 구현                         |
-| 6        | 15       | Grafana 설정                         | 3              | cinnamon.lee, eric.hwang          | 대시보드 기반 메트릭 시각화 환경 구축                                 |
-| 6        | 16       | Prometheus 설정                     | 2              | ian.ryu, eric.hwang               | 메트릭 수집 시스템 구성 및 서비스 연동                                 |
-| 4        | 17       | RDS 인스턴스 구성                    | 3              | cinnamon.lee                      | 데이터베이스 생성 및 보안 그룹, 엔드포인트 연동 설정 필요                 |
-| 5        | 18       | DNS 설정                             | 2              | ian.ryu                           | 서비스 도메인 연결 및 라우팅 설정                                     |
-| 5        | 19       | Slack 연동                           | 2              | ian.ryu                           | 알림 채널 연동을 통한 운영 자동화 및 모니터링 용이성 확보                |
-| 6        | 20       | 보안 취약점 분석 및 방어 구축           | 3              | eric.hwang                        | 취약점 점검 및 보안 모듈 적용, 보안 그룹 설정 포함                      |
-| 7        | 21       | 부하분산 전략 세우기                  | 4              | ian.ryu, eric.hwang, cinnamon.lee | 안정적 서비스 제공을 위한 로드밸런싱 구조 설계                          |
-| 7        | 22       | Jira 연동                            | 2              | ian.ryu, eric.hwang, cinnamon.lee | 이슈 관리 툴 연동으로 협업 효율성 향상                                 |
-| 8        | 23       | ElasticSearch 탐구 및 연동 실험         | 3              | ian.ryu, eric.hwang, cinnamon.lee | 로그 검색 고도화를 위한 오픈서치 시스템 조사 및 PoC 진행               |
+| 스프린트 | 우선 순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
+|----------|-------------|--------|------------------|----------|------|
+| 2 | 2 | 1차 아키텍처 설계 및 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 간단한 형태로 설계할 것이므로 시간 적게 소요 |
+| 2 | 2 | 2차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 2 | 3 | 3차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | 부하 분산 포함, 중간 난이도 |
+| 2 | 4 | 4차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 운영 레벨 아키텍처 검토 필요 |
+| 3 | 2 | 1차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
+| 3 | 3 | S3 버킷 및 정적 파일 설정 | 1 | eric.hwang | 정책 설정과 퍼블릭 액세스 차단 등 기본 작업만 포함되어 작업량이 적음 |
+| 3 | 3 | Cloudwatch Agent 구축 | 2 | eric.hwang | 에이전트 설치 및 로그 수집 구성 필요, 기본적인 구성이나 연동 테스트 포함 |
+| 3 | 3 | DNS 설정 | 1 | ian.ryu | 기본 네임서버 연결만 설정하면 되어 빠르게 처리 가능 |
+| 3 | 2 | ECS 초기 구성 | 3 | cinnamon.lee, ian.ryu | 초기 환경 설정과 태스크 정의가 포함되어 있으며, 인프라 연동도 일부 요구됨 |
+| 4 | 3 | v1 주요 기능 클라우드로 전환 작업 | 6 | eric.hwang, ian.ryu | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
+| 4 | 4 | RDS 인스턴스 구성 | 3 | cinnamon.lee | 보안 그룹, 서브넷 그룹 등 포함되며 연동 테스트도 필요함 |
+| 5 | 2 | 2차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 5 | 2 | 2차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
+| 5 | 5 | Terraform 기반 인프라화 | 4 | eric.hwang, ian.ryu | 모듈 구조 설계, 초기 적용, 검증까지 포함되어 있어 시간이 많이 소요됨 |
+| 5 | 6 | CI/CD 기초 구성 | 3 | cinnamon.lee | 코드 배포 자동화를 위한 파이프라인 기본 구성으로 비교적 단독 진행 가능 |
+| 6 | 2 | v2 기능 클라우드 전환 작업 | 4 | ian.ryu, eric.hwang | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
+| 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | 여러 파이프라인을 통합하고 연동 구조까지 잡아야 하므로 검토와 테스트 범위가 큼 |
+| 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | 연동 방식 조사 중심이므로 구현보다는 정보 수집 및 정리가 주 목적 |
+| 7 | 2 | 3차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 7 | 3 | 3차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
+| 7 | 4 | 컨테이너 오케스트레이션 환경 전환 | 3 | ian.ryu | ECS에서 EKS로 전환 시 고려사항 많고 설정 변경도 많아 비교적 복잡함 |
+| 7 | 5 | 상태 기반 헬스 모니터링 체계 전환 | 2 | cinnamon.lee, eric.hwang | 단순 로그 수집을 넘어 상태 기반 감지 기능을 새로 구성해야 함 |
+| 7 | 6 | 헬스 모니터링 기반 Auto Healing 구성 | 2 | cinnamon.lee, eric.hwang | 모니터링 시스템과 연계한 복구 자동화 설정으로 연동 요소가 있음 |
+| 8 | 2 | 4차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 타 서비스 및 툴과 연동을 포함한 구조 설계로 검토 범위가 넓음 |
+| 8 | 3 | 4차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
+| 8 | 4 | 부하 분산 설계 및 구축 | 4 | eric.hwang, cinnamon.lee, ian.ryu | ALB 등 부하 분산 설계와 실제 설정이 포함되어 작업량 큼 |
+| 8 | 5 | 보안 취약점 분석 | 2 | eric.hwang | 보안 스캔 및 정책 점검 위주의 단독 작업으로 시간은 중간 수준 |
+| 9 | 2 | Grafana 설정
 
 
 **플래닝 포인트 합계: 88**
-
-| 스프린트 | 우선 순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
-|----------|-------------|--------|------------------|----------|------|
-| 2 | 2 | 1차 아키텍처 설계 및 검토 | 3 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 2 | 2 | 2차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 2 | 3 | 3차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 2 | 4 | 4차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 3 | 2 | 1차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 3 | 3 | S3 버킷 및 정적 파일 설정 | 1 | eric.hwang | |
-| 3 | 3 | Cloudwatch Agent 구축 | 2 | eric.hwang | |
-| 3 | 3 | DNS 설정 | 1 | ian.ryu | |
-| 4 | 2 | ECS 초기 구성 | 3 | cinnamon.lee, ian.ryu | |
-| 4 | 3 | v1 주요 기능 클라우드로 전환 작업 | 6 | eric.hwang, ian.ryu | |
-| 4 | 4 | RDS 인스턴스 구성 | 3 | cinnamon.lee | |
-| 5 | 2 | 2차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 5 | 2 | 2차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 5 | 5 | Terraform 기반 인프라화 | 4 | eric.hwang, ian.ryu | |
-| 5 | 6 | CI/CD 기초 구성 | 3 | cinnamon.lee | |
-| 6 | 2 | v2 기능 클라우드 전환 작업 | 4 | ian.ryu, eric.hwang | |
-| 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | |
-| 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | |
-| 7 | 2 | 3차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 7 | 3 | 3차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 7 | 4 | 컨테이너 오케스트레이션 환경 전환 | 3 | ian.ryu | |
-| 7 | 5 | 상태 기반 헬스 모니터링 체계 전환 | 2 | cinnamon.lee, eric.hwang | |
-| 7 | 6 | 헬스 모니터링 기반 Auto Healing 구성 | 2 | cinnamon.lee, eric.hwang | |
-| 8 | 2 | 4차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 8 | 3 | 4차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 8 | 4 | 부하 분산 설계 및 구축 | 4 | eric.hwang, cinnamon.lee, ian.ryu | |
-| 8 | 5 | 보안 취약점 분석 | 2 | eric.hwang | |
-| 9 | 2 | Grafana 설정 | 1 | eric.hwang | |
-| 9 | 3 | Prometheus 설정 | 3 | ian.ryu | |
-| 9 | 4 | 보안 취약점 방어 구축 | 4 | eric.hwang, cinnamon.lee | |
-| 9 | 5 | Elastic search 도입 검토 | 2 | cinnamon.lee | |
