@@ -57,6 +57,10 @@
 1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
 2. [API 인증 방법 및 흐름]
 3. [에러 목록 및 처리]
+- 400 Bad request: 백엔드 쪽에서의 입력이 잘못된 형식일 경우 반환
+- 404 Not found: 연관 뉴스가 없는 경우 / 검색어가 필터링된 경우 반환
+- 429 Too many requests: API Rate limit 정책에 의해, 재시도 시간 반환
+- 500 Internal server error: 인공지능 서버에 에러가 발생한 경우 반환
 
 <br />
 
