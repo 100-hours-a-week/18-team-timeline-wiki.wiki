@@ -32,9 +32,9 @@
 <br />
 
 ## 데이터 수집 및 전처리
-- [1. SearchAPI.io]
-- [2. Youtube API]
-- [3. 기타]
+- [SearchAPI.io](https://www.searchapi.io/)
+- [Youtube API](링크)
+- [기타]
 
 <br />
 
