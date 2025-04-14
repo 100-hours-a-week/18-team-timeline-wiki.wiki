@@ -41,7 +41,9 @@
 ## 모델
 - [1. KoBART]
 - [2. KoGPT]
-- [3. 기타]
+- [3. llama3.1]
+- [4. eeve-Korean]
+- [5. Kullm]
 
 <br />
 
