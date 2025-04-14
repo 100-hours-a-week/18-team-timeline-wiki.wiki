@@ -32,7 +32,7 @@
 <br />
 
 ## 데이터 수집 및 전처리
-- [SearchAPI.io](https://www.searchapi.io/)
+- [1. SearchAPI.io](https://www.searchapi.io/)
 - [2. Youtube data API v3](https://developers.google.com/youtube/v3?hl=ko)
 - [3. Kakao api](https://developers.kakao.com/)
 - [4. Webbaseloader by Wikipedia(HuggingFace api)](https://python.langchain.com/docs/integrations/document_loaders/wikipedia/)
