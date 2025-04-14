@@ -62,7 +62,7 @@
 - 400 Bad request: 백엔드 쪽에서의 입력이 잘못된 형식일 경우 반환
 - 404 Not found: 연관 뉴스가 없는 경우 / 검색어가 필터링된 경우 반환
 - 429 Too many requests: API Rate limit 정책에 의해, 재시도 시간 반환
-- 500 Internal server error: 인공지능 서버에 에러가 발생한 경우 반환
+- 500 Internal server error: 인공지능 서버에 에러가 발생한 경우 반환(타임아웃, 재생성 limit)
 
 <br />
 
