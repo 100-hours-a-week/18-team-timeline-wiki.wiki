@@ -54,7 +54,7 @@
 <br />
 
 ## API
-1. [API 입출력 규격]
+1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
 2. [API 인증 방법 및 흐름]
 3. [에러 목록 및 처리]
 
