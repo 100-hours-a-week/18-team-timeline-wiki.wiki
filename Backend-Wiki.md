@@ -132,7 +132,7 @@ deploy |
 
 [18조 ERDCloud 바로가기](https://www.erdcloud.com/d/XXy5H4nRssFLLNprk)
 
-⬇️ 테이블 정의서
+⬇️ 테이블 정의서<br />
 [18조 노션 페이지 바로가기](https://incongruous-soil-3de.notion.site/18-_ERD-1d561094f68980fc9f26f4b8098e844d?pvs=4)
 
 
