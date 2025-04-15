@@ -128,7 +128,7 @@ deploy |
 <br />
 
 ## ERD
-![Image](https://github.com/user-attachments/assets/9f26ad1c-bd36-4c97-891c-d0fea7d0c86c)
+![Image](https://github.com/user-attachments/assets/6371f57e-d37e-461d-9ea4-5020606e7562)
 
 ERD ⬇️<br />
 [18조 ERDCloud 바로가기](https://www.erdcloud.com/d/XXy5H4nRssFLLNprk)<br />
