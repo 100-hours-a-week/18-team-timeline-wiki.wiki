@@ -37,6 +37,15 @@
 - [3. Kakao api](https://developers.kakao.com/)
 - [4. Webbaseloader by Wikipedia(HuggingFace api)](https://python.langchain.com/docs/integrations/document_loaders/wikipedia/)
 
+| 수집방법                | 장점                | 단점                      |
+|----------------------|--------------------|---------------------------|
+| Serper               | 기능적으로 완벽        | 첫 2500토큰이 끝, 시한부 서비스 |
+| SearchAPI            | 기능적으로 무난        | 1달에 100토큰               |
+| SerpAPI              | 기능적으로 무난        | 1달에 100토큰               |
+| Google Custom Search | 1일에 100토큰        | 검색의 질이 매우 낮음          |
+| Kakao API            | 무제한 사용           | 뉴스만 필터링하기 쉽지 않음     |
+| Naver API            | 무제한 사용           | 뉴스만 필터링하기 쉽지 않음     |
+| 직접 스크래핑           | 무료, 정보의 질도 괜찮음 | 속도가 매우 느림              |
 
 <br />
 
