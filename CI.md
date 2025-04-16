@@ -113,7 +113,62 @@ main | push | 최종 빌드 확인 또는 배포 트리거 (필요 시 sanity ch
 </li>
 </ul>
 <h2>GitHub Actions 설정 예시</h2>
-<h3>Job 내 조건 분기 예시</h3>
+<pre><code class="language-yaml">ame: CI Pipeline
+
+on:
+  push:
+    branches:
+      - develop
+      - release/**
+      - main
+  pull_request:
+    branches:
+      - develop
+      - release/**
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/release/stage'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Start MySQL
+        run: sudo systemctl start mysql
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Frontend Test
+        run: npm run test
+
+      - name: Backend Test
+        run: ./gradlew test
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build backend
+        run: ./gradlew build
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-result
+          path: build/
+</code></pre>
 <h2>결론</h2>
 <p>이번 CI 파이프라인 설계는 GitHub Actions를 기반으로 브랜치 전략과 테스트 단계를 유기적으로 연결하는 방식으로 구성되었다. 개발 초기 단계인 <code inline="">develop</code>에서는 정적 분석 중심의 빠른 피드백을 제공하고, <code inline="">release</code> 브랜치에서는 운영 직전의 stage 환경으로서 전면적인 테스트(E2E, 통합, 빌드 등)를 수행하여 품질을 철저히 검증한다. 최종적으로 <code inline="">main</code> 브랜치는 모든 검증을 통과한 코드만이 병합되어 실제 배포가 이루어지도록 설계되어 있어, 전체 개발 주기 내내 품질을 보장할 수 있는 구조를 갖춘다.</p>
 <p>GitHub Actions는 GitHub 저장소 내 이벤트 기반 자동화에 강점을 가지고 있으며, 브랜치 전략별로 다양한 테스트 조건을 유연하게 설정할 수 있어 CI 설계의 효율성과 일관성을 동시에 확보할 수 있다. 이를 통해 코드 품질 저하를 사전에 방지하고, 기능 단위로 안정적인 배포 흐름을 유지하는 것이 가능하다. 본 파이프라인은 단순 자동화를 넘어 팀 개발 문화에 실질적인 안정성과 속도를 더하는 핵심 도구로 기능하게 될 것이다.</p></body></html>
