@@ -6,10 +6,10 @@
 ---
 
 ## Wiki
-- Frontend Wiki
-- Backend Wiki
-- AI Wiki
-- Cloud Wiki
+- [Frontend Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Frontend-Wiki)
+- [Backend Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Backend-Wiki)
+- [AI Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/AI-Wiki)
+- [Cloud Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud-Wiki)
 
 ---
 
