@@ -101,4 +101,6 @@ timeline = make_timeline(content)
 ...
 </pre>
 
+![module_img](https://github.com/100-hours-a-week/18-team-timeline-ai/blob/main/img/module.png?raw=true)
+
 <br />
