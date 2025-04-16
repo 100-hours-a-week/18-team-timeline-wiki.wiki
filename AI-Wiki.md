@@ -86,48 +86,16 @@
 
 <br />
 
-## 아키텍처 모듈화
-**왜 필요한가?**
-- 기능이 추가되고, 고도화되어도 유지보수를 편하게 하기 위해서
-- 기능마다 모듈을 분리하여, 하나의 모듈은 하나의 역할에만 집중, 개발하기가 편해진다
+## [아키텍처 모듈화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
+**전체 흐름**
 
-**현황 및 이슈**
-- API별 스크래핑 함수가 준비 완료됨
-- 요약 모듈 및 타임라인 모듈은 최적화가 필요
+유저 검색 → 백엔드 → (AI API 서버) → 백엔드 → 유저
 
-**향후 방향**
-- 여러 스크래핑 함수를 번갈아 가며 호출하는 중앙 스크래핑 모듈 개발 필요
-- 요약 Langauge model의 시간 단축, 모델 확정 필요
+---
 
-<pre>
-get_news(query, API_KEY):
-    검색어 query를 받아, 뉴스 링크를 반환
-</pre>
-
-<pre>
-summarize(news_list):
-    뉴스 링크들을 받아, 요약본 리스트를 반환
-</pre>
-
-<pre>
-make_timeline(content):
-    요약본 리스트를 받아, 추가로 일정 단위기간으로 묶어 추가 요약
-    타임라인 리스트를 반환한다
-</pre>
-
-<pre>
-@app.get(”/timeline”)
-API_KEY_LIST = […]
-API_USAGE_CNT = [0, 0, 0, …]
-# API Token이 남은 API만 사용
-
-links = get_news(…)
-content = summarize(links)
-timeline = make_timeline(content)
-
-...
-</pre>
-
-![module_img](https://github.com/100-hours-a-week/18-team-timeline-ai/blob/main/img/module.png?raw=true)
+**AI API 서버 내 모듈**
+- Scraper
+- Summarizer
+- Timeliner
 
 <br />
