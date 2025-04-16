@@ -8,9 +8,9 @@
 ## 목차
 > - [개발 일정](#개발-일정)
 > - [데이터 수집 및 전처리](#데이터-수집-및-전처리)
+> - [API 설계](#API-설계)
 > - [모델](#모델)
 > - [모델 성능 최적화](#모델-성능-최적화)
-> - [API 설계](#API-설계)
 > - [아키텍처 모듈화](#아키텍처-모듈화)
 
 <br />
@@ -46,15 +46,6 @@
 
 <br />
 
-## [모델](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8)
-- [1. KoBART]
-- [2. KoGPT]
-- [3. llama3.1]
-- [4. eeve-Korean]
-- [5. Kullm]
-
-<br />
-
 ## API 설계
 1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
 2. API 인증 방법 및 흐름
@@ -71,7 +62,28 @@
 
 <br />
 
+## [모델](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8)
+- [1. KoBART]
+- [2. KoGPT]
+- [3. llama3.1]
+- [4. eeve-Korean]
+- [5. Kullm]
+
+<br />
+
 ## 아키텍처 모듈화
+**왜 필요한가?**
+- 기능이 추가되고, 고도화되어도 유지보수를 편하게 하기 위해서
+- 기능마다 모듈을 분리하여, 하나의 모듈은 하나의 역할에만 집중, 개발하기가 편해진다
+
+**현황 및 이슈**
+- API별 스크래핑 함수가 준비 완료됨
+- 요약 모듈 및 타임라인 모듈은 최적화가 필요
+
+**향후 방향**
+- 여러 스크래핑 함수를 번갈아 가며 호출하는 중앙 스크래핑 모듈 개발 필요
+- 요약 Langauge model의 시간 단축, 모델 확정 필요
+
 <pre>
 get_news(query, API_KEY):
     검색어 query를 받아, 뉴스 링크를 반환
