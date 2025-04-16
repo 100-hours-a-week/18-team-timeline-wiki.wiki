@@ -55,13 +55,6 @@
 
 <br />
 
-## 모델 성능 최적화
-1. [성능 평가 기준]
-2. [모델 간의 성능 비교]
-3. [모델 경량화나 속도 개선 전략 등]
-
-<br />
-
 ## API 설계
 1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
 2. API 인증 방법 및 흐름
@@ -71,6 +64,10 @@
 - 404 Not found: 연관 뉴스가 없는 경우 / 검색어가 필터링된 경우 반환
 - 429 Too many requests: API Rate limit 정책에 의해, 재시도 시간 반환
 - 500 Internal server error: 인공지능 서버에 에러가 발생한 경우 반환(타임아웃, 재생성 limit)
+## 모델 성능 최적화
+1. [성능 평가 기준]
+2. [모델 간의 성능 비교]
+3. [모델 경량화나 속도 개선 전략 등]
 
 <br />
 
