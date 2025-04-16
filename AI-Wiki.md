@@ -64,7 +64,7 @@
 - 404 Not found: 연관 뉴스가 없는 경우 / 검색어가 필터링된 경우 반환
 - 429 Too many requests: API Rate limit 정책에 의해, 재시도 시간 반환
 - 500 Internal server error: 인공지능 서버에 에러가 발생한 경우 반환(타임아웃, 재생성 limit)
-## 모델 성능 최적화
+## [모델 성능 최적화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 1. [성능 평가 기준]
 2. [모델 간의 성능 비교]
 3. [모델 경량화나 속도 개선 전략 등]
