@@ -22,5 +22,5 @@
 ---
 
 ## Review
-- Review
-- Retrospective
+- [Review](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Review)
+- [Retrospective](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Retrospective)
