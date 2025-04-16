@@ -36,7 +36,7 @@
 - 배포 절차 설명서
 - 도입 배경 및 한계 분석
 - 추가 자료(선택)
-### 2. CI(지속적 통합) 파이프라인 구축 설계
+### [2. CI(지속적 통합) 파이프라인 구축 설계](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud%EC%84%A4%EA%B3%84-2%EB%8B%A8%EA%B3%84:-CI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84)
 1. CI 도구 선택 및 필요성
 2. CI 파이프라인 설계
 3. 파이프라인 구성 명세
