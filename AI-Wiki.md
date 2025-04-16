@@ -10,8 +10,8 @@
 > - [데이터 수집 및 전처리](#데이터-수집-및-전처리)
 > - [모델](#모델)
 > - [모델 성능 최적화](#모델-성능-최적화)
-> - [API](#API)
-> - [트러블 슈팅](#트러블-슈팅)
+> - [API](#API-설계)
+> - [아키텍처 모듈화](#아키텍처-모듈화)
 
 <br />
 
@@ -62,7 +62,7 @@
 
 <br />
 
-## API
+## API 설계
 1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
 2. API 인증 방법 및 흐름
 - HTTP X-API-KEY를 활용
@@ -74,7 +74,34 @@
 
 <br />
 
-## 트러블 슈팅
-- [1. 트러블 슈팅 제목](링크)
+## 아키텍처 모듈화
+<pre>
+get_news(query, API_KEY):
+    검색어 query를 받아, 뉴스 링크를 반환
+</pre>
+
+<pre>
+summarize(news_list):
+    뉴스 링크들을 받아, 요약본 리스트를 반환
+</pre>
+
+<pre>
+make_timeline(content):
+    요약본 리스트를 받아, 추가로 일정 단위기간으로 묶어 추가 요약
+    타임라인 리스트를 반환한다
+</pre>
+
+<pre>
+@app.get(”/timeline”)
+API_KEY_LIST = […]
+API_USAGE_CNT = [0, 0, 0, …]
+# API Token이 남은 API만 사용
+
+links = get_news(…)
+content = summarize(links)
+timeline = make_timeline(content)
+
+...
+</pre>
 
 <br />
