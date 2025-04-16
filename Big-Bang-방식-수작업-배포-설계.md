@@ -11,7 +11,7 @@
 |------|------|
 | 서비스 상황 | - 초기 MVP 단계로 기능이 단순함<br>- 빠른 피드백 확보와 기능 검증 목적 |
 | 인프라 구조 | 하나의 EC2 인스턴스에 FE(React), BE(Spring Boot), DB(MySQL) 구성 |
-| 기술 스택 | AWS EC2, GitHub Actions 일부 사용 (CI 미도입) |
+| 기술 스택 | AWS EC2, GitHub 사용 (CI 미도입) |
 | 배포 자동화 수준 | 대부분 수작업(SCP, SSH 방식) |
 
 ✅ **결론**:  
