@@ -172,3 +172,55 @@ jobs:
 <h2>결론</h2>
 <p>이번 CI 파이프라인 설계는 GitHub Actions를 기반으로 브랜치 전략과 테스트 단계를 유기적으로 연결하는 방식으로 구성되었다. 개발 초기 단계인 <code inline="">develop</code>에서는 정적 분석 중심의 빠른 피드백을 제공하고, <code inline="">release</code> 브랜치에서는 운영 직전의 stage 환경으로서 전면적인 테스트(E2E, 통합, 빌드 등)를 수행하여 품질을 철저히 검증한다. 최종적으로 <code inline="">main</code> 브랜치는 모든 검증을 통과한 코드만이 병합되어 실제 배포가 이루어지도록 설계되어 있어, 전체 개발 주기 내내 품질을 보장할 수 있는 구조를 갖춘다.</p>
 <p>GitHub Actions는 GitHub 저장소 내 이벤트 기반 자동화에 강점을 가지고 있으며, 브랜치 전략별로 다양한 테스트 조건을 유연하게 설정할 수 있어 CI 설계의 효율성과 일관성을 동시에 확보할 수 있다. 이를 통해 코드 품질 저하를 사전에 방지하고, 기능 단위로 안정적인 배포 흐름을 유지하는 것이 가능하다. 본 파이프라인은 단순 자동화를 넘어 팀 개발 문화에 실질적인 안정성과 속도를 더하는 핵심 도구로 기능하게 될 것이다.</p></body></html>
+
+
+<html><head></head><body><h1>3. 파이프라인 구성 명세</h1>
+<p>이번 프로젝트는 <strong>GitHub Actions</strong>를 활용해 CI 파이프라인을 구성하였다. 모든 설정은 <code inline="">.github/workflows</code> 디렉토리 하위에 YAML 파일로 정의되어 있으며, 브랜치 전략과 연동된 다단계 워크플로우 구조를 갖는다. 각 브랜치에 따라 실행 단계와 도구가 유동적으로 설정되어 있으며, 빌드 성공 여부, 테스트 커버리지, 알림 연계 등 다양한 품질 확보 장치가 함께 포함되어 있다.</p>
+<h2>1) 주요 구성 파일: <code inline="">.github/workflows/ci.yml</code></h2>
+<pre><code class="language-yaml">name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - develop
+      - release/**
+      - main
+  pull_request:
+    branches:
+      - develop
+      - release/**
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup MySQL (for integration test)
+        run: sudo systemctl start mysql
+</code></pre>
+<h2>2) 단계별 구조 및 사용 도구</h2>
+
+단계 | 설명 | 사용 도구 / 명령어
+-- | -- | --
+정적 분석 | 코드 스타일 및 타입 검사 | npm run lint, tsc --noEmit, Checkstyle
+단위 테스트 | 유닛 레벨 테스트 자동화 | npm test, ./gradlew test
+통합 테스트 | DB, 서비스, API 흐름 테스트 | @SpringBootTest, MySQL 연결 테스트 포함
+E2E 테스트 | 사용자 시나리오 전반 검증 | Cypress (npx cypress run)
+빌드 테스트 | 실제 배포 가능 여부 확인 | npm run build, ./gradlew build
+산출물 저장 | 빌드 결과를 다음 단계에서 활용 | actions/upload-artifact, ghcr, S3
+배포 트리거 (main) | 운영 반영을 위한 배포 | 추후 CD 파이프라인에서 정의
+
+</body></html>
