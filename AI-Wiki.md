@@ -32,17 +32,15 @@
 <br />
 
 ## 데이터 수집 및 전처리
-- [1. SearchAPI.io](https://www.searchapi.io/)
-- [2. Youtube data API v3](https://developers.google.com/youtube/v3?hl=ko)
-- [3. Kakao api](https://developers.kakao.com/)
-- [4. Webbaseloader by Wikipedia(HuggingFace api)](https://python.langchain.com/docs/integrations/document_loaders/wikipedia/)
+- [1. Youtube data API v3](https://developers.google.com/youtube/v3?hl=ko)
+- [2. Webbaseloader by Wikipedia(HuggingFace api)](https://python.langchain.com/docs/integrations/document_loaders/wikipedia/)
 
 | 수집방법                | 장점                | 단점                      |
 |----------------------|--------------------|---------------------------|
 | [Serper](https://serper.dev/)    | 기능적으로 완벽        | 첫 2500토큰이 끝, 시한부 서비스 |
 | [SearchAPI](https://searchapi.io/)            | 기능적으로 무난        | 1달에 100토큰               |
 | [SerpAPI](https://serpapi.com/)              | 기능적으로 무난        | 1달에 100토큰               |
-| [Google Custom Search](https://developers.google.com/custom-search/v1/introduction?hl=ko) | 1일에 100토큰        | 검색의 질이 매우 낮음          |
+| [Google Custom Search](https://developers.google.com/custom-search/v1/introduction?hl=ko) | 1일에 100토큰  | 검색의 질이 매우 낮음    |
 | [Kakao API](https://developers.kakao.com/)            | 무제한 사용           | 뉴스만 필터링하기 쉽지 않음     |
 | 직접 스크래핑           | 무료, 정보의 질도 괜찮음 | 속도가 매우 느림              |
 
