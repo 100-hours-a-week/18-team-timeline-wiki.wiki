@@ -8,7 +8,7 @@
 ## 목차
 > - [개발 일정](#개발-일정)
 > - [설계 단계](#설계-단계)
->   - [1. 수작업 배포 설계](./Cloud Wiki/bigbang-manual-deploy.md)
+>   - [1. 수작업 배포 설계](./bigbang-manual-deploy.md)
 >   - [2. CI 파이프라인 설계](./ci-pipeline-design.md)
 >   - [3. CD 파이프라인 설계](./cd-pipeline-design.md)
 
