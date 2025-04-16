@@ -5,7 +5,7 @@
 
 ---
 ## 수작업 배포 아키텍처 다이어그램
-![image]()
+![image](https://github.com/100-hours-a-week/18-team-timeline-wiki/blob/main/Bigbang_cloud_architecture.png)
 ---
 ## 도입 배경
 
