@@ -11,10 +11,10 @@
 
 ## CD 설계 설명서
 
-1. Deploy to production
+### 1. Deploy to production
 
-2. Roll-back
+### 2. Roll-back
 
-3. Deploy to stage
+### 3. Deploy to stage
 
 
