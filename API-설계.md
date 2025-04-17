@@ -13,6 +13,8 @@
 ---
 
 1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
+- timeline: 키워드와 기간(일수)을 요청, 해당하는 일수만큼의 타임라인 카드 반환
+- merge: 일 단위 카드가 7개 초과, 주 단위 카드가 4개 초과 시 해당 카드들을 요약하여 상위 단위로 변환
 2. API 인증 방법 및 흐름
 - HTTP X-API-KEY를 활용
 3. 에러 목록 및 처리
