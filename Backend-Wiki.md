@@ -145,6 +145,9 @@ ERD ⬇️<br />
 2. [API 응답 규격](응답 규격 링크)
 3. [에러 메세지 목록](에러 목록 링크)
 
+API 명세서 ⬇️ <br />
+[18조 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0)
+
 <br />
 
 ## 배포 환경 및 CI/CD 파이프라인
