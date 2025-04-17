@@ -40,7 +40,7 @@
 | [SerpAPI](https://serpapi.com/)              | 기능적으로 무난        | 1달에 100토큰               |
 | [Google Custom Search](https://developers.google.com/custom-search/v1/introduction?hl=ko) | 1일에 100토큰  | 검색의 질이 매우 낮음    |
 | [Kakao API](https://developers.kakao.com/)   | 무제한 사용           | 뉴스만 필터링하기 쉽지 않음     |
-| [YouTubeTranscriptApi](https://pypi.org/project/youtube-transcript-api/)  | 완전히 무료         | 속도가 느려서 대량 수집은 피해야 함     |
+| [YouTubeTranscriptAPI](https://pypi.org/project/youtube-transcript-api/)  | 완전히 무료         | 속도가 느려서 대량 수집은 피해야 함     |
 | 직접 스크래핑                                   | 무료, 정보의 질도 괜찮음 | 속도가 매우 느림              |
 
 ### 법적인 문제가 없는가?
