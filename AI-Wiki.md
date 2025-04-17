@@ -67,6 +67,10 @@
 <br />
 
 ## [모델](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8)
+- vLLM
+- Ollama
+- llama.cpp
+- HuggingFace models
 
 <br />
 
