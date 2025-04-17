@@ -6,7 +6,21 @@
 
 ## CD 파이프라인 다이어그램
 
-![CD 파이프라인 다이어그램](https://github.com/user-attachments/assets/fe8087b6-2a09-4480-919f-6d8125e0efdb)
+![CD 파이프라인 다이어그램-jenkins](https://github.com/user-attachments/assets/0e02402f-5140-4d84-8605-ec70f49f6068)
+
+### 설계 방향 및 이유
+
+#### 1. CD 파이프라인에서 Jenkins 선택 이유
+
+- 예약 실행 및 롤백 흐름 제어의 유연성
+	- GitHub Actions는 기본적으로 "예약된 실행" 기능이 없어 Lambda 등 외부 트리거에 의존해야 했음
+	- Jenkins는 자체 스케줄링 기능을 활용하여 “6시간 후 자동 삭제” 또는 “조건부 롤백 취소” 같은 CD 흐름을 내부에서 완결 가능
+  
+- 인프라 내 구축으로 보안 및 인증 제어 수월
+	- Jenkins를 AWS EC2 내부에 배치함으로써 IAM Role 연동을 통한 인증 처리가 간단해졌고,
+GitHub OIDC를 설정하거나 토큰을 외부로 노출할 필요 없이 직접 AWS CLI, Terraform 등 사용 가능
+	- 보안 그룹, VPC, CIDR 제어 등을 통해 사내 보안 요구사항에도 유연하게 대응 가능
+
 <br />
 
 ## CD 설계 설명서
