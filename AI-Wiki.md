@@ -32,17 +32,30 @@
 <br />
 
 ## 데이터 수집 및 전처리
-- [1. Youtube data API v3](https://developers.google.com/youtube/v3?hl=ko)
-- [2. Webbaseloader by Wikipedia(HuggingFace api)](https://python.langchain.com/docs/integrations/document_loaders/wikipedia/)
 
 | 수집방법                | 장점                | 단점                      |
 |----------------------|--------------------|---------------------------|
-| [Serper](https://serper.dev/)    | 기능적으로 완벽        | 첫 2500토큰이 끝, 시한부 서비스 |
-| [SearchAPI](https://searchapi.io/)            | 기능적으로 무난        | 1달에 100토큰               |
+| [Serper](https://serper.dev/)                | 기능적으로 완벽        | 첫 2500토큰이 끝, 시한부 서비스 |
+| [SearchAPI](https://searchapi.io/)           | 기능적으로 무난        | 1달에 100토큰               |
 | [SerpAPI](https://serpapi.com/)              | 기능적으로 무난        | 1달에 100토큰               |
 | [Google Custom Search](https://developers.google.com/custom-search/v1/introduction?hl=ko) | 1일에 100토큰  | 검색의 질이 매우 낮음    |
-| [Kakao API](https://developers.kakao.com/)            | 무제한 사용           | 뉴스만 필터링하기 쉽지 않음     |
-| 직접 스크래핑           | 무료, 정보의 질도 괜찮음 | 속도가 매우 느림              |
+| [Kakao API](https://developers.kakao.com/)   | 무제한 사용           | 뉴스만 필터링하기 쉽지 않음     |
+| [YouTubeTranscriptApi](https://pypi.org/project/youtube-transcript-api/)  | 완전히 무료         | 속도가 느려서 대량 수집은 피해야 함     |
+| 직접 스크래핑                                   | 무료, 정보의 질도 괜찮음 | 속도가 매우 느림              |
+
+### 법적인 문제가 없는가?
+- Serper, SearchAPI 자체는 법적 문제 없이 제공되고 있는 서비스
+- 한 계정당 정해진 범위 내에서, 무료 Tier에 맞게 사용
+- 여러 외부 API를 연동하고, 트래픽 분산하는 전략은 흔하다
+- 현재 수익을 창출하는 것이 아닌, 프로젝트의 MVP 단계일 뿐이므로 문제 없음
+
+### 유지보수의 어려움?
+- 공통 파싱 인터페이스를 만든다 (같은 Input, 같은 Output, 내부 구조만 다름)
+- search_news(query, source='serper')와 같이 함수를 작성한다
+
+### 지속가능성?
+- 현재 MVP 단계이기 때문에 완벽한 유지보수보다는 실험적 접근
+- 미래에 실제 수익을 창출하는 서비스가 된다면, API도 유료 플랜으로 전환 가능
 
 <br />
 
