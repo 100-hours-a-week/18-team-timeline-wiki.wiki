@@ -47,9 +47,9 @@ on:
 
 | 변수 이름       | 설명                                                | 정의 방식                         |
 |----------------|-----------------------------------------------------|----------------------------------|
-| `VERSION`      | 배포 아티팩트 버전 (날짜 기반, 예: 20240417-1530)     | 워크플로 시작 시 `date` 명령어로 생성 후 `$GITHUB_ENV`에 저장 |
-| `ENV`          | 배포 대상 환경 (blue/green 중 green 고정)             | `env:` 블록에서 고정값으로 지정 |
-| `TF_STATE_FILE`| Terraform 상태 저장 경로 (예: `green.tfstate`)         | `terraform` 실행 시 인자로 전달 |
+| `VERSION`      | 배포 아티팩트 버전 (날짜 기반, 예: 20240417-1530)     | GitHub Actions 내에서 생성, Jenkins Job 파라미터로 전달 |
+| `ENV`          | 배포 대상 환경 (blue/green 중 green 고정)             | Jenkins 내부 default 설정 |
+| `TF_STATE_FILE`| Terraform 상태 저장 경로 (예: `green.tfstate`)         | Jenkins 내부에서 Slot 이름 기준으로 결정됨 |
 
 </br>
 
@@ -57,22 +57,27 @@ on:
 
 | 단계                      | 설명                                                 | 기술 스택                                                                 |
 |-------------------------|----------------------------------------------------|--------------------------------------------------------------------------|
-| Deploy AWS resource | Green Resource를 Terraform을 통해 생성             | `Terraform`, `GitHub Actions`                                            |
-| Download Artifact   | 버전된 artifact 다운로드                              | `actions/download-artifact`                               |
+| Deploy AWS resource | Green Resource를 Terraform을 통해 생성             | `Terraform`, `Jenkins`                                            |
+| Download Artifact   | 버전된 artifact 다운로드                              | `github Release`                               |
 | Switching traffic   | 트래픽을 기존 blue → green으로 전환                   | `Route 53`, `custom script`                                       |
-| Delete Blue resource| 6시간 후 이전 blue 환경 제거 (예약)                   | `Lambda scheduler`                |
+| Delete Blue resource| 6시간 후 이전 blue 환경 제거 (예약)                   | `Jenkins scheduler`                |
 
 </br>
 
 #### 상태 관리 및 배포 대상
 
-- 본 워크플로는 Blue-Green 구조를 기반으로 `green.tfstate`, `blue.tfstate` 두 개의 상태 파일을 운영하며, 각 슬롯의 리소스를 독립적으로 관리한다.
-- 트래픽 전환이 완료되면 기존 green 상태를 blue로 복사하여 롤백 대응을 준비한다.
+- Jenkins Job은 green.tfstate, blue.tfstate 두 개의 상태 파일을 각각의 슬롯에 대응시켜 사용
+- 트래픽 전환이 완료되면 Jenkins가 자동으로 green.tfstate를 blue.tfstate로 복사하여 롤백 대비
+- 상태 파일은 S3 backend를 사용하며 Jenkins 내에서 pull/push 방식으로 관리
 
 
 #### 주요 단계 적용 방식
 
+</br>
+
 #### 보안 및 인증 정보
+
+</br>
 
 ### 2. Roll-back
 
