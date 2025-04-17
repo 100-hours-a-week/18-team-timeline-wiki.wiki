@@ -239,10 +239,16 @@ pipeline {
 
 #### 보안 및 인증 정보
 
-- Jenkins 서버는 AWS EC2에 배치되어 있으며, IAM Role을 통해 인증 처리
-- GitHub Actions → Jenkins 호출 시 GitHub Secrets에 저장된 API Token 사용
-- Jenkins는 내부망 운영 시, 접근 제어를 보안 그룹 및 VPN을 통해 제한
-- Artifact 다운로드 시 S3 접근은 Jenkins EC2 Role로 인증, GitHub API 접근은 Personal Access Token 사용
+#### 보안 및 인증 정보
+
+| 항목                             | 인증 방식                         | 설명 |
+|----------------------------------|------------------------------------|------|
+| **Jenkins 서버 → AWS**           | IAM Role                          | EC2에 연결된 Instance Profile로 Terraform, S3 접근 인증 |
+| **GitHub Actions → Jenkins 호출** | API Token                         | GitHub Secrets에 저장된 Jenkins API Token 사용 |
+| **Jenkins 외부 접근 제어**       | 보안 그룹 + VPN                   | Jenkins를 내부망에 위치시키고 외부 접근은 VPN 및 CIDR로 제한 |
+| **Jenkins → S3 (Artifact 다운로드)** | IAM Role                      | EC2 인스턴스의 IAM Role로 인증 후 `aws s3 cp` 수행 |
+| **Jenkins → GitHub (Release 다운로드 등)** | Personal Access Token (PAT) | GitHub API 사용 시 토큰 인증 (예: `curl`로 Release 다운로드 시) |
+
 
 </br>
 
