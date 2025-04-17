@@ -66,16 +66,183 @@ on:
 
 #### 상태 관리 및 배포 대상
 
-- Jenkins Job은 green.tfstate, blue.tfstate 두 개의 상태 파일을 각각의 슬롯에 대응시켜 사용
-- 트래픽 전환이 완료되면 Jenkins가 자동으로 green.tfstate를 blue.tfstate로 복사하여 롤백 대비
-- 상태 파일은 S3 backend를 사용하며 Jenkins 내에서 pull/push 방식으로 관리
+- 배포 시 green 슬롯에 새 환경을 생성한다.
+- 기존 환경은 blue 슬롯에 유지된다.
+- 각 슬롯은 상태 파일로 관리되며, 이름은 다음과 같다:
+  - green 환경 → `green.tfstate`
+  - blue 환경 → `blue.tfstate`
+- 상태 파일은 S3에 저장되며, Jenkins에서 `terraform init` 시 불러온다.
+- 트래픽 전환 후, Jenkins가 `green.tfstate`를 `blue.tfstate`로 복사하여 롤백을 대비한다.
 
+```groovy
+pipeline {
+  agent any
+  parameters {
+    string(name: 'ENV', defaultValue: 'green')
+    string(name: 'VERSION', defaultValue: '20240417-1543')
+  }
+  environment {
+    TF_STATE_KEY = "${params.ENV}.tfstate"
+  }
+  stages {
+    stage('Terraform Init') {
+      steps {
+        sh """
+          cd terraform/${params.ENV}
+          terraform init -backend-config="key=${TF_STATE_KEY}"
+        """
+      }
+    }
+    stage('Terraform Apply') {
+      steps {
+        sh """
+          terraform apply -auto-approve \
+            -var="env=${params.ENV}" \
+            -var="version=${params.VERSION}"
+        """
+      }
+    }
+    stage('Copy state to blue') {
+      when {
+        expression { return params.ENV == 'green' }
+      }
+      steps {
+        sh """
+          aws s3 cp s3://my-tf-backend/${TF_STATE_KEY} \
+                    s3://my-tf-backend/blue.tfstate
+        """
+      }
+    }
+  }
+}
+```
 
 #### 주요 단계 적용 방식
+
+##### 1. Deploy AWS resource
+- Jenkins Job이 `green.tfstate`를 backend로 지정하여 Terraform 실행
+- 작업 순서:
+  1. `cd terraform/green`
+  2. `terraform init -backend-config="key=green.tfstate"`
+  3. `terraform apply -auto-approve -var="env=green" -var="version=$VERSION"`
+
+##### 2. Download Artifact
+- Jenkins가 S3에서 아티팩트를 다운로드
+- 사용 명령:
+  - `aws s3 cp s3://my-artifacts/$VERSION/app.zip artifacts/app.zip`
+
+##### 3. Deploy to Green
+- 압축 해제 후 green 인스턴스로 아티팩트 배포
+- 사용 명령:
+  - `unzip -o artifacts/app.zip -d artifacts/deploy/`
+  - `scp -r artifacts/deploy/* ec2-user@green-instance:/srv/app/`
+
+##### 4. Switching traffic
+- Route 53 전환 스크립트 실행
+- 사용 명령:
+  - `./scripts/switch_traffic.sh --to green`
+
+##### 5. Copy TF State
+- green 상태 파일을 blue 상태로 복사하여 롤백 대비
+- 사용 명령:
+  - `aws s3 cp s3://my-tf-backend/green.tfstate s3://my-tf-backend/blue.tfstate`
+
+##### 6. Schedule Delete Blue
+- Jenkins에서 `delete-blue` 잡을 6시간 뒤 자동 실행으로 예약
+- 예약 시 파라미터 전달:
+  - `DELAY_MINUTES = 360`
+  - `ALLOW_DELETE_FLAG = true`
+
+##### Jenkins 예시
+
+```groovy
+pipeline {
+  agent any
+
+  parameters {
+    string(name: 'VERSION', defaultValue: '20240418-0000', description: '배포할 아티팩트 버전')
+    string(name: 'ENV', defaultValue: 'green', description: '배포 대상 슬롯')
+  }
+
+  environment {
+    TF_STATE_KEY = "${params.ENV}.tfstate"
+    ARTIFACT_PATH = "s3://my-artifacts/${params.VERSION}/app.zip"
+  }
+
+  stages {
+
+    stage('Deploy AWS Resource') {
+      steps {
+        sh """
+          cd terraform/${params.ENV}
+          terraform init -backend-config="key=${TF_STATE_KEY}"
+          terraform apply -auto-approve \\
+            -var="env=${params.ENV}" \\
+            -var="version=${params.VERSION}"
+        """
+      }
+    }
+
+    stage('Download Artifact') {
+      steps {
+        sh """
+          mkdir -p artifacts
+          aws s3 cp ${ARTIFACT_PATH} artifacts/app.zip
+        """
+      }
+    }
+
+    stage('Deploy to Green') {
+      steps {
+        sh """
+          unzip -o artifacts/app.zip -d artifacts/deploy/
+          scp -r artifacts/deploy/* ec2-user@green-instance:/srv/app/
+        """
+      }
+    }
+
+    stage('Switch Traffic') {
+      steps {
+        sh """
+          ./scripts/switch_traffic.sh --to green
+        """
+      }
+    }
+
+    stage('Copy TF State') {
+      when {
+        expression { return params.ENV == 'green' }
+      }
+      steps {
+        sh """
+          aws s3 cp s3://my-tf-backend/green.tfstate s3://my-tf-backend/blue.tfstate
+        """
+      }
+    }
+
+    stage('Schedule Delete Blue') {
+      steps {
+        build job: 'delete-blue',
+          parameters: [
+            string(name: 'DELAY_MINUTES', value: '360'),
+            string(name: 'ALLOW_DELETE_FLAG', value: 'true')
+          ],
+          wait: false
+      }
+    }
+  }
+}
+
+
 
 </br>
 
 #### 보안 및 인증 정보
+
+- Jenkins 서버는 AWS EC2에 배치되어 있으며, IAM Role을 통해 인증 처리
+- GitHub Actions → Jenkins 호출 시 GitHub Secrets에 저장된 API Token 사용
+- Jenkins는 내부망 운영 시, 접근 제어를 보안 그룹 및 VPN을 통해 제한
+- Artifact 다운로드 시 S3 접근은 Jenkins EC2 Role로 인증, GitHub API 접근은 Personal Access Token 사용
 
 </br>
 
