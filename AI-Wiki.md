@@ -61,11 +61,6 @@
 <br />
 
 ## [모델](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8)
-- [1. KoBART]
-- [2. KoGPT]
-- [3. llama3.1]
-- [4. eeve-Korean]
-- [5. Kullm]
 
 <br />
 
