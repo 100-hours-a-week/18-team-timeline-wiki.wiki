@@ -30,8 +30,8 @@
 <p>브랜치 전략은 main, develop, release, feature로 구분되며, 각각의 목적에 따라 수행되는 테스트 단계가 다른다.</p>
 <h3>2.1 브랜치 전략 및 CI 트리거 정책</h3>
 <img width="452" alt="image" src="https://github.com/user-attachments/assets/f586a5d3-4664-4da6-b391-425f35e53813" />
-브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목
--- | -- | --
+
+브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목 -- | -- | --
 feature → feature | Merge or PR | 없음
 feature → develop | Merge or PR | 정적 분석, 타입 검사
 develop → release/* | Merge or PR | 단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트
