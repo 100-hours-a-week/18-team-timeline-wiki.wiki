@@ -608,6 +608,106 @@ on:
 | BE 내부 AI 연동 (prod)         | API Key 또는 인증 토큰 사용 | GitHub Secrets로 저장하여 `--ai.token=$TOKEN` 전달 |
 | Cypress → 로컬 FE 연결        | `localhost:3000` 기준        | 포트 충돌 방지를 위한 고정 값 사용 |
 
+### 4. AI API Test (on AI repo update)
+
+#### 워크플로 이름 및 위치
+- 이름: `ai-api-test`
+- 위치: `./github/workflows/ai-api-test.yml`
+
+</br>
+
+#### 트리거 조건
+- AI 레포 내 주요 소스 코드 변경 시 자동 실행
+```yaml
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'models/**'
+      - 'routes/**'
+      - 'tests/**'
+```
+
+</br>
+
+#### 입력값 및 변수 정의
+
+| 변수 이름       | 설명                                      | 정의 방식             |
+|------------------|-------------------------------------------|------------------------|
+| `PROFILE`        | FastAPI 실행 시 환경 (`test`, `prod`)       | GitHub Actions에서 고정 |
+| `MODEL_PATH`     | 모델 로딩 경로 지정 (더미/실제 선택 가능)   | GitHub Actions에서 설정 |
+| `PORT`           | API 서버 실행 포트 (`8000` 등)             | 고정 값 or env 사용     |
+
+</br>
+
+#### 주요 단계 정의
+
+| 단계                    | 설명                                             | 기술 스택               |
+|-------------------------|--------------------------------------------------|--------------------------|
+| Checkout AI repo        | 코드 체크아웃                                     | GitHub Actions           |
+| Install dependencies    | 테스트 및 실행에 필요한 라이브러리 설치          | pip, requirements.txt    |
+| Start AI server         | 테스트용 서버 실행 (`--env=test`)                | FastAPI, uvicorn         |
+| Run API Tests           | API 응답 구조, 상태 코드, 예외 흐름 테스트       | `pytest`, `httpx`        |
+
+</br>
+
+#### 상태 관리 및 배포 대상
+
+- 이 워크플로는 **AI 서버의 안정성 검증 전용**이다.
+- 실제 배포는 포함되지 않으며, 모델 로딩 경로는 테스트 전용으로 설정 가능
+- 서버는 백그라운드로 실행되며, 테스트 완료 후 자동 종료됨
+
+</br>
+
+#### 주요 단계 적용 방식
+
+##### 1. Checkout
+```yaml
+- name: Checkout AI repo
+  uses: actions/checkout@v4
+```
+
+##### 2. Install Dependencies
+```yaml
+- name: Install dependencies
+  run: |
+    python -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+```
+
+##### 3. Start AI API (test mode)
+```yaml
+- name: Run AI server (test mode)
+  run: |
+    uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+    sleep 5
+```
+
+##### 4. Run API Tests
+```yaml
+- name: Run API tests
+  run: |
+    pytest tests/api
+```
+
+</br>
+
+#### 실패 처리 전략
+
+- API 테스트 실패 시 워크플로 중단 및 실패 알림 전송
+- FastAPI 서버의 오류 로그를 Actions Summary에 첨부
+- 일정 범위 내 테스트 실패 시 `continue-on-error` 옵션을 줄 수도 있음 (선택)
+
+</br>
+
+#### 보안 및 인증 정보
+
+| 항목                          | 인증 방식              | 설명                                  |
+|-------------------------------|-------------------------|-----------------------------------------|
+| 외부 모델 접근 (옵션)         | GitHub Secrets 사용     | HuggingFace, S3 등 토큰 저장 가능       |
+| 내부 API KEY                 | 환경변수 또는 `.env`   | 테스트용 인증 Key 필요 시 사용         |
+| 테스트 서버 접근             | localhost               | 외부 노출 없음 (8000 포트 내부 실행)   |
 
 ## Monitoring
 
