@@ -7,10 +7,6 @@
 - /merge: 1-day 카드가 7개 초과 시 1-week 카드로 병합, 1-week 카드가 4개 초과 시 1-month 카드로 병합
 - /hot: 개수(num)를 입력받아, 실시간 핫이슈 키워드를 num개만큼 반환
 
-**향후 논의 필요**
-- 핫이슈 생성 시 각각의 키워드로 여러 번 생성 요청? (장점: 구현이 단순 / 단점: 느릴 수도 있음)
-- 키워드 리스트를 전달, 한번에 응답받기? (장점: 빠를 수도 있음 / 단점: 새로운 엔드포인트 설계, API를 또 재정의해야 함)
-
 ---
 
 1. [API 입출력 규격](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?usp=sharing)
