@@ -331,6 +331,6 @@ pipeline {
 
 ### 2. Roll-back
 
-### 3. Deploy to stage
+### 3. Deploy to stage + E2E test
 
 
