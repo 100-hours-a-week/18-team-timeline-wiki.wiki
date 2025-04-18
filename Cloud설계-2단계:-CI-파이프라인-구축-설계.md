@@ -538,7 +538,7 @@ on:
 
 ---
 
-#### ✅ Job: `feature-to-develop-tests`
+#### Job: `feature-to-develop-tests`
 
 기능 브랜치가 `develop` 브랜치로 PR 될 때 실행
 
@@ -575,7 +575,7 @@ jobs:
 
 ---
 
-#### ✅ Job: `release-tests`
+#### Job: `release-tests`
 
 `develop` → `release/*` 브랜치로 머지될 때 전체 테스트 및 빌드 수행
 
@@ -616,7 +616,7 @@ jobs:
 
 ---
 
-#### ✅ Job: `main-deploy`
+#### Job: `main-deploy`
 
 `release` → `main` 브랜치 병합 시 단순 배포 메시지 출력 (자동 배포 없음)
 
