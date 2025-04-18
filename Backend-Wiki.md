@@ -148,6 +148,9 @@ ERD ⬇️<br />
 API 명세서 ⬇️ <br />
 [18조 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0)
 
+REST API Best Practice ⬇️ <br />
+[18조 노션 페이지 바로가기](https://www.notion.so/REST-API-Best-Practice-1d96db0ef40c809b8dd9c8ca021611a8?pvs=4)
+
 <br />
 
 ## 배포 환경 및 CI/CD 파이프라인
