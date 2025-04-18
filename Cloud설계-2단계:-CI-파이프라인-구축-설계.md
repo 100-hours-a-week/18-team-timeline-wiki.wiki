@@ -26,7 +26,7 @@
 
 
 <h3>2.1 브랜치 전략 및 CI 트리거 정책</h3>
-![image](https://github.com/user-attachments/assets/4a1217fc-ec06-479f-be9f-2fe7aec2fe05)
+<img width="452" alt="image" src="https://github.com/user-attachments/assets/b9b5cb82-0f28-4115-a32e-7c7eba0efbd0" />
 
 
 브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목
