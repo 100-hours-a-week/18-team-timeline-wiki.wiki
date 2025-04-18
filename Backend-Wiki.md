@@ -141,9 +141,9 @@ ERD ⬇️<br />
 <br />
 
 ## API
-1. [API 인증 흐름](API 인증 흐름 링크)
-2. [API 응답 규격](응답 규격 링크)
-3. [에러 메세지 목록](에러 목록 링크)
+<!-- 1. [API 인증 흐름](API 인증 흐름 링크) -->
+<!-- 2. [API 응답 규격](응답 규격 링크) -->
+<!-- 3. [에러 메세지 목록](에러 목록 링크) -->
 
 API 명세서 ⬇️ <br />
 [18조 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0)
