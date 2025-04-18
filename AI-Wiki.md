@@ -65,7 +65,7 @@
 
 <br />
 
-## [모델 성능 최적화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8)
+## [모델 성능 최적화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 1. 성능 평가 기준
 2. 모델 간의 성능 비교
 3. 모델 경량화나 속도 개선 전략 등
