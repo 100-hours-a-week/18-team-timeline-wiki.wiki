@@ -462,3 +462,77 @@ E2E 테스트 | 사용자 시나리오 검증 | Cypress, MockMvc
 <hr>
 <h3>결론</h3>
 <p>설계된 CI 파이프라인은 브랜치별 테스트 범위를 구분하면서, React + Spring Boot + MySQL 환경에 최적화된 자동화를 구현하고 있다. GitHub Actions의 이벤트 기반 구조를 활용하여 정적 분석부터 통합 테스트, E2E 테스트, 빌드 및 산출물 저장까지 완전한 품질 검증 흐름을 만들었다. 테스트 실패 시 즉각적인 피드백과 알림 전파, 커버리지 추적, 배포 트리거 연계까지 고려하여 실질적인 DevOps 기반의 CI 환경이 마련되었다.</p></body></html>
+
+### 4. CI 설계 문서 요약
+
+---
+
+#### 1. CI 파이프라인 다이어그램
+
+<img width="452" alt="image" src="https://github.com/user-attachments/assets/090e2b6d-b4db-449d-9dd0-cf4d47bbf136" />
+
+---
+
+#### 2. CI 설계문서
+
+**✅ 선택 도구: GitHub Actions**
+
+- **선정 이유**
+  - GitHub 저장소와의 기본 통합
+  - PR, push 등 이벤트 기반 자동화
+  - GitHub UI 내에서 워크플로우 결과 확인 및 트리거 가능
+  - DevOps 인력 없이도 즉시 사용 가능
+
+- **CI 도입 효과**
+  - 수동 배포/테스트에 따른 반복 작업 제거
+  - 배포 지연 및 오류 발생률 감소
+  - 코드 품질 자동 검증 → 리뷰 효율성 향상
+
+- **브랜치 전략**
+
+| 브랜치 흐름            | 수행 테스트                           |
+|------------------------|----------------------------------------|
+| `feature → develop`    | 정적 분석 + 타입 검사                 |
+| `develop → release`    | 전체 테스트 및 빌드                   |
+| `release → main`       | 수동 배포                             |
+
+- **테스트 단계별 사용 기술**
+
+| 테스트 단계   | 프론트 도구        | 백엔드 도구                        |
+|---------------|---------------------|-------------------------------------|
+| 정적 분석     | ESLint              | Checkstyle                         |
+| 타입 검사     | TypeScript          | Java compile                       |
+| 단위 테스트   | Jest                | JUnit + Mockito                    |
+| 통합 테스트   | -                   | SpringBootTest                     |
+| E2E 테스트    | Cypress             | MockMvc                            |
+| 빌드 테스트   | `npm run build`     | `./gradlew build`                  |
+| 산출물 저장   | upload-artifact     | upload-artifact, S3, Nexus         |
+
+---
+
+#### 3. 설정 및 스크립트 명세
+
+- **CI 설정 파일 위치:** `.github/workflows/ci.yml`
+- GitHub Actions 워크플로우는 브랜치 흐름에 따라 Job 분기, 테스트 조건, 환경 세팅, 산출물 저장, 알림 연동 등을 자동화한다.
+
+**워크플로우 기본 구조:**
+
+```yaml
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - release/**
+      - main
+  pull_request:
+    branches:
+      - develop
+      - release/**
+```
+
+- `push`: `release/*`, `main` 브랜치 트리거
+- `pull_request`: `develop`, `release/*` 브랜치 트리거 → `feature → develop`, `develop → release` 대응
+
+
+
