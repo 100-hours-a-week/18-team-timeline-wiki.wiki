@@ -4,6 +4,10 @@
 
 <br />
 
+## CD 도입 배경 및 효과
+
+<br/>
+
 ## CD 파이프라인 다이어그램
 
 ![CD 파이프라인 다이어그램-jenkins](https://github.com/user-attachments/assets/0e02402f-5140-4d84-8605-ec70f49f6068)
