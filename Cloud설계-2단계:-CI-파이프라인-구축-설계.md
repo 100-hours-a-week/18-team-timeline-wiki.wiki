@@ -141,3 +141,35 @@ release/* → main | Merge or PR | 없음
 |                     | E2E 테스트     | Cypress (브라우저 시뮬레이션)   | MockMvc (Controller 단위 시뮬레이션)        |
 |                     | 빌드 테스트    | JS 번들링                        | Gradle build (JAR 생성)                     |
 
+
+### GitHub Actions 기반 CI 파이프라인 단계 구성
+
+1. **코드 체크아웃 단계**  
+   GitHub 저장소의 코드를 가져오고, 필요 시 `.env` 등 설정 파일 포함
+
+2. **환경 구성 단계**  
+   `ubuntu-latest` 환경에 Node.js, Java 17, MySQL 세팅
+
+3. **정적 분석 단계**  
+   - 프론트: ESLint, TypeScript  
+   - 백엔드: Checkstyle, Java 컴파일
+
+4. **테스트 단계**  
+   - 프론트 단위 테스트: Jest  
+   - 백엔드 단위 테스트: JUnit + Mockito  
+   - 백엔드 통합 테스트: SpringBootTest  
+   - 프론트/백엔드 E2E 테스트:  
+     - 프론트: Cypress  
+     - 백엔드: MockMvc
+
+5. **빌드 단계**  
+   - 프론트: `npm run build`  
+   - 백엔드: `./gradlew build`
+
+6. **산출물 저장**  
+   `upload-artifact`로 번들 및 JAR 저장 (또는 S3/Nexus 업로드)
+
+7. **배포 트리거**  
+   `main` 브랜치 머지 시 수동 배포
+
+
