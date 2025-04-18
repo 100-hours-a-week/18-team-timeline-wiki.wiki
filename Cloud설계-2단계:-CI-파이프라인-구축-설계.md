@@ -173,3 +173,135 @@ release/* → main | Merge or PR | 없음
    `main` 브랜치 머지 시 수동 배포
 
 
+### GitHub Actions 기반 CI 파이프라인 단계 구성
+
+1. **코드 체크아웃 단계**  
+   GitHub 저장소의 코드를 가져오고, 필요 시 `.env` 등 설정 파일 포함
+
+2. **환경 구성 단계**  
+   `ubuntu-latest` 환경에 Node.js, Java 17, MySQL 세팅
+
+3. **정적 분석 단계**  
+   - 프론트: ESLint, TypeScript  
+   - 백엔드: Checkstyle, Java 컴파일
+
+4. **테스트 단계**  
+   - 프론트 단위 테스트: Jest  
+   - 백엔드 단위 테스트: JUnit + Mockito  
+   - 백엔드 통합 테스트: SpringBootTest  
+   - 프론트/백엔드 E2E 테스트:  
+     - 프론트: Cypress  
+     - 백엔드: MockMvc
+
+5. **빌드 단계**  
+   - 프론트: `npm run build`  
+   - 백엔드: `./gradlew build`
+
+6. **산출물 저장**  
+   `upload-artifact`로 번들 및 JAR 저장 (또는 S3/Nexus 업로드)
+
+7. **배포 트리거**  
+   `main` 브랜치 머지 시 수동 배포
+
+---
+
+### GitHub Actions 설정
+
+```yaml
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - develop
+      - release/**
+      - main
+  pull_request:
+    branches:
+      - develop
+      - release/**
+
+jobs:
+  feature-to-develop-tests:
+    if: github.ref == 'refs/heads/develop' && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 프론트: 정적 분석 + 타입 검사
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: TypeScript Type Check
+        run: tsc --noEmit
+
+      # 백엔드: 정적 분석 + 타입 검사
+      - name: Run Checkstyle
+        run: ./gradlew checkstyleMain
+
+      - name: Java Compile (타입 검사)
+        run: ./gradlew compileJava
+
+  release-tests:
+    if: startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: TypeScript Type Check
+        run: tsc --noEmit
+
+      - name: Run Checkstyle
+        run: ./gradlew checkstyleMain
+
+      - name: Run Unit Tests
+        run: ./gradlew test
+
+      - name: Run E2E Tests
+        run: npx cypress run
+
+      - name: Build Backend
+        run: ./gradlew build
+```
+
+---
+
+### 결론
+
+이번 CI 설계는 GitHub Actions를 기반으로, 프론트/백 분리된 스택과 비용 최적화 전략에 맞춰 구성되었다. 특히 E2E 테스트는 VPC 환경을 따로 만들지 않고 Cypress 및 Mock 기반으로 구현함으로써 실제 운영 환경과의 간극을 줄이면서도 비용을 대폭 절감하였다.
+
+테스트 도구는 각 테스트 유형별로 여러 대안을 비교해 적절한 근거와 함께 선택하였고, 모든 파이프라인은 브랜치 전략과 유기적으로 연계되어 있어 높은 품질과 효율성을 동시에 달성할 수 있도록 설계되었다. 이 설계는 빠른 피드백, 낮은 비용, 높은 재현성을 모두 만족시킬 수 있는 실용적인 CI 파이프라인 구조로 기능할 것이다.
+
