@@ -339,6 +339,7 @@ pipeline {
 
 
 </br>
+---
 
 ### 2. Roll-back (Triggered by GitHub Actions, Executed by Jenkins)
 
@@ -493,6 +494,8 @@ jobs:
 | Jenkins 서버 → AWS                  | IAM Role (EC2 Instance Profile)  | Terraform, S3, EC2, Route53 권한                        |
 | Jenkins → EC2 (아티팩트 배포)       | SSH Key 인증                     | Jenkins → 대상 슬롯 인스턴스 배포 시 사용               |
 | Jenkins → S3 (아티팩트, tfstate)    | IAM Role 또는 Access Key         | 아티팩트 다운로드 및 상태 파일 복사/삭제 처리에 사용     |
+
+---
 
 ### 3. Deploy to stage + E2E test
 
