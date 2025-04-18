@@ -31,83 +31,12 @@
 <h3>2.1 브랜치 전략 및 CI 트리거 정책</h3>
 <img width="452" alt="image" src="https://github.com/user-attachments/assets/f586a5d3-4664-4da6-b391-425f35e53813" />
 
-브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목 -- | -- | --
+<html><head></head><body>
+브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목
+-- | -- | --
 feature → feature | Merge or PR | 없음
 feature → develop | Merge or PR | 정적 분석, 타입 검사
 develop → release/* | Merge or PR | 단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트
 release/* → main | Merge or PR | 없음
 
-
-<ul>
-<li>
-<p><strong>feature → feature</strong><br>
-같은 feature 브랜치 간의 머지나 PR 시점에는 CI 파이프라인이 트리거되지 않으며, 테스트는 전혀 수행되지 않다.</p>
-</li>
-<li>
-<p><strong>feature → develop</strong><br>
-develop 브랜치로 백화(Pull Request 또는 Merge) 시,  기초 코드 평가 검사 단계인 정적 분석 및 타입 검사만 수행된다.</p>
-<ul>
-<li>
-<p>프론트엔드: ESLint, TypeScript</p>
-</li>
-<li>
-<p>백어드: Checkstyle, Java compile<br>
-이 과정은 코드 스택일과 타입 안정성을 확률하여, 평준이 낮은 코드가 통합되는 것을 방지한다.</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>develop → release/</strong><br>
-운영 환경 반영 전 전체 테스트가 수행되는 해상 검정 단계이다.</p>
-<ul>
-<li>
-<p>단위 테스트</p>
-<ul>
-<li>
-<p>프론트: Jest</p>
-</li>
-<li>
-<p>백어드: JUnit + Mockito (ud074ub798uc2a4/서비스 단위)</p>
-</li>
-</ul>
-</li>
-<li>
-<p>통합 테스트</p>
-<ul>
-<li>
-<p>프론트: 없음</p>
-</li>
-<li>
-<p>백어드: SpringBootTest (DB 연동 및 서비스 환동)</p>
-</li>
-</ul>
-</li>
-<li>
-<p>E2E 테스트</p>
-<ul>
-<li>
-<p>프론트: Cypress (브라우저 시뮬리언셔널)</p>
-</li>
-<li>
-<p>백어드: MockMvc (컨트롤러 시뮬리언)</p>
-</li>
-</ul>
-</li>
-<li>
-<p>빌드 테스트</p>
-<ul>
-<li>
-<p>프론트: JavaScript 블더링</p>
-</li>
-<li>
-<p>백어드: Gradle build (JAR 생성)</p>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>release → main</strong><br>
-운영 반영을 위한 최종 머지 브랜치지만, CI 테스트는 실행되지 않으며,  현재 CD가 구성되지 않아 배포는 수동으로 수행된다.</p>
-</li>
-</ul></body></html>
+</body></html>
