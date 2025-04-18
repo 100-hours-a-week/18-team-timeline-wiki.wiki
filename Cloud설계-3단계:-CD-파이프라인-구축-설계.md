@@ -64,9 +64,11 @@ CD의 도입 효과를 객관적으로 평가하기 위해, Google Cloud가 후�
 
 ## CD 파이프라인 다이어그램
 
-![CD 파이프라인 다이어그램-jenkins](https://github.com/user-attachments/assets/0e02402f-5140-4d84-8605-ec70f49f6068)
+
 
 ### 설계 방향 및 이유
+
+![CD 파이프라인 다이어그램-jenkins-2](https://github.com/user-attachments/assets/f383c174-f9b7-4f42-bd94-31550ea0d684)
 
 #### 1. Blue-Green 배포 구조 도입 이유
 
@@ -338,22 +340,159 @@ pipeline {
 
 </br>
 
-### 2. Roll-back
+### 2. Roll-back (Triggered by GitHub Actions, Executed by Jenkins)
 
-#### 워크플로 이름 및 위치
-- 이름: `rollback-production`
-- 위치: `./github/workflows/`
+#### 워크플로 트리거 위치 및 이름
+- 트리거 위치: `./github/workflows/rollback-trigger.yml`
+- 실행 주체: Jenkins 파이프라인 Job (`rollback-production`)
 
-</br>
+---
 
 #### 트리거 조건
-- 수동 롤백 실행 시,
-```yaml
-```
 
-- 문제 발생 시,
-```yaml
-```
+- **자동 트리거**
+    - AWS CloudWatch Alarm 또는 Lambda에서 이상 감지 시 GitHub Actions를 통해 Jenkins REST API 호출
+    - GitHub Actions 예시:
+
+<pre><code>on:
+  repository_dispatch:
+    types: [trigger-rollback]
+
+jobs:
+  call-jenkins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger rollback-production job in Jenkins
+        run: |
+          curl -X POST "https://jenkins.example.com/job/rollback-production/buildWithParameters" \
+            --user "${{ secrets.JENKINS_USER }}:${{ secrets.JENKINS_API_TOKEN }}" \
+            --data "VERSION=${{ github.event.client_payload.version }}&TARGET_SLOT=${{ github.event.client_payload.target_slot }}&ROLLBACK_TYPE=${{ github.event.client_payload.rollback_type }}"
+</code></pre>
+
+- **수동 트리거**
+    - Jenkins UI에서 직접 파라미터 입력 후 `rollback-production` Job 실행
+
+---
+
+#### Jenkins Job 파라미터 정의
+
+| 변수 이름        | 설명                                                  | 정의 방식                       |
+|------------------|-------------------------------------------------------|------------------------------|
+| `VERSION`        | 롤백 대상 아티팩트 버전 (예: 20240417-1530)           | GitHub Actions 또는 수동 입력 |
+| `TARGET_SLOT`    | 롤백 대상 슬롯 (green 또는 blue)                       | GitHub Actions 또는 수동 입력 |
+| `TF_STATE_FILE`  | 상태 파일 이름 (예: green.tfstate)                     | TARGET_SLOT 기준 자동 계산    |
+| `ROLLBACK_TYPE`  | 롤백 방식 (traffic-switch 또는 redeploy)              | GitHub Actions 또는 수동 입력 |
+
+---
+
+#### 주요 단계 정의 (Jenkins Pipeline)
+
+| 단계                      | 설명                                                                  | 기술 스택                         |
+|---------------------------|---------------------------------------------------------------------|----------------------------------|
+| Check Existing Infra      | 롤백 대상 인프라(VERSION)가 존재하는지 확인                           | AWS CLI, Custom Script           |
+| Switching Traffic         | 기존 인프라가 존재할 경우 트래픽을 해당 슬롯으로 전환                  | Route 53, Shell Script           |
+| Redeploy Previous Version | 인프라가 없을 경우, 지정 버전 기반으로 신규 배포                        | Terraform, SCP, AWS CLI          |
+| Update TF State           | 현재 인프라 상태를 기준으로 반대 슬롯에 상태 파일 복사                 | AWS S3 CLI, Backend Config       |
+| Clean Up Previous Slot    | 기존 슬롯 리소스 및 상태 파일 제거                                   | Terraform, AWS S3, Jenkins Shell |
+
+---
+
+#### Jenkins Pipeline 예시 (Groovy 기반)
+
+<pre><code>pipeline {
+  agent any
+
+  parameters {
+    string(name: 'VERSION', defaultValue: '', description: '롤백할 버전')
+    string(name: 'TARGET_SLOT', defaultValue: 'green', description: '롤백 대상 슬롯')
+    string(name: 'ROLLBACK_TYPE', defaultValue: 'redeploy', description: 'traffic-switch 또는 redeploy')
+  }
+
+  environment {
+    TF_STATE_KEY = "${params.TARGET_SLOT}.tfstate"
+    ARTIFACT_PATH = "s3://my-artifacts/${params.VERSION}/app.zip"
+  }
+
+  stages {
+    stage('Check Existing Infra') {
+      steps {
+        sh """
+        aws ec2 describe-instances --filters \\
+          "Name=tag:Version,Values=${params.VERSION}" \\
+          --query 'Reservations[*].Instances[*].State.Name'
+        """
+      }
+    }
+
+    stage('Redeploy if Needed') {
+      when {
+        expression { return params.ROLLBACK_TYPE == 'redeploy' }
+      }
+      steps {
+        sh """
+        cd terraform/${params.TARGET_SLOT}
+        terraform init -backend-config="key=${TF_STATE_KEY}"
+        terraform apply -auto-approve \\
+          -var="env=${params.TARGET_SLOT}" \\
+          -var="version=${params.VERSION}"
+
+        aws s3 cp ${ARTIFACT_PATH} artifacts/app.zip
+        unzip -o artifacts/app.zip -d deploy/
+        scp -r deploy/* ec2-user@${params.TARGET_SLOT}-instance:/srv/app/
+        """
+      }
+    }
+
+    stage('Switch Traffic') {
+      when {
+        expression { return params.ROLLBACK_TYPE == 'traffic-switch' }
+      }
+      steps {
+        sh """
+        ./scripts/switch_traffic.sh --to ${params.TARGET_SLOT}
+        """
+      }
+    }
+
+    stage('Update TF State') {
+      steps {
+        sh """
+        if [ "${params.TARGET_SLOT}" = "green" ]; then
+          aws s3 cp s3://my-tf-backend/green.tfstate s3://my-tf-backend/blue.tfstate
+        else
+          aws s3 cp s3://my-tf-backend/blue.tfstate s3://my-tf-backend/green.tfstate
+        fi
+        """
+      }
+    }
+
+    stage('Clean Up Previous Slot') {
+      steps {
+        sh """
+        if [ "${params.TARGET_SLOT}" = "green" ]; then
+          terraform -chdir=terraform/blue destroy -auto-approve || true
+          aws s3 rm s3://my-tf-backend/blue.tfstate || true
+        else
+          terraform -chdir=terraform/green destroy -auto-approve || true
+          aws s3 rm s3://my-tf-backend/green.tfstate || true
+        fi
+        """
+      }
+    }
+  }
+}
+</code></pre>
+
+---
+
+#### 보안 및 인증 정보
+
+| 항목                                | 인증 방식                        | 설명                                                  |
+|-------------------------------------|----------------------------------|-------------------------------------------------------|
+| GitHub Actions → Jenkins 호출       | Jenkins API Token                | GitHub Secrets에 저장된 사용자 인증을 통한 API 호출     |
+| Jenkins 서버 → AWS                  | IAM Role (EC2 Instance Profile)  | Terraform, S3, EC2, Route53 권한                        |
+| Jenkins → EC2 (아티팩트 배포)       | SSH Key 인증                     | Jenkins → 대상 슬롯 인스턴스 배포 시 사용               |
+| Jenkins → S3 (아티팩트, tfstate)    | IAM Role 또는 Access Key         | 아티팩트 다운로드 및 상태 파일 복사/삭제 처리에 사용     |
 
 ### 3. Deploy to stage + E2E test
 
