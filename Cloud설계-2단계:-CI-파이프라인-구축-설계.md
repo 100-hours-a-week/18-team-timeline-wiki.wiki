@@ -142,7 +142,7 @@ release/* → main | Merge or PR | 없음
 |                     | 빌드 테스트    | JS 번들링                        | Gradle build (JAR 생성)                     |
 
 
-### GitHub Actions 기반 CI 파이프라인 단계 구성
+### 2.4 GitHub Actions 기반 CI 파이프라인 단계 구성
 
 1. **코드 체크아웃 단계**  
    GitHub 저장소의 코드를 가져오고, 필요 시 `.env` 등 설정 파일 포함
@@ -305,3 +305,73 @@ jobs:
 
 테스트 도구는 각 테스트 유형별로 여러 대안을 비교해 적절한 근거와 함께 선택하였고, 모든 파이프라인은 브랜치 전략과 유기적으로 연계되어 있어 높은 품질과 효율성을 동시에 달성할 수 있도록 설계되었다. 이 설계는 빠른 피드백, 낮은 비용, 높은 재현성을 모두 만족시킬 수 있는 실용적인 CI 파이프라인 구조로 기능할 것이다.
 
+
+<html><head></head><body><h3>3. 파이프라인 구성 명세</h3>
+<p>이번 프로젝트는 GitHub Actions를 활용해 CI 파이프라인을 구성하였다. 모든 설정은 <code inline="">.github/workflows</code> 디렉토리 하위의 YAML 파일에 정의되어 있으며, 브랜치 전략에 따른 다단계 워크플로우 구조로 구성되어 있다. 각 브랜치의 흐름에 따라 실행되는 테스트 항목과 도구가 다르게 설정되며, 정적 분석, 단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트 및 산출물 저장 단계를 거친다. 또한 Discord 연동을 통한 실패 알림, 커버리지 저장, GitHub Checks 등을 통해 품질 확보와 자동화 체계를 구축하였다.</p>
+<hr>
+<h4>1) 주요 구성 파일: <code inline="">.github/workflows/ci.yml</code></h4>
+<pre><code class="language-yaml">name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - release/**
+      - main
+  pull_request:
+    branches:
+      - develop
+      - release/**
+</code></pre>
+<hr>
+<h4>2) 단계별 구조 및 사용 도구</h4>
+
+단계 | 설명 | 사용 도구 / 명령어
+-- | -- | --
+정적 분석 | 코드 스타일 및 문법 검사 | npm run lint, Checkstyle
+타입 검사 | 타입 안정성 검사 | tsc --noEmit, Java compile
+단위 테스트 | 유닛 테스트 자동화 | npm test, ./gradlew test
+통합 테스트 | 서비스 / DB 흐름 테스트 | @SpringBootTest, MySQL 연결 포함
+E2E 테스트 | 사용자 시나리오 검증 | Cypress, MockMvc
+빌드 테스트 | 배포 가능 여부 확인 | npm run build, ./gradlew build
+산출물 저장 | 번들 및 JAR 저장 | actions/upload-artifact, S3, Nexus
+배포 트리거 | main 브랜치 수동 배포 (CD 미구성) | 수동 배포 실행 예정
+
+
+<hr>
+<h4>3) 브랜치별 Job 조건 분기 설정</h4>
+<pre><code class="language-yaml">jobs:
+  feature-to-develop-tests:
+    if: github.ref == 'refs/heads/develop' &amp;&amp; github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Setup &amp; Install
+        run: npm ci
+      - run: npm run lint
+      - run: tsc --noEmit
+      - run: ./gradlew checkstyleMain
+      - run: ./gradlew compileJava
+
+  release-tests:
+    if: startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: npm ci
+      - run: npm run lint
+      - run: tsc --noEmit
+      - run: ./gradlew checkstyleMain
+      - run: ./gradlew test
+      - run: npx cypress run
+      - run: ./gradlew build
+
+  main-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "현재 CD 파이프라인은 구성되어 있지 않으며, 수동 배포가 필요하다"
+</code></pre>
+<hr>
+<h3>결론</h3>
+<p>설계된 CI 파이프라인은 브랜치별 테스트 범위를 구분하면서, React + Spring Boot + MySQL 환경에 최적화된 자동화를 구현하고 있다. GitHub Actions의 이벤트 기반 구조를 활용하여 정적 분석부터 통합 테스트, E2E 테스트, 빌드 및 산출물 저장까지 완전한 품질 검증 흐름을 만들었다. 테스트 실패 시 즉각적인 피드백과 알림 전파, 커버리지 추적, 배포 트리거 연계까지 고려하여 실질적인 DevOps 기반의 CI 환경이 마련되었다.</p></body></html>
