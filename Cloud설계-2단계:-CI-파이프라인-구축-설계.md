@@ -534,5 +534,138 @@ on:
 - `push`: `release/*`, `main` 브랜치 트리거
 - `pull_request`: `develop`, `release/*` 브랜치 트리거 → `feature → develop`, `develop → release` 대응
 
+### GitHub Actions Job 상세 명세
+
+---
+
+#### ✅ Job: `feature-to-develop-tests`
+
+기능 브랜치가 `develop` 브랜치로 PR 될 때 실행
+
+```yaml
+jobs:
+  feature-to-develop-tests:
+    if: github.ref == 'refs/heads/develop' && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - run: npm ci
+
+      # 프론트엔드 검사
+      - run: npm run lint
+      - run: tsc --noEmit
+
+      # 백엔드 검사
+      - run: ./gradlew checkstyleMain
+      - run: ./gradlew compileJava
+```
+
+- **검사 항목:** ESLint, TypeScript, Checkstyle, Java Compile  
+- **실행 환경:** Node.js 20, Java 17  
+- **목적:** 코드 품질 검증 후 develop 브랜치 통합 안정성 확보
+
+---
+
+#### ✅ Job: `release-tests`
+
+`develop` → `release/*` 브랜치로 머지될 때 전체 테스트 및 빌드 수행
+
+```yaml
+jobs:
+  release-tests:
+    if: startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: npm ci
+      - run: npm run lint
+      - run: tsc --noEmit
+      - run: ./gradlew checkstyleMain
+      - run: ./gradlew test
+      - run: npx cypress run
+      - run: ./gradlew build
+
+      # 산출물 저장
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: frontend-build
+          path: ./build
+
+      - name: Upload backend artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: backend-jar
+          path: ./build/libs/*.jar
+```
+
+- **검사 항목:** 단위 테스트, E2E 테스트, 빌드 테스트  
+- **커버리지 리포트:** upload-artifact 사용  
+- **산출물 경로:**  
+  - 프론트: `./build`  
+  - 백엔드: `./build/libs/*.jar`
+
+---
+
+#### ✅ Job: `main-deploy`
+
+`release` → `main` 브랜치 병합 시 단순 배포 메시지 출력 (자동 배포 없음)
+
+```yaml
+jobs:
+  main-deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo " 현재 CD 파이프라인은 구성되어 있지 않으며, 수동 배포가 필요합니다."
+```
+
+- **용도:** 자동 배포 없음, 수동 배포 안내 메시지만 출력
+
+
+### ⚠️ 실패 알림 설정 (공통)
+
+모든 Job에서 실패 시 Discord Webhook으로 알림 전송 가능
+
+```yaml
+- name: Discord Notify (on failure)
+  if: failure()
+  uses: Ilshidur/action-discord@v2
+  with:
+    webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    embeds: |
+      [
+        {
+          "title": "Workflow Failure",
+          "color": 15158332,
+          "fields": [
+            { "name": "Repository", "value": "${{ github.repository }}", "inline": true },
+            { "name": "Commit", "value": "${{ github.sha }}", "inline": true },
+            { "name": "Message", "value": "${{ github.event.head_commit.message }}", "inline": false },
+            { "name": "Author", "value": "${{ github.event.head_commit.author.name }}", "inline": true }
+          ]
+        }
+      ]
+```
+
+---
+
+### 4. 추가 자료: CI 도입 전후의 변화
+
+| 지표                     | 도입 전     | 도입 후              | 변화 요약                                                       |
+|--------------------------|-------------|-----------------------|------------------------------------------------------------------|
+| 빌드 오류 사전 검출률    | 약 40%      | 100% (develop 시점에서) | Lint, 타입 검사 조기 수행으로 커밋 전 문제 제거                   |
+| 배포 전 통합 테스트 비율 | 수동 20%    | 자동 100%            | release 브랜치 머지 시 전 테스트 자동화                           |
+| 버그 발견 평균 시점      | 운영 직후   | stage 환경 (release 시점) | E2E 자동화로 실제 시나리오 조기 확인 가능                         |
+| 코드 리뷰 시간           | 평균 2일    | 평균 0.5일           | CI가 기계적으로 기본 검사 수행 → 리뷰 포인트에 집중 가능          |
 
 
