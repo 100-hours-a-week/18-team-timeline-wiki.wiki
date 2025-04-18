@@ -347,12 +347,12 @@ pipeline {
 </br>
 
 #### 트리거 조건
-- `main` 브랜치에 push 발생 시 자동 실행
+- 수동 롤백 실행 시,
 ```yaml
-on:
-  push:
-    branches:
-      - main
+```
+
+- 문제 발생 시,
+```yaml
 ```
 
 ### 3. Deploy to stage + E2E test
