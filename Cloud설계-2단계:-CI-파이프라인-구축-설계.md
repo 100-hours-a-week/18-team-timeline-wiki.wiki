@@ -25,104 +25,102 @@
 <p>브랜치 전략은 <code inline="">main</code>, <code inline="">develop</code>, <code inline="">release</code>, <code inline="">feature</code>로 구분되며, 각각의 목적에 따라 수행되는 테스트 단계가 다르다.</p>
 
 
-<h3>2.1 브랜치 전략 및 CI 트리거 정책</h3>
+
+
+2. CI 파이프라인 설계
+이번 프로젝트에서는 GitHub Actions를 기반으로 한 CI(지속적 통합) 파이프라인을 설계하였다. 프론트엔드는 React, 백엔드는 Spring Boot, 데이터베이스는 MySQL로 구성되어 있으며, 비용 절감을 위해 별도의 stage VPC를 운영하지 않고 prod VPC만 사용한다. 이에 따라 E2E 테스트 환경도 클라우드 자원을 소모하지 않는 툴 기반으로 수행하도록 구성하였다.
+브랜치 전략은 main, develop, release, feature로 구분되며, 각각의 목적에 따라 수행되는 테스트 단계가 다르다.
+2.1 브랜치 전략 및 CI 트리거 정책
+ 
+
 <img width="452" alt="image" src="https://github.com/user-attachments/assets/f586a5d3-4664-4da6-b391-425f35e53813" />
+ 
+브랜치 흐름	트리거 이벤트	수행 테스트 항목
+feature → feature	Merge or PR	없음
+feature → develop	Merge or PR	정적 분석, 타입 검사
+develop → release/*	Merge or PR	단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트
+release/* → main	Merge or PR	없음
+•	feature → feature
+같은 feature 브랜치 간의 머지나 PR 시점에는 CI 파이프라인이 트리거되지 않으며, 테스트는 전혀 수행되지 않는다.
+•	feature → develop
+develop 브랜치로 병합(Pull Request 또는 Merge) 시,
+기초 코드 품질 검사 단계인 정적 분석 및 타입 검사만 수행된다.
+o	프론트엔드: ESLint, TypeScript
+o	백엔드: Checkstyle, Java compile
+이 과정은 코드 스타일과 타입 안정성을 확보하여, 품질이 낮은 코드가 통합되는 것을 방지한다.
+•	develop → release/
+운영 환경 반영 전 전체 테스트가 수행되는 핵심 검증 단계이다.
+o	단위 테스트
+	프론트: Jest
+	백엔드: JUnit + Mockito (클래스/서비스 단위)
+o	통합 테스트
+	프론트: 없음
+	백엔드: SpringBootTest (DB 연동 및 서비스 흐름)
+o	E2E 테스트
+	프론트: Cypress (브라우저 시뮬레이션)
+	백엔드: MockMvc (컨트롤러 시뮬레이션)
+o	빌드 테스트
+	프론트: JavaScript 번들링
+	백엔드: Gradle build (JAR 생성)
+•	release → main
+운영 반영을 위한 최종 병합 브랜치지만, CI 테스트는 실행되지 않으며,
+현재 CD가 구성되지 않았기 때문에 배포는 수동으로 수행된다.
+ 
 
 
-브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목
--- | -- | --
-feature → feature | Merge or PR | 없음
-feature → develop | Merge or PR | 정적 분석, 타입 검사
-develop → release/* | Merge or PR | 단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트
-release/* → main | Merge or PR | 없음
 
 
-<hr>
-<h3>GitHub Actions 기반 CI 파이프라인 단계 구성</h3>
-<ol>
-<li>
-<p><strong>코드 체크아웃 단계</strong></p>
-<ul>
-<li>
-<p>GitHub 저장소의 코드를 가져오고, 필요 시 .env 등 설정 파일 포함</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>환경 구성 단계</strong></p>
-<ul>
-<li>
-<p><code inline="">ubuntu-latest</code> 환경에 Node.js, Java 17, MySQL 세팅</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>정적 분석 단계</strong></p>
-<ul>
-<li>
-<p>프론트: ESLint, TypeScript</p>
-</li>
-<li>
-<p>백엔드: Checkstyle, Java 컴파일</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>테스트 단계</strong></p>
-<ul>
-<li>
-<p>프론트 단위 테스트: Jest</p>
-</li>
-<li>
-<p>백엔드 단위 테스트: JUnit + Mockito</p>
-</li>
-<li>
-<p>백엔드 통합 테스트: SpringBootTest</p>
-</li>
-<li>
-<p>프론트/백 E2E 테스트:</p>
-<ul>
-<li>
-<p>프론트: Cypress</p>
-</li>
-<li>
-<p>백엔드: MockMvc</p>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>빌드 단계</strong></p>
-<ul>
-<li>
-<p>프론트: <code inline="">npm run build</code></p>
-</li>
-<li>
-<p>백엔드: <code inline="">./gradlew build</code></p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>산출물 저장</strong></p>
-<ul>
-<li>
-<p><code inline="">upload-artifact</code>로 번들 및 JAR 저장 (또는 S3/Nexus 업로드)</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>배포 트리거</strong></p>
-<ul>
-<li>
-<p>main 브랜치 머지 시 수동 배포</p>
-</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h3>GitHub Actions 설정 예시</h3>
-<pre><code class="language-yaml">yaml
+2.2 테스트 도구별 선택 비교 및 분석
+프론트엔드 테스트 도구 비교
+테스트 유형	도구	장점	단점	선택 여부 및 이유
+정적 분석	ESLint	널리 쓰이고 설정 유연함	설정 초기 학습 필요	선택 - 코드 일관성 유지 및 빠른 피드백을 위해 선택
+타입 검사	TypeScript	정적 타입 검사로 오류 사전 방지 가능	런타임 오류는 포착 못함	선택 - 타입 안정성 확보를 위해 사용
+단위 테스트	Jest	React에 최적화, 빠른 실행 속도	복잡한 E2E 커버 어려움	선택 - 컴포넌트 단위 검증용으로 사용
+E2E 테스트	Cypress	브라우저 기반 시뮬레이션, UI 전체 흐름 테스트 가능	실제 배포 환경과 완전히 동일하지는 않음	선택 - 비용 효율성과 설정 편의성 때문에 선택 (stage VPC 없음)
+ 
+백엔드 테스트 도구 비교
+테스트 유형	도구	장점	단점	선택 여부 및 이유
+정적 분석	Checkstyle	Java 스타일 규칙 검증 가능	보일러플레이트 경고 많음	선택 - Java 코드 표준화 목적 사용
+타입 검사	Java 컴파일	컴파일 타임 오류 감지	런타임 오류는 미포착	선택 - 필수 적용 (기본 언어 특성)
+단위 테스트	JUnit	표준 Java 테스트 프레임워크	코드 작성이 비교적 길다	선택 - 가장 널리 사용되고, Spring과 호환성 우수
+	TestNG	병렬 테스트 지원, 유연한 의존성 설정	JUnit보다 생태계 작음	비선택 - 유지관리와 학습성 고려하여 JUnit 우선 적용
+통합 테스트	SpringBootTest	컨텍스트 전체 로딩으로 실제 DB 흐름 테스트 가능	느린 실행 속도	선택 - DB 흐름 포함 테스트에 필요
+E2E 테스트	MockMvc	Controller, Filter 단위 요청 시뮬레이션 가능	실제 브라우저 기반 아님	선택 - 서버 사이드 시나리오 검증용 사용
+
+2.3 최종 브랜치 흐름 & 프론트 vs 백 테스트 도구 표
+브랜치 흐름	테스트 단계	프론트 도구	백엔드 도구
+feature → develop	정적 분석	ESLint	Checkstyle
+	타입 검사	TypeScript	Java compile
+develop → release/*	단위 테스트	Jest (React)	JUnit + Mockito (클래스, 서비스 단위)
+	통합 테스트	-	SpringBootTest (DB 연동, 서비스 흐름)
+	E2E 테스트	Cypress (브라우저 시뮬레이션)	MockMvc (Controller 단위 시뮬레이션)
+	빌드 테스트	JS 번들링	Gradle build (JAR 생성)
+ 
+GitHub Actions 기반 CI 파이프라인 단계 구성
+1.	코드 체크아웃 단계
+o	GitHub 저장소의 코드를 가져오고, 필요 시 .env 등 설정 파일 포함
+2.	환경 구성 단계
+o	ubuntu-latest 환경에 Node.js, Java 17, MySQL 세팅
+3.	정적 분석 단계
+o	프론트: ESLint, TypeScript
+o	백엔드: Checkstyle, Java 컴파일
+4.	테스트 단계
+o	프론트 단위 테스트: Jest
+o	백엔드 단위 테스트: JUnit + Mockito
+o	백엔드 통합 테스트: SpringBootTest
+o	프론트/백 E2E 테스트:
+	프론트: Cypress
+	백엔드: MockMvc
+5.	빌드 단계
+o	프론트: npm run build
+o	백엔드: ./gradlew build
+6.	산출물 저장
+o	upload-artifact로 번들 및 JAR 저장 (또는 S3/Nexus 업로드)
+7.	배포 트리거
+o	main 브랜치 머지 시 수동 배포
+ 
+GitHub Actions 설정 
+yaml
 name: CI Pipeline
 
 on:
@@ -138,7 +136,7 @@ on:
 
 jobs:
   feature-to-develop-tests:
-    if: github.ref == 'refs/heads/develop' &amp;&amp; github.event_name == 'pull_request'
+    if: github.ref == 'refs/heads/develop' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -158,11 +156,35 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # 프론트: 정적 분석 + 타입 검사
       - name: Run ESLint
         run: npm run lint
 
       - name: TypeScript Type Check
         run: tsc --noEmit
 
-      - name: Run Checkst
-</code></pre></body></html>
+      # 백엔드: 정적 분석 + 타입 검사
+      - name: Run Checkstyle
+        run: ./gradlew checkstyleMain
+
+      - name: Java Compile (타입 검사)
+        run: ./gradlew compileJava
+
+  release-tests:
+    if: startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java 
+결론
+이번 CI 설계는 GitHub Actions를 기반으로, 프론트/백 분리된 스택과 비용 최적화 전략에 맞춰 구성되었다. 특히 E2E 테스트는 VPC 환경을 따로 만들지 않고 Cypress 및 Mock 기반으로 구현함으로써 실제 운영 환경과의 간극을 줄이면서도 비용을 대폭 절감하였다.
+테스트 도구는 각 테스트 유형별로 여러 대안을 비교해 적절한 근거와 함께 선택하였고, 모든 파이프라인은 브랜치 전략과 유기적으로 연계되어 있어 높은 품질과 효율성을 동시에 달성할 수 있도록 설계되었다. 이 설계는 빠른 피드백, 낮은 비용, 높은 재현성을 모두 만족시킬 수 있는 실용적인 CI 파이프라인 구조로 기능할 것이다.
+
