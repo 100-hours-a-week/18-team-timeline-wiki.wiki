@@ -337,8 +337,8 @@ pipeline {
 | Jenkins → S3 (Artifact 다운로드) | IAM Role                      | EC2 인스턴스의 IAM Role로 인증 후 `aws s3 cp` 수행 |
 | Jenkins → GitHub (Release 다운로드 등) | Personal Access Token (PAT) | GitHub API 사용 시 토큰 인증 (예: `curl`로 Release 다운로드 시) |
 
-
 </br>
+
 ---
 
 ### 2. Roll-back (Triggered by GitHub Actions, Executed by Jenkins)
@@ -347,7 +347,7 @@ pipeline {
 - 트리거 위치: `./github/workflows/rollback-trigger.yml`
 - 실행 주체: Jenkins 파이프라인 Job (`rollback-production`)
 
----
+
 
 #### 트리거 조건
 
@@ -373,7 +373,6 @@ jobs:
 - **수동 트리거**
     - Jenkins UI에서 직접 파라미터 입력 후 `rollback-production` Job 실행
 
----
 
 #### Jenkins Job 파라미터 정의
 
@@ -384,7 +383,6 @@ jobs:
 | `TF_STATE_FILE`  | 상태 파일 이름 (예: green.tfstate)                     | TARGET_SLOT 기준 자동 계산    |
 | `ROLLBACK_TYPE`  | 롤백 방식 (traffic-switch 또는 redeploy)              | GitHub Actions 또는 수동 입력 |
 
----
 
 #### 주요 단계 정의 (Jenkins Pipeline)
 
@@ -483,8 +481,6 @@ jobs:
   }
 }
 </code></pre>
-
----
 
 #### 보안 및 인증 정보
 
