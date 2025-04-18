@@ -30,13 +30,41 @@
 <p>브랜치 전략은 main, develop, release, feature로 구분되며, 각각의 목적에 따라 수행되는 테스트 단계가 다른다.</p>
 <h3>2.1 브랜치 전략 및 CI 트리거 정책</h3>
 <img width="452" alt="image" src="https://github.com/user-attachments/assets/f586a5d3-4664-4da6-b391-425f35e53813" />
+| 브랜치 흐름          | 트리거 이벤트 | 수행 테스트 항목                                     |
+|----------------------|----------------|------------------------------------------------------|
+| feature → feature     | Merge or PR    | 없음                                                 |
+| feature → develop     | Merge or PR    | 정적 분석, 타입 검사                                 |
+| develop → release/*   | Merge or PR    | 단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트     |
+| release/* → main      | Merge or PR    | 없음                                                 |
 
-<html><head></head><body>
-브랜치 흐름 | 트리거 이벤트 | 수행 테스트 항목
--- | -- | --
-feature → feature | Merge or PR | 없음
-feature → develop | Merge or PR | 정적 분석, 타입 검사
-develop → release/* | Merge or PR | 단위 테스트, 통합 테스트, E2E 테스트, 빌드 테스트
-release/* → main | Merge or PR | 없음
+#### • feature → feature
+같은 feature 브랜치 간의 머지나 PR 시점에는 CI 파이프라인이 트리거되지 않으며, 테스트는 전혀 수행되지 않는다.
 
-</body></html>
+#### • feature → develop
+develop 브랜치로 병합(Pull Request 또는 Merge) 시,  
+기초 코드 품질 검사 단계인 정적 분석 및 타입 검사만 수행된다.
+
+- 프론트엔드: ESLint, TypeScript  
+- 백엔드: Checkstyle, Java compile
+
+이 과정은 코드 스타일과 타입 안정성을 확보하여, 품질이 낮은 코드가 통합되는 것을 방지한다.
+
+#### • develop → release/*
+운영 환경 반영 전 전체 테스트가 수행되는 핵심 검증 단계이다.
+
+- 단위 테스트  
+  - 프론트: Jest  
+  - 백엔드: JUnit + Mockito (클래스/서비스 단위)
+- 통합 테스트  
+  - 프론트: 없음  
+  - 백엔드: SpringBootTest (DB 연동 및 서비스 흐름)
+- E2E 테스트  
+  - 프론트: Cypress (브라우저 시뮬레이션)  
+  - 백엔드: MockMvc (컨트롤러 시뮬레이션)
+- 빌드 테스트  
+  - 프론트: JavaScript 번들링  
+  - 백엔드: Gradle build (JAR 생성)
+
+#### • release/* → main
+운영 반영을 위한 최종 병합 브랜치지만, CI 테스트는 실행되지 않으며  
+현재 CD가 구성되지 않았기 때문에 배포는 수동으로 수행된다.
