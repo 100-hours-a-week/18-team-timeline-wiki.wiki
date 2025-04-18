@@ -340,6 +340,21 @@ pipeline {
 
 ### 2. Roll-back
 
+#### 워크플로 이름 및 위치
+- 이름: `rollback-production`
+- 위치: `./github/workflows/`
+
+</br>
+
+#### 트리거 조건
+- `main` 브랜치에 push 발생 시 자동 실행
+```yaml
+on:
+  push:
+    branches:
+      - main
+```
+
 ### 3. Deploy to stage + E2E test
 
 ## Monitoring
