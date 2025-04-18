@@ -373,5 +373,92 @@ E2E 테스트 | 사용자 시나리오 검증 | Cypress, MockMvc
       - run: echo "현재 CD 파이프라인은 구성되어 있지 않으며, 수동 배포가 필요하다"
 </code></pre>
 <hr>
+<h4>4) 테스트 커버리지 목표</h4>
+<ul>
+<li>
+<p><strong>백엔드 (JUnit 기준):</strong> 전체 라인 기준 80% 이상</p>
+</li>
+<li>
+<p><strong>프론트엔드 (Jest 기준):</strong> Statement 기준 70% 이상</p>
+</li>
+<li>
+<p>현재는 CI 실패 조건에 커버리지 하한선은 지정하지 않으며, 추후 codecov 연동 가능</p>
+</li>
+<li>
+<p>커버리지 리포트는 <code inline="">upload-artifact</code>를 통해 저장</p>
+</li>
+</ul>
+<hr>
+<h4>5) 빌드 성공 조건</h4>
+<ul>
+<li>
+<p>모든 테스트 단계 성공 시 다음 단계로 진행</p>
+</li>
+<li>
+<p>필수 조건:</p>
+<ul>
+<li>
+<p>린트 및 타입 검사 통과</p>
+</li>
+<li>
+<p>단위 테스트 통과</p>
+</li>
+<li>
+<p>빌드 완료</p>
+</li>
+</ul>
+</li>
+<li>
+<p>release 브랜치에서 실패 시 main 병합 금지</p>
+</li>
+</ul>
+<hr>
+<h4>6) 실패 시 알림 연동</h4>
+<ul>
+<li>
+<p>Discord Webhook을 통해 알림 발송 가능</p>
+</li>
+</ul>
+<pre><code class="language-yaml">- name: Discord Notify (on failure)
+  if: failure()
+  uses: Ilshidur/action-discord@v2
+  with:
+    webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+    embeds: |
+      [
+        {
+          "title": "Workflow Failure",
+          "color": 15158332,
+          "fields": [
+            { "name": "Repository", "value": "${{ github.repository }}", "inline": true },
+            { "name": "Commit", "value": "${{ github.sha }}", "inline": true },
+            { "name": "Message", "value": "${{ github.event.head_commit.message }}", "inline": false },
+            { "name": "Author", "value": "${{ github.event.head_commit.author.name }}", "inline": true }
+          ]
+        }
+      ]
+</code></pre>
+<ul>
+<li>
+<p>PR 실패 시 GitHub UI에 X 표시, 자동 머지 방지</p>
+</li>
+<li>
+<p>워크플로 전체 실행 로그도 GitHub Actions에서 확인 가능</p>
+</li>
+</ul>
+<hr>
+<h4>7) CI 결과 활용 방안</h4>
+<ul>
+<li>
+<p>GitHub README에 빌드 상태 배지(badge) 표시</p>
+</li>
+<li>
+<p>GitHub PR 내 상태 체크 (✅ / ❌)로 리뷰 시 참고</p>
+</li>
+<li>
+<p>커버리지 리포트, 테스트 로그 등은 모두 GitHub Actions 내부에서 시각화 가능</p>
+</li>
+</ul>
+<hr>
 <h3>결론</h3>
 <p>설계된 CI 파이프라인은 브랜치별 테스트 범위를 구분하면서, React + Spring Boot + MySQL 환경에 최적화된 자동화를 구현하고 있다. GitHub Actions의 이벤트 기반 구조를 활용하여 정적 분석부터 통합 테스트, E2E 테스트, 빌드 및 산출물 저장까지 완전한 품질 검증 흐름을 만들었다. 테스트 실패 시 즉각적인 피드백과 알림 전파, 커버리지 추적, 배포 트리거 연계까지 고려하여 실질적인 DevOps 기반의 CI 환경이 마련되었다.</p></body></html>
