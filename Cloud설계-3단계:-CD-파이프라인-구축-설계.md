@@ -492,7 +492,122 @@ jobs:
 
 ---
 
-### 3. Deploy to stage + E2E test
+### 3. E2E Test for FE-BE Integration
+
+#### 워크플로 이름 및 위치
+- 이름: `fe-be-e2e-test`
+- 위치: `./github/workflows/fe-be-e2e-test.yml`
+
+</br>
+
+#### 트리거 조건
+- `fe`, `be` 레포지토리에 변경이 감지되었을 때 실행
+```yaml
+on:
+  push:
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+```
+
+</br>
+
+#### 입력값 및 변수 정의
+
+| 변수 이름        | 설명                                                               | 정의 방식                     |
+|------------------|--------------------------------------------------------------------|------------------------------|
+| `BE_PORT`        | BE 테스트 서버 포트                                                | GitHub Actions 내에서 지정   |
+| `PROFILE`        | Spring Boot profile (`test`) 지정                                  | GitHub Actions에서 고정 입력 |
+| `AI_MOCK_MODE`   | AI API 호출 방식 선택 (mock 또는 prod 호출)                         | GitHub Actions 환경변수      |
+| `CYPRESS_BASE_URL` | Cypress에서 테스트할 FE 서비스 주소 (`http://localhost:3000`)   | GitHub Actions에서 전달      |
+
+</br>
+
+#### 주요 단계 정의
+
+| 단계                     | 설명                                                       | 기술 스택                             |
+|--------------------------|------------------------------------------------------------|----------------------------------------|
+| Checkout frontend/backend | FE와 BE 레포를 동시에 불러옴                                | GitHub Actions                          |
+| Build frontend            | FE 번들 빌드 (`npm run build`)                            | Node.js, npm                            |
+| Start backend             | Spring Boot test profile로 BE 실행                         | Java 17, Gradle, test profile + mock    |
+| Run Cypress               | Cypress로 브라우저 기반 시나리오 테스트 수행              | Cypress                                 |
+
+</br>
+
+#### 상태 관리 및 배포 대상
+
+- 이 테스트는 **운영 배포가 아닌**, GitHub Actions에서 **FE ↔ BE 통합 시나리오 검증을 위한 일시적 환경**을 구성함.
+- BE는 `test` profile로 실행되며, 내부 AI 호출은 아래 기준에 따라 작동:
+  - `AI_MOCK_MODE=mock` → 내부 더미 응답 사용
+  - `AI_MOCK_MODE=prod` → 실제 운영 AI 서버와 통신
+- BE 포트는 `8080`으로 고정하고, Cypress는 `CYPRESS_BASE_URL=http://localhost:3000` 을 통해 FE와 연결
+
+</br>
+
+#### 주요 단계 적용 방식
+
+##### 1. Checkout frontend/backend
+```yaml
+- name: Checkout frontend
+  uses: actions/checkout@v4
+  with:
+    path: frontend
+
+- name: Checkout backend
+  uses: actions/checkout@v4
+  with:
+    repository: myorg/backend-repo
+    path: backend
+```
+
+##### 2. Build frontend
+```yaml
+- name: Build FE
+  run: |
+    cd frontend
+    npm ci
+    npm run build
+```
+
+##### 3. Start backend (test profile)
+```yaml
+- name: Start BE with test profile
+  run: |
+    cd backend
+    ./gradlew build
+    nohup java -jar build/libs/app.jar \
+      --spring.profiles.active=test \
+      --ai.mock.mode=${{ env.AI_MOCK_MODE }} \
+      --server.port=8080 &
+```
+
+##### 4. Run Cypress
+```yaml
+- name: Run Cypress tests
+  run: |
+    cd frontend
+    npx cypress run --config baseUrl=http://localhost:3000
+```
+
+</br>
+
+#### 실패 처리 전략
+
+- Cypress 테스트 실패 시 워크플로는 실패로 처리됨
+- 테스트 결과는 GitHub Actions Summary에 자동 기록됨
+- 특정 에러 패턴 (`connect ECONNREFUSED`, `timeout`, `unexpected response`) 에 대해 슬랙 알림 연동 가능
+- 불안정한 테스트의 경우 `retries` 옵션을 활용
+
+</br>
+
+#### 보안 및 인증 정보
+
+| 항목                             | 인증 방식                      | 설명 |
+|----------------------------------|-------------------------------|------|
+| GitHub Actions → BE 실행 시 환경 제어 | 환경변수/Secrets 사용 | `AI_MOCK_MODE` 및 `PROFILE` 값 지정 |
+| BE 내부 AI 연동 (prod)         | API Key 또는 인증 토큰 사용 | GitHub Secrets로 저장하여 `--ai.token=$TOKEN` 전달 |
+| Cypress → 로컬 FE 연결        | `localhost:3000` 기준        | 포트 충돌 방지를 위한 고정 값 사용 |
+
 
 ## Monitoring
 
