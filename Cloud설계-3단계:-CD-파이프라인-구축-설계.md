@@ -715,6 +715,10 @@ on:
 
 ![모니터링 다이어그램](https://github.com/user-attachments/assets/50e3aa1e-5330-4bc5-9b73-a19530d87aef)
 
+현재 모니터링 시스템은 Scouter를 통해 BE 성능 지표, CloudWatch를 통해 로그 기반 알람을 수집합니다.
+Grafana 대시보드를 통해 실시간 시각화를 제공하고 있으며, CloudWatch Alarm은 이상 징후 감지 시
+Lambda를 통해 GitHub Actions를 트리거하여 Jenkins 롤백 파이프라인을 호출합니다.
+
 ### 메트릭 수집 정의
 
 | 범주                      | 주요 항목                                | 도구                          |
