@@ -1,4 +1,4 @@
-# 🍊 탐나라
+![header](https://capsule-render.vercel.app/api?type=wave&color=FDFAF7&height=300&section=header&text=🍊Tamnara🍊&fontSize=70)
 
 ### 프로젝트 기간: 2025.04.01 ~ 2025.08.01 <br>
 ### [서비스 바로가기](your-link)
