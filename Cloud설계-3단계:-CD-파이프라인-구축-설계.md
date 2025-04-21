@@ -745,7 +745,7 @@ Lambda를 통해 GitHub Actions를 트리거하여 Jenkins 롤백 파이프라�
 | AI 응답 지연 | 평균 응답 시간 > x분(AI 팀과 협의 후 자세한 수치 결정)| 모델 응답 장애 감지 |
 | 시스템 과부화 | CPU > 80%(3분 연속)| 리소스 과부화 탐지 |
 
-### 자동 롤백 트리거
+### 롤백 트리거
 
 - Auto Roll-back: CloudWatch Alarm → Lambda → GitHub Actions Dispatch
 - Manual Roll-back: GitHub Actions → Jenkins curl 호출로 롤백 수행
