@@ -20,12 +20,7 @@
 <h3>결론</h3>
 <p>Jenkins, GitLab CI, CircleCI 등 여러 CI 도구들이 존재하지만, GitHub Actions는 GitHub 기반 프로젝트에 특화된 구조와 높은 통합성, 설정의 간결함, 실행 환경 구성의 유연성 면에서 우리 프로젝트에 가장 적합한 도구이다. CI/CD 파이프라인을 빠르게 구축하고 유지 관리 부담을 줄이며, 테스트 자동화와 협업 효율을 극대화할 수 있다는 점에서 GitHub Actions는 가장 실용적인 선택이라 할 수 있다.</p></body></html>
 
-<html><head></head><body><h2>2. CI 파이프라인 설계</h2>
-<p>이번 프로젝트에서는 GitHub Actions를 기반으로 한 CI(지속적 통합) 파이프라인을 설계하였다. 프론트엔드는 React, 백엔드는 Spring Boot, 데이터베이스는 MySQL로 구성되어 있으며, 비용 절감을 위해 별도의 stage VPC를 운영하지 않고 prod VPC만 사용한다. 이에 따라 E2E 테스트 환경도 클라우드 자원을 소모하지 않는 툴 기반으로 수행하도록 구성하였다.</p>
-<p>브랜치 전략은 <code inline="">main</code>, <code inline="">develop</code>, <code inline="">release</code>, <code inline="">feature</code>로 구분되며, 각각의 목적에 따라 수행되는 테스트 단계가 다르다.</p>
-
-
-# 2. CI 파이프라인 설계 보고서
+# 2. CI 파이프라인 설계 
 
 이번 프로젝트는 GitHub Actions 기반의 CI(지속적 통합) 파이프라인을 설계하여, stage VPC 없이도 실제 prod 환경 내 구성된 서버를 이용한 유사 통합 테스트 및 E2E 테스트를 수행할 수 있도록 구현하였다.
 
