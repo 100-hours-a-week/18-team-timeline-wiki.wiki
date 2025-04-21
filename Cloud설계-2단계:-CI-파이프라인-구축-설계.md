@@ -251,3 +251,206 @@ public class NewsSummaryE2ETest {
 4. 성공 시 병합 가능, 실패 시 Discord 알람 → 수동 롤백
 
 ---
+
+## 2.4 운영 DB 테스트 시 고려사항
+
+- 운영 DB를 테스트에 활용할 경우 다음을 준수함:
+
+  - 식별 가능한 테스트 전용 입력값 사용  
+    → 예: `newsTitle: "CI_TEST_뉴스"` 형태로 구분 가능하도록 설정
+  - 테스트 종료 후 해당 데이터 삭제  
+    → `@AfterEach` 활용하여 자동 삭제 처리
+  - AI 서버 오류 또는 응답 지연 발생 가능성 대비  
+    → `RestTemplate` timeout 설정 및 `try-catch` 예외 처리 적용
+
+---
+
+## 2.5 Discord 알림 연동 보고서 (프론트엔드 / 백엔드 / AI)
+
+### ✅ 프론트엔드 테스트 실패 알림
+
+- **실패 감지 방식**
+  - 각 테스트 단계에 `continue-on-error: true` 설정
+  - 로그를 `.log` 파일로 저장하고, 실패 여부 수동 감지
+
+- **에러 로그 수집 및 Discord 발송**
+  - 로그 존재 여부 확인 후 `full_error.log` 에만 실패 로그 추가
+  - GitHub Actions 환경 변수 등록 후 Discord 메시지에 포함
+
+---
+
+### ✅ 백엔드 테스트 실패 알림
+
+- **실패 감지 방식**
+  - `--stacktrace` 옵션으로 gradle 로그 수집
+  - 실패한 gradle 단계 로그만 별도 `.log` 파일로 저장
+
+- **에러 로그 수집 및 Discord 발송**
+  - 로그가 존재할 경우에만 Discord 전송
+  - 테스트 실패 시 GitHub PR 병합 차단 처리
+  - 테스트 데이터는 `@AfterEach` 로 운영 DB에서 자동 삭제됨
+
+---
+
+### ✅ AI 테스트 실패 알림
+
+- **실패 감지 방식**
+  - 백엔드 E2E 테스트 중 HTTP 응답 코드가 `200`이 아니거나,
+    결과가 유효하지 않으면 실패 처리
+  - GitHub Actions에서 자동 실패 감지
+
+- **에러 로그 수집 및 Discord 발송**
+  - 실패 시 Discord로 상세 에러 로그 포함 메시지 전송
+  - AI는 자동 롤백이 아닌 **수동 롤백 전략** 채택
+  - Discord를 통해 개발자에게 실시간 알림 전달
+
+---
+
+## GitHub Actions Workflow 스크립트 (프론트엔드 / 백엔드 / AI)
+
+```yaml
+jobs:
+  ### 1. Frontend 테스트 및 Discord 알림
+  frontend-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Run ESLint
+        id: eslint
+        run: |
+          npm run lint 2>eslint.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Run TypeScript Check
+        id: tsc
+        run: |
+          tsc --noEmit 2>tsc.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Run Jest Unit Test
+        id: jest
+        run: |
+          npm test 2>jest.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Run Cypress E2E
+        id: cypress
+        run: |
+          npx cypress run 2>cypress.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Collect Frontend Error Logs
+        id: collect-frontend
+        run: |
+          echo "[프론트엔드 오류 로그]" > frontend_error.log
+          if grep -q . eslint.log; then echo "- ESLint 오류" >> frontend_error.log && cat eslint.log >> frontend_error.log; fi
+          if grep -q . tsc.log; then echo "- TypeScript 오류" >> frontend_error.log && cat tsc.log >> frontend_error.log; fi
+          if grep -q . jest.log; then echo "- Jest 오류" >> frontend_error.log && cat jest.log >> frontend_error.log; fi
+          if grep -q . cypress.log; then echo "- Cypress 오류" >> frontend_error.log && cat cypress.log >> frontend_error.log; fi
+
+          echo "FRONT_FAIL_MESSAGE<<EOF" >> $GITHUB_ENV
+          cat frontend_error.log >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      - name: Discord Notify (Frontend)
+        if: failure()
+        uses: Ilshidur/action-discord@v2
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          embeds: |
+            [
+              {
+                "title": "프론트엔드 테스트 실패",
+                "fields": [
+                  { "name": "브랜치", "value": "${{ github.ref_name }}" },
+                  { "name": "에러 로그", "value": "${{ env.FRONT_FAIL_MESSAGE }}" }
+                ]
+              }
+            ]
+
+  ### 2. Backend 테스트 및 Discord 알림
+  backend-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Run Checkstyle
+        id: checkstyle
+        run: |
+          ./gradlew checkstyleMain 2>checkstyle.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Java Compile
+        id: compile
+        run: |
+          ./gradlew compileJava 2>compile.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Run Unit Test
+        id: junit
+        run: |
+          ./gradlew test 2>junit.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Run Integration Test (SpringBootTest)
+        id: integration
+        run: |
+          ./gradlew integrationTest 2>integration.log || echo "::set-output name=status::failure"
+        continue-on-error: true
+
+      - name: Collect Backend Error Logs
+        id: collect-backend
+        run: |
+          echo "[백엔드 오류 로그]" > backend_error.log
+          if grep -q . checkstyle.log; then echo "- Checkstyle 오류" >> backend_error.log && cat checkstyle.log >> backend_error.log; fi
+          if grep -q . compile.log; then echo "- 컴파일 오류" >> backend_error.log && cat compile.log >> backend_error.log; fi
+          if grep -q . junit.log; then echo "- 단위 테스트 오류" >> backend_error.log && cat junit.log >> backend_error.log; fi
+          if grep -q . integration.log; then echo "- 통합 테스트 오류" >> backend_error.log && cat integration.log >> backend_error.log; fi
+
+          echo "BACK_FAIL_MESSAGE<<EOF" >> $GITHUB_ENV
+          cat backend_error.log >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      - name: Discord Notify (Backend)
+        if: failure()
+        uses: Ilshidur/action-discord@v2
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          embeds: |
+            [
+              {
+                "title": "백엔드 테스트 실패",
+                "fields": [
+                  { "name": "브랜치", "value": "${{ github.ref_name }}" },
+                  { "name": "에러 로그", "value": "${{ env.BACK_FAIL_MESSAGE }}" }
+                ]
+              }
+            ]
+
+  ### 3. AI 테스트 결과 Discord 알림 (백엔드가 요청)
+  ai-verification-tests:
+    runs-on: ubuntu-latest
+    needs: [backend-tests]
+
+    steps:
+      - name: Notify on AI Failure (수동 롤백 유도)
+        if: failure()
+        uses: Ilshidur/action-discord@v2
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          embeds: |
+            [
+              {
+                "title": "AI 응답 실패",
+                "fields": [
+                  { "name": "브랜치", "value": "${{ github.ref_name }}" },
+                  { "name": "에러 원인", "value": "응답 없음 / 500 오류 등으로 백엔드 E2E 테스트 실패" }
+                ]
+              }
+            ]
+
