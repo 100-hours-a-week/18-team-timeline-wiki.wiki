@@ -43,7 +43,8 @@
 ---
 
 ## 2.2 브랜치 전략 및 CI 트리거 정책
-<img width="452" alt="image" src="https://github.com/user-attachments/assets/dc6f8e06-adf3-497a-b02f-28f2a519f68b" />
+<img width="452" alt="image" src="https://github.com/user-attachments/assets/2afc245a-4dd7-4b46-b1d7-53fac6c75951" />
+
 
 | 브랜치 흐름           | 트리거 이벤트 | 수행 테스트 항목                                               | 실패 시 PR 병합 제한 |
 |------------------------|----------------|------------------------------------------------------------------|----------------------|
@@ -144,3 +145,114 @@ describe('뉴스 요약 생성 및 삭제 테스트', () => {
     }
   });
 });
+
+## ✅ 백엔드 테스트 전략
+
+### 전체 흐름
+`release` 브랜치 PR or Merge 시점에 모든 테스트가 실행된다.
+
+| 테스트 항목 | 도구 | 시나리오 설명 | 테스트 커버리지 설명 |
+|-------------|------|----------------|------------------------|
+| 정적 분석 | Checkstyle | 코드 스타일 규칙 위반 발생 시 병합 차단 | 전체 Java 소스 코드의 코드 스타일 준수율 100%를 목표로 검사 수행 |
+| 타입 검사 | Java Compile | 컴파일 오류 발생 시 병합 차단 | 전 클래스 및 서비스 계층의 타입 유효성 100% 보장 |
+| 단위 테스트 | JUnit + Mockito | 서비스, 리포지토리 단위 메서드의 정상 동작 여부 검증 | 라인 커버리지 90%, 함수 커버리지 85% 이상 기준 설정 (JaCoCo 기준) |
+| 통합 테스트 | @SpringBootTest | 실제 DB 연동 기반의 전체 스프링 컨텍스트 내 서비스 흐름 검증 | 엔드포인트 및 비즈니스 로직 흐름 단위 커버리지 측정 (CI 단계 내 리포트 자동화) |
+| E2E 테스트 | MockMvc + RestTemplate | 프론트 요청 시뮬레이션 → prod AI 서버 요청 전송 및 응답 수신 검증 | 실제 사용자 흐름 중심 주요 API 호출 커버리지 확보 (실행 경로 기준 시나리오 완전성 확보) |
+
+---
+
+### E2E 테스트 흐름 예시 (백엔드 기준)
+
+1. `@SpringBootTest`로 백엔드 서버 전체 기동 (RANDOM_PORT)
+2. 테스트 메서드에서 `MockMvc`로 프론트 요청 시뮬레이션 (예: `/summarize-news`)
+3. 내부적으로 `RestTemplate` 사용해 prod AI 서버에 요청 전송
+4. 받은 결과를 DB에 저장하고 응답 반환
+5. DB 저장 여부 확인 후 삭제 처리 (`@AfterEach`)
+
+> 테스트 실패 시:
+> - GitHub PR 병합 자동 차단
+> - Discord 알림 전송
+
+---
+
+### 테스트 코드 예시 (백엔드)
+
+```java
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureMockMvc
+public class NewsSummaryE2ETest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private SummaryRepository summaryRepository;
+
+    private static final String TEST_TITLE = "CI_TEST_뉴스 제목";
+
+    @Test
+    public void 뉴스요약_응답_및_저장_검증() throws Exception {
+        // 테스트 요청 데이터
+        String requestBody = new ObjectMapper().writeValueAsString(
+            new NewsSummaryRequest("뉴스 본문 내용", TEST_TITLE)
+        );
+
+        // 프론트 요청 시뮬레이션 → 백 → AI → 백
+        MvcResult result = mockMvc.perform(post("/summarize")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+            .andExpect(status().isOk())
+            .andReturn();
+
+        // 응답 확인
+        String response = result.getResponse().getContentAsString();
+        assertThat(response).contains("요약");
+
+        // DB 저장 여부 확인
+        Optional<Summary> saved = summaryRepository.findByTitle(TEST_TITLE);
+        assertThat(saved).isPresent();
+    }
+
+    // 테스트 후 자동 삭제
+    @AfterEach
+    void cleanup() {
+        summaryRepository.deleteAllByTitleStartingWith("CI_TEST_");
+    }
+}
+```
+
+---
+
+### 운영 DB 사용 시 유의사항
+
+- 테스트 전용 prefix (예: `CI_TEST_`)를 포함한 데이터로 요청
+- `@AfterEach` 로 해당 데이터만 삭제
+- 예외 처리를 통한 장애 방지
+
+---
+
+## ✅ AI 테스트 전략
+
+### 전체 흐름
+
+- AI는 수동 배포 방식 (main 브랜치 병합 후 GCP에 직접 배포)
+- 배포된 AI 서버는 prod 환경에 항상 떠 있음
+- 병합 이후 GitHub Actions 백엔드 테스트를 통해 검증
+
+| 테스트 항목 | 도구 / 방식 | 시나리오 설명 | 테스트 커버리지 설명 |
+|-------------|-------------|----------------|------------------------|
+| 유닛 테스트 | Pytest | 주요 처리 함수 단위로 입력값과 예상 결과값 비교 | 핵심 로직 함수 단위 기준 라인 커버리지 90% 이상 기준 유지 |
+| 모델 테스트 | Pytest + Fixture | 다양한 케이스에 대한 모델 응답 정확도 및 엣지 케이스 검증 | 분류 정확도 기준 주요 모델 응답값 분포 테스트 포함 (예외 처리 포함 커버리지 확보) |
+| 통합 테스트 | FastAPI TestClient | REST API 전체 응답 유효성 검증 및 status code 대응 확인 | HTTP status code 및 응답 body 기준 검증 경로 전체 커버리지 확보 |
+| E2E 테스트 | 백엔드 → AI 요청 흐름 | 백엔드 release 브랜치 CI 테스트 시점에서 prod AI 서버 응답 검증 | 실제 운영 통신 경로 기반 커버리지 확보, 예외 응답 발생 시 롤백 유도 로직 테스트 포함 |
+
+---
+
+### E2E 테스트 흐름 (AI 기준)
+
+1. AI 코드가 `main` 브랜치에 머지되면 GCP prod 서버에 수동 배포
+2. 백엔드의 `release` 브랜치 CI에서 prod AI 서버에 실제 요청 수행
+3. 응답 결과를 DB에 저장
+4. 성공 시 병합 가능, 실패 시 Discord 알람 → 수동 롤백
+
+---
