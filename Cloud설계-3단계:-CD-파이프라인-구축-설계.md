@@ -735,7 +735,16 @@ on:
 
 ### 알람 구성(CloudWatch Alarm 기준)
 
+| 이름                      | 조건                                | 목적               |
+|--------------------------|------------------------------------------|------------------------------|
+| API 5xx Spike | 5xx 비율 > 5%(5분 평균) | 배포 후 에러 여부 탐지 |
+| AI 응답 지연 | 평균 응답 시간 > x분(AI 팀과 협의 후 자세한 수치 결정)| 모델 응답 장애 감지 |
+| 시스템 과부화 | CPU > 80%(3분 연속)| 리소스 과부화 탐지 |
+
 ### 자동 롤백 트리거
+
+- Auto Roll-back: CloudWatch Alarm → Lambda → GitHub Actions Dispatch
+- Manual Roll-back: GitHub Actions → Jenkins curl 호출로 롤백 수행
 
 ## 클라우드 인프라 스트럭처
 
