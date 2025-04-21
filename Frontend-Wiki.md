@@ -1,4 +1,5 @@
-# 🍊 탐나라 Frontend Wiki
+![header](https://capsule-render.vercel.app/api?type=wave&color=FDFAF7&height=300&section=header&text=🍊Tamnara%20FE&fontSize=70)
+
 
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
 [Frontend Repository](여기에_프론트엔드_레포_URL_삽입)
