@@ -750,6 +750,8 @@ Lambda를 통해 GitHub Actions를 트리거하여 Jenkins 롤백 파이프라�
 - Auto Roll-back: CloudWatch Alarm → Lambda → GitHub Actions Dispatch
 - Manual Roll-back: GitHub Actions → Jenkins curl 호출로 롤백 수행
 
+### 대시보드 구성(Grafana)
+
 ## 클라우드 인프라 스트럭처
 
 
