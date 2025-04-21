@@ -1,4 +1,4 @@
-# 🍊 탐나라 Backend Wiki
+![header](https://capsule-render.vercel.app/api?type=wave&color=FDFAF7&height=300&section=header&text=🍊BackEnd%20Wiki&fontSize=70)
 
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
 [Backend Repository](여기에_백엔드_레포_URL_삽입)
@@ -16,7 +16,7 @@
 
 <br />
 
-## 📅 개발 일정
+## 개발 일정
 | 기간 | 주요 작업 | 비고 |
 |------|-------------|-------------|
 | 03/31 ~ 04/06 | 서비스 기획: 린 캔버스 | |
