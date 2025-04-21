@@ -754,4 +754,7 @@ Lambda를 통해 GitHub Actions를 트리거하여 Jenkins 롤백 파이프라�
 
 ## 클라우드 인프라 스트럭처
 
+![3단계 클라우드 인프라 스트럭처](https://github.com/user-attachments/assets/f3eac281-be41-4890-aba9-cf3ec569dc23)
+
+
 
