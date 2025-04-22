@@ -38,7 +38,8 @@
 ---
 
 ## 2.2 브랜치 전략 및 CI 트리거 정책
-<img width="452" alt="image" src="https://github.com/user-attachments/assets/2afc245a-4dd7-4b46-b1d7-53fac6c75951" />
+<img width="593" alt="image" src="https://github.com/user-attachments/assets/409c2e6e-209c-4740-9e47-6b7e6de3eabd" />
+
 
 
 | 브랜치 흐름           | 트리거 이벤트 | 수행 테스트 항목                                               | 실패 시 PR 병합 제한 |
