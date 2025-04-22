@@ -38,7 +38,7 @@
 ---
 
 ## 2.2 브랜치 전략 및 CI 트리거 정책
-<img width="593" alt="image" src="https://github.com/user-attachments/assets/409c2e6e-209c-4740-9e47-6b7e6de3eabd" />
+<img width="793" alt="image" src="https://github.com/user-attachments/assets/409c2e6e-209c-4740-9e47-6b7e6de3eabd" />
 
 
 
