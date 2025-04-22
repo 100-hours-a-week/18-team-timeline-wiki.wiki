@@ -59,3 +59,8 @@
 ### [5. Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud%EC%84%A4%EA%B3%84-5%EB%8B%A8%EA%B3%84:-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 
 ### [6. Kubernetes(AWS ECS or EKS)기반 배포 자동화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud%EC%84%A4%EA%B3%84-6%EB%8B%A8%EA%B3%84:-Kubernetes(AWS-ECS-or-EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
+
+1. Kubernetes 아키텍처 다이어그램
+2. 설계 상세 설명
+3. 타당성 보고서
+4. Kubernetes 리소스 명세서
