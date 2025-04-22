@@ -56,6 +56,35 @@ graph TD
 
 ```
 
+### (임시 수정본) LangChain 비적용 흐름
+```mermaid
+graph TD
+    A[시작] --> B[ThreadPoolExecutor 실행]
+    B --> C{num 회 반복}
+    C --> D[generate_summary 비동기 실행]
+    D --> E[요약 완료 시 on_summary_done 콜백 실행]
+    E --> F{요약 결과 있음?}
+    F -- 아니오 --> G[⚠️ 요약 결과 없음 출력]
+    F -- 예 --> H[evaluate_summary]
+    H --> I{평가 성공?}
+    I -- 예 --> J[결과 리스트에 저장]
+    I -- 아니오 --> K[⚠️ 평가 실패 출력]
+    J --> L[score 출력]
+    G --> L
+    K --> L
+    L --> M{모든 작업 완료됨?}
+    M -- 아니오 --> C
+    M -- 예 --> N[결과 리스트 → 전체 후처리 시작]
+
+    %% 여기가 새로 추가된 부분
+    subgraph 후처리
+      N --> O[전체 요약 생성] 
+      O --> P[타임라인 제목 생성]
+      P --> Q[카테고리 분류]
+      Q --> R[최종 결과 출력 및 종료]
+    end
+```
+
 ```python
 import re
 import json
@@ -272,6 +301,32 @@ graph TD
     J --> K[총 소요 시간 출력]
 
 ```
+
+### (임시 수정본) LangChain 적용 흐름
+```mermaid
+graph TD
+    A[main 시작] --> B[LangGraph 빌드 - build_graph]
+    B --> C[그래프 실행 준비]
+    C --> D{반복 실행 - num 10개}
+    D --> E[run_graph 실행 - 병렬 처리]
+    E --> F[summarize_node 실행 - 요약 생성]
+    F --> G[evaluate_score_node 실행 - 요약 평가]
+    G --> H[평가 결과 반환 → score, summary 저장]
+    H --> I[결과 리스트에 추가]
+    I --> D
+    D -->|모두 완료됨| J[메인 그래프 완료 → post_process 노드 호출]
+    
+    %% post_process 단계
+    subgraph PostProcessing
+      J --> K[preview_node 실행 - 전체 요약 생성]
+      K --> L[title_node 실행 - 제목 생성]
+      L --> M[tag_node 실행 - 카테고리 분류]
+      M --> N[최종 결과 출력]
+      N --> O[총 소요 시간 출력]
+    end
+
+```
+
 ```python
 import re
 import json
