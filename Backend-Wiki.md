@@ -172,7 +172,7 @@ REST API Best Practice 문서 ⬇️ <br />
 -- | -- | --
 서버 개발 | Java(JDK 21)<br/>Spring<br/>Spring Boot | - 최신 LTS 버전으로, 장기적인 안정성과 보안 패치가 보장<br/>- Java 기반 프레임워크로, POJO 프로그래밍을 통해 변화와 확장에 유연하게 대처<br/>- Spring 설정과 배포를 간편하게 하는 프레임워크
 인증/인가 | Spring Security<br/>JWT<br/>OAuth2 | - 보안 아키텍처 기본 제공 및 JWT와 OAuth2 기반 인증을 유연하게 확장 가능 <br/>- 세션 인증과 달리 별도 DB 저장이 필요하지 않으므로 수평 확장에 유리<br/>- 카카오 소셜 로그인
-SMTP 서버 | Gmail<br/>AWS SES | - 하루 500건 무료 발송, 간단한 설정과 풍부한 가이드 기반 낮은 연동 난이도<br/>- 매월 62,000건 무료 발송, AWS 인프라와의 높은 통합성
+SMTP 서버 | Google Gmail<br/>AWS SES | - 하루 500건 무료 발송, 간단한 설정과 풍부한 가이드 기반 낮은 연동 난이도<br/>- 매월 62,000건 무료 발송, AWS 인프라와의 높은 통합성
 정적 파일 저장 | AWS S3 | - 데이터 손실 위험이 낮고, AWS 인프라와의 높은 통합성
 DB | JPA<br/>MySQL<br/>Redis | - 데이터 구조가 고정되어 있는 상태에서 테이블 간 관계를 나타내기 유리하고, JPA 및 Spring Boot와의 호환성이 높음<br/>- JWT의 Refresh Token을 저장하여 보안성 향상
 API 문서화 도구 | Goolge Sheet<br/>Swagger | - API 설계 단계에서 실시간 협업에 유리, 표 형식을 통해 직관적 이해 가능<br/>- 개발 단계에서 API 문서를 자동 생성하여 변경 사항을 빠르게 확인 및 공유<br/>- 테스트 UI를 통해 단위 API 테스트를 수행
