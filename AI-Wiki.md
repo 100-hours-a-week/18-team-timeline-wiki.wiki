@@ -106,7 +106,7 @@
 
 ---
 
-## MCP 활용 설계
+## [MCP 활용 설계](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/MCP-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84)
 - 외부 툴과 상호작용하는 MCP가 필요한지 아닌지에 대한 근거
 - 사용한다면 외부 툴 연동 목적과 설계도
 - 사용하지 않는다면 없어도 충분하다는 근거와, 추후 확장 방안
