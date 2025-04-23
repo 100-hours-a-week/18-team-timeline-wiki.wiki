@@ -667,6 +667,8 @@ LangGraph는 멀티 스텝 LLM 파이프라인을 **노드 기반**으로 구성
 ---
 
 ## 그래프
+
+### 요약 그래프
 ```mermaid    
 graph TD
     
@@ -679,7 +681,7 @@ graph TD
     Tag --> Output[결과 출력]
     Output --> END[END]
 ```
-
+### 요약 그래프(전체)
 ```mermaid
 graph TD
     
@@ -689,5 +691,5 @@ graph TD
     Check_total -- 적절(score ≥ 85) --> END
     Check_total -- retry limit error <br> cnt >3 --> END
 ```
-
+### 댓글 분류 그래프
 
