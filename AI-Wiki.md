@@ -3,7 +3,7 @@
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
 [AI Repository](https://github.com/100-hours-a-week/18-team-timeline-ai)
 
-<br />
+---
 
 ## 목차
 > - [개발 일정](#개발-일정)
@@ -17,7 +17,7 @@
 > - [서비스 인프라 확장성과 모니터링 설계](#서비스-인프라-확장성과-모니터링-설계)
 > - [최종 통합 설계 및 회고](#최종-통합-설계-및-회고)
 
-<br />
+---
 
 ## 개발 일정
 | 기간 | 주요 작업 | 비고 |
@@ -32,8 +32,7 @@
 | 07/07 ~ 07/18 | 지속적인 유지보수 | 07/14 ~ 07/18 부하테스트 |
 | 07/21 ~ 08/01 | 지속적인 유지보수 | 07/28 ~ 07/29 휴강 |
 
-
-<br />
+---
 
 ## 데이터 수집 및 전처리
 
@@ -61,21 +60,21 @@
 - 현재 MVP 단계이기 때문에 완벽한 유지보수보다는 실험적 접근
 - 미래에 실제 수익을 창출하는 서비스가 된다면, API도 유료 플랜으로 전환 가능
 
-<br />
+---
 
 ## [API 설계](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/API-%EC%84%A4%EA%B3%84)
 1. API 입출력 규격 설정
 2. API 인증 방법 및 흐름
 3. 에러 목록 및 처리
 
-<br />
+---
 
 ## [모델 성능 최적화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 1. 성능 평가 기준
 2. 모델 간의 성능 비교
 3. 모델 경량화나 속도 개선 전략 등
 
-<br />
+---
 
 ## [아키텍처 모듈화](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
 **전체 흐름**
@@ -89,9 +88,8 @@
 - Summarizer
 - Timeliner
 
-<br />
-
 ---
+
 ## [LangChain 기반 멀티스텝 AI 구현 검토](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/LangChain-%EA%B8%B0%EB%B0%98-%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%EA%B5%AC%ED%98%84-%EA%B2%80%ED%86%A0)
 - 멀티스텝 프로세스가 필요한지 아닌지에 대한 근거
 - 사용한다면 어떤 체인을 구축하고, 각 단계가 어떤 도구를 사용하는지
