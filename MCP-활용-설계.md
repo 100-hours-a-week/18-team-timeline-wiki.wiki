@@ -22,19 +22,31 @@ sequenceDiagram
     participant User
     participant LLM App
     participant MCP Server
-    participant Scrapers
-    participant Kakao & Youtube API
+    participant NewsScraper
     participant Summarizer
+    participant CommentAPI as Kakao & Youtube API
     participant CommentClassifier
 
-    User->>LLM App: "이슈에 대한 요약 알려줘"
-    LLM App->>MCP Server: Scraper 사용 요청
-    MCP Server->>Scrapers: 뉴스 수집 요청
-    Scrapers-->>MCP Server: 뉴스 링크
-    MCP Server-->>LLM App: 컨텍스트 데이터 전달
+    User->>LLM App: "이슈에 대한 요약과 여론 알려줘"
+    
+    %% 뉴스 요약 흐름
+    LLM App->>MCP Server: NewsScraper 사용 요청
+    MCP Server->>NewsScraper: 뉴스 수집 요청
+    NewsScraper-->>MCP Server: 기사 목록
+    MCP Server-->>LLM App: context.articles 전달
     LLM App->>Summarizer: 기사 요약 요청
     Summarizer-->>LLM App: 요약 결과
-    LLM App-->>User: 결과 제공
+
+    %% 댓글 수집 및 감정 분석 흐름
+    LLM App->>MCP Server: CommentAPI 사용 요청 (keyword: 이슈)
+    MCP Server->>CommentAPI: 댓글 수집 요청 (Kakao & Youtube)
+    CommentAPI-->>MCP Server: 댓글 리스트
+    MCP Server-->>LLM App: context.comments 전달
+    LLM App->>CommentClassifier: 댓글 감정 분석 요청
+    CommentClassifier-->>LLM App: 긍정/부정/중립 비율
+
+    %% 사용자에게 최종 응답
+    LLM App-->>User: 요약 + 여론 분석 결과 제공
 ```
 
 ## MCP 연동 도구 목록
