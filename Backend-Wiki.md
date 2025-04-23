@@ -69,7 +69,7 @@ import 순서 |
 > 예시 
 <br>
 
-** 커밋 메시지는 type: message 형식을 따르며, 아래의 규칙을 따릅니다. **  
+**커밋 메시지는 type: message 형식을 따르며, 아래의 규칙을 따릅니다.**  
 
 **제목 규칙**
 
@@ -127,29 +127,46 @@ deploy |
 
 <br />
 
-## ERD
+## ERD 설계
 ![Image](https://github.com/user-attachments/assets/03424952-c1dd-4960-9ef4-9b331b0daf8e)
 
-ERD ⬇️<br />
-[18조 ERDCloud 바로가기](https://www.erdcloud.com/d/XXy5H4nRssFLLNprk)<br />
-
+ERD ⬇️ <br />
+<a href="https://www.erdcloud.com/d/XXy5H4nRssFLLNprk">
+  <img src="https://img.shields.io/badge/erdcloud 바로가기-black?style=for-the-badge&logo=mysql&logoColor=yellow">
+</a>
 
 테이블 정의서 ⬇️ <br />
-[18조 노션 페이지 바로가기](https://incongruous-soil-3de.notion.site/18-_ERD-1d561094f68980fc9f26f4b8098e844d?pvs=4)
+<a href="https://incongruous-soil-3de.notion.site/18-_ERD-1d561094f68980fc9f26f4b8098e844d?pvs=4">
+  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
+</a>
 
 
 <br />
 
-## API
+## API 명세
 <!-- 1. [API 인증 흐름](API 인증 흐름 링크) -->
 <!-- 2. [API 응답 규격](응답 규격 링크) -->
 <!-- 3. [에러 메세지 목록](에러 목록 링크) -->
 
 API 명세서 ⬇️ <br />
-[18조 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0)
+<a href="https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0">
+  <img src="https://img.shields.io/badge/Google Sheet 바로가기-black?style=for-the-badge&logo=googlesheets&logoColor=yellow">
+</a>
 
 REST API Best Practice ⬇️ <br />
-[18조 노션 페이지 바로가기](https://www.notion.so/REST-API-Best-Practice-1d96db0ef40c809b8dd9c8ca021611a8?pvs=4)
+<a href="https://www.notion.so/REST-API-Best-Practice-1d96db0ef40c809b8dd9c8ca021611a8?pvs=4">
+  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
+</a>
+
+<br />
+
+## 기술 검토 및 선정
+
+기술 검토 및 선정 ⬇️ <br />
+<a href="https://www.notion.so/1db6db0ef40c807d9966e6271cd53de4?pvs=4">
+  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
+</a>
+
 
 <br />
 
