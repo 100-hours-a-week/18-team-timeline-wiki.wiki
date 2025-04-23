@@ -15,11 +15,13 @@
 
 ### 클러스터 내 애플리케이션 배포 구조
 
+![k8s 어플리케이션 다이어그램](https://github.com/user-attachments/assets/53673c02-fa8a-4d23-b689-eff85592186e)
+
 ### 변화한 CD 파이프라인 흐름
 
-### 오토스케일링 다이어그램
+![6단계 CD 파이프라인](https://github.com/user-attachments/assets/83e78eda-cc19-4631-95fe-359816ce1a7f)
 
-### 모니터링 다이어그램
+### 모니터링 + 오토 스케일링 다이어그램
 
 ## 설계 상세 설명
 
