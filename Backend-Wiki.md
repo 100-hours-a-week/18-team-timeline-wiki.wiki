@@ -9,8 +9,9 @@
 > - [개발 일정](#개발-일정)
 > - [컨벤션 룰](#컨벤션-룰)
 > - [트러블 슈팅](#트러블-슈팅)
-> - [ERD](#ERD)
-> - [API](#API)
+> - [ERD 설계](#ERD-설계)
+> - [API 설계](#API-설계)
+> - [기술 검토 및 선정](#기술-검토-및-선정)
 > - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
 > - [코드 품질 관리 도구](#코드-품질-관리-도구)
 
@@ -165,7 +166,20 @@ REST API Best Practice 문서 ⬇️ <br />
 <br />
 <br />
 
-## 기술 스택
+## 기술 검토 및 선정
+
+역할 | 기술 스택 | 설명
+-- | -- | --
+서버 개발 | Java(JDK 21)<br/>Spring<br/>Spring Boot | - 최신 LTS 버전으로, 장기적인 안정성과 보안 패치가 보장<br/>- Java 기반 프레임워크로, POJO 프로그래밍을 통해 변화와 확장에 유연하게 대처<br/>- Spring 설정과 배포를 간편하게 하는 프레임워크
+인증/인가 | Spring Security<br/>JWT<br/>OAuth2 | - 보안 아키텍처 기본 제공 및 JWT와 OAuth2 기반 인증을 유연하게 확장 가능 <br/>- 세션 인증과 달리 별도 DB 저장이 필요하지 않으므로 수평 확장에 유리<br/>- 카카오 소셜 로그인
+SMTP 서버 | Gmail<br/>AWS SES | - 하루 500건 무료 발송, 간단한 설정과 풍부한 가이드 기반 낮은 연동 난이도<br/>- 매월 62,000건 무료 발송, AWS 인프라와의 높은 통합성
+정적 파일 저장 | AWS S3 | - 데이터 손실 위험이 낮고, AWS 인프라와의 높은 통합성
+DB | JPA<br/>MySQL<br/>Redis | - 데이터 구조가 고정되어 있는 상태에서 테이블 간 관계를 나타내기 유리하고, JPA 및 Spring Boot와의 호환성이 높음<br/>- JWT의 Refresh Token을 저장하여 보안성 향상
+API 문서화 도구 | Swagger | - REST API 문서를 자동 생성하여 변경 사항을 빠르게 확인 및 공유<br/>- 테스트 UI를 통해 단위 API 테스트를 수행
+자동화 스크립트 | Spring SchedulerWebClientJackson | - 주기적 실행 로직<br/>- API 호출을 통한 HTTP 요청 처리<br/>- JSON 응답 파싱
+배포 | Docker<br/>AWS EC2<br/>CI/CD |  [클라우드 Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud-Wiki)
+
+<br/>
 
 기술 스택 문서 ⬇️ <br />
 <a href="https://www.notion.so/1db6db0ef40c807d9966e6271cd53de4?pvs=4">
