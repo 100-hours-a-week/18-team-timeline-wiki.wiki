@@ -113,7 +113,7 @@
 
 ---
 
-## 서비스 인프라 확장성과 모니터링 설계
+## [서비스 인프라 확장성과 모니터링 설계](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84)
 - 확장성을 고려한 배포 아키텍처 다이어그램
 - 사용한 인프라 기술 및 서비스 명세
 - 모니터링 대상 지표 목록과 수집/시각화 방법
