@@ -33,6 +33,16 @@ React + Nginx 프론트엔드, Spring Boot 백엔드, Jenkins, Scouter, Grafana 
 
 ## Kubeadm 클러스터 설계
 
+### 1. 노드 구성
+
+
+| 노드 종류 | 수량 | 구성 내용
+| -- | -- | -- |
+| Master Node | 1대 | kube-apiserver, etcd, controller-manager, scheduler
+| Worker Node | 2대 | FE 및 BE Deployment 배포
+
+
+
 ## 구성도 및 기술 명세
 
 ## Kubeadm 클러스터 아키텍처 다이어그램
