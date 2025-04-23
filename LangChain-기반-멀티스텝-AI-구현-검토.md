@@ -11,6 +11,7 @@
 > - [LangGraph 도입 타당성 정리](#LangGraph-도입-타당성-정리)
 >   - [LangGraph 도입이 필요한 이유](#LangGraph-도입이-필요한-이유)
 >   - [요약](#요약)
+>   - [그래프](#그래프)
 
 
 # LangChain & LangGraph 도입 타당성 재고
@@ -665,3 +666,16 @@ LangGraph는 멀티 스텝 LLM 파이프라인을 **노드 기반**으로 구성
 
 ---
 
+## 그래프
+```mermaid    
+graph TD
+    
+    Post[START] --> Summary_total[전체 요약 생성]
+    Summary_total --> Check_total{요약 평가}
+    Check_total -- 부적절(score < 85) --> Summary_total
+    Check_total -- 적절(score ≥ 85) --> Title[제목 결정]
+    Check_total -- retry limit error <br> cnt >3 --> END
+    Title --> Tag[카테고리 분류]
+    Tag --> Output[결과 출력]
+    Output --> END[END]
+```
