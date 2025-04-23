@@ -679,3 +679,15 @@ graph TD
     Tag --> Output[결과 출력]
     Output --> END[END]
 ```
+
+```mermaid
+graph TD
+    
+    Post[START] --> Summary_total[전체 요약 생성]
+    Summary_total --> Check_total{요약 평가}
+    Check_total -- 부적절(score < 85) --> Summary_total
+    Check_total -- 적절(score ≥ 85) --> END
+    Check_total -- retry limit error <br> cnt >3 --> END
+```
+
+
