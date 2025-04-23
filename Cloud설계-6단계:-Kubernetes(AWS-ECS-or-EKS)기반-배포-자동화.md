@@ -19,7 +19,7 @@
 
 ### 변화한 CD 파이프라인 흐름
 
-![6단계 CD 파이프라인](https://github.com/user-attachments/assets/83e78eda-cc19-4631-95fe-359816ce1a7f)
+![6단계 CD 파이프라인](https://github.com/user-attachments/assets/7f43d9c9-6cc7-45bf-9780-7cc23333aa81)
 
 ### 모니터링 + 오토 스케일링 다이어그램
 
