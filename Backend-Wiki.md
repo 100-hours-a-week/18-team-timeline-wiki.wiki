@@ -133,7 +133,7 @@ deploy |
 <br />
 
 ## ERD 설계
-![Image](https://github.com/user-attachments/assets/03424952-c1dd-4960-9ef4-9b331b0daf8e)
+![ERD Image](https://github.com/user-attachments/assets/64ed42a0-9ca8-4b50-842a-8647bb312f50)
 
 ERD ⬇️ <br />
 <a href="https://www.erdcloud.com/d/XXy5H4nRssFLLNprk">
