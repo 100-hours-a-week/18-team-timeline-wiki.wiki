@@ -15,6 +15,7 @@
 > - [코드 품질 관리 도구](#코드-품질-관리-도구)
 
 <br />
+<br />
 
 ## 개발 일정
 | 기간 | 주요 작업 | 비고 |
@@ -30,7 +31,7 @@
 | 06/30 ~ 07/20 | 기존 타임라인 업데이트 기능, 북마크 기능 추가 | 3차 업데이트 및 배포 |
 | 07/21 ~ 08/01 | 북마크 업데이트에 대한 알람 기능, 성능 개선 및 고도화| 4차 업데이트 및 배포 |
 
-
+<br />
 <br />
 
 ## 컨벤션 룰
@@ -68,6 +69,7 @@ import 순서 |
 ### 3. 커밋 메시지 컨벤션
 > 예시 
 <br>
+<br />
 
 **커밋 메시지는 type: message 형식을 따르며, 아래의 규칙을 따릅니다.**  
 
@@ -121,10 +123,12 @@ deploy |
 <!-- notionvc: template-id-placeholder -->
 
 <br />
+<br />
 
 ## 트러블 슈팅
 - [1. 트러블 슈팅 제목](링크)
 
+<br />
 <br />
 
 ## ERD 설계
@@ -140,10 +144,10 @@ ERD ⬇️ <br />
   <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
 </a>
 
-
+<br />
 <br />
 
-## API 명세
+## API 설계
 <!-- 1. [API 인증 흐름](API 인증 흐름 링크) -->
 <!-- 2. [API 응답 규격](응답 규격 링크) -->
 <!-- 3. [에러 메세지 목록](에러 목록 링크) -->
@@ -153,26 +157,28 @@ API 명세서 ⬇️ <br />
   <img src="https://img.shields.io/badge/Google Sheet 바로가기-black?style=for-the-badge&logo=googlesheets&logoColor=yellow">
 </a>
 
-REST API Best Practice ⬇️ <br />
+REST API Best Practice 문서 ⬇️ <br />
 <a href="https://www.notion.so/REST-API-Best-Practice-1d96db0ef40c809b8dd9c8ca021611a8?pvs=4">
   <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
 </a>
 
 <br />
+<br />
 
-## 기술 검토 및 선정
+## 기술 스택
 
-기술 검토 및 선정 ⬇️ <br />
+기술 스택 문서 ⬇️ <br />
 <a href="https://www.notion.so/1db6db0ef40c807d9966e6271cd53de4?pvs=4">
   <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
 </a>
 
-
+<br />
 <br />
 
 ## 배포 환경 및 CI/CD 파이프라인
 > 관련 구성 및 파이프라인 설명 작성
 
+<br />
 <br />
 
 ## 코드 품질 관리 도구
