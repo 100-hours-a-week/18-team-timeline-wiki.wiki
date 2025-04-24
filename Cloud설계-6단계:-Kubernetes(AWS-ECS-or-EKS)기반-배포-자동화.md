@@ -17,7 +17,9 @@
 
 ### 클러스터 내 애플리케이션 배포 구조
 
-![k8s 애플리케이션 다이어그램](https://github.com/user-attachments/assets/0fecdadb-317c-4d51-ac1c-4fc599f4974c)
+#### dev-stage cluster
+
+#### prod cluster
 
 ### 변화한 CD 다이어그램
 
