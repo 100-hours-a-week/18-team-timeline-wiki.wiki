@@ -2,7 +2,7 @@
 - [Home](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki)
 - [Roadmap](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Roadmap)
 - [Vision](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Vision)
-- [주간보고]()
+- [주간보고](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/%EC%A3%BC%EA%B0%80%EB%B3%B4%EA%B3%A0)
 ---
 
 ## Wiki
