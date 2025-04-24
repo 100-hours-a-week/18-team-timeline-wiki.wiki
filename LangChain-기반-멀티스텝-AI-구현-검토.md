@@ -677,7 +677,7 @@ graph TD
 
     QualityCheck -- 낮음 --> RetryCheck{🔁 재시도 가능?<br>cnt < 3}
     RetryCheck -- Yes --> Summary_total
-    RetryCheck -- No --> Fallback[📄 대체 요약 Extractive]
+    RetryCheck -- No --> Fallback
 
     QualityCheck -- 적절 --> Title[🗂️ 제목 생성]
     Fallback --> Title
