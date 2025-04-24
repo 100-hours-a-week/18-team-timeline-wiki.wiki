@@ -692,4 +692,25 @@ graph TD
     Check_total -- retry limit error <br> cnt >3 --> END
 ```
 ### 댓글 분류 그래프
+```mermaid
+graph TD
+    start[START] --> context[기존 타임라인 내용 제공]
+    context --> check{문맥 보충이 필요한가?}
+
+    check --> |인물, 장소, 시간 포함| ner[NER 기반 엔티티 추출]
+    check --> |키워드 부족 등| keyword[Keyword 추출 및 유사도 기반 판단]
+    check --> |충분한 문맥| reactionClassify[댓글 반응 분류 긍정/부정/중립]
+
+    ner --> sourceSelect{정보 출처 선택}
+    keyword --> sourceSelect
+
+    sourceSelect --> wiki[Wikipedia 검색]
+    sourceSelect --> web[웹 검색]
+
+    wiki --> reactionClassify
+    web --> reactionClassify
+
+    reactionClassify --> log[피드백 로그 기록 및 개선 학습]
+    log --> END[END]
+```
 
