@@ -671,15 +671,20 @@ LangGraph는 멀티 스텝 LLM 파이프라인을 **노드 기반**으로 구성
 ### 요약 그래프
 ```mermaid    
 graph TD
-    
-    Post[START] --> Summary_total[전체 요약 생성]
-    Summary_total --> Check_total{요약 평가}
-    Check_total -- 부적절(score < 85) --> Summary_total
-    Check_total -- 적절(score ≥ 85) --> Title[제목 결정]
-    Check_total -- retry limit error <br> cnt >3 --> END
-    Title --> Tag[카테고리 분류]
-    Tag --> Output[결과 출력]
-    Output --> END[END]
+    Post[START - 사용자 입력] --> Summary_total[📝 전체 요약 생성]
+
+    Summary_total --> QualityCheck{📊 요약 품질 평가<br>자체 평가 Score ≥ 85?}
+
+    QualityCheck -- 낮음 --> RetryCheck{🔁 재시도 가능?<br>cnt < 3}
+    RetryCheck -- Yes --> Summary_total
+    RetryCheck -- No --> Fallback[📄 대체 요약 Extractive]
+
+    QualityCheck -- 적절 --> Title[🗂️ 제목 생성]
+    Fallback --> Title
+
+    Title --> Tag[🏷️ 카테고리 분류]
+    Tag --> END[✅ END]
+
 ```
 ### 요약 그래프(전체)
 ```mermaid
