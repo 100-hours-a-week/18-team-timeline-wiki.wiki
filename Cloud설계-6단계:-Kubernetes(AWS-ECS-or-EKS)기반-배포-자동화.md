@@ -18,7 +18,7 @@
 
 ### 클러스터 내 애플리케이션 배포 구조
 
-![k8s 애플 다이어그램](https://github.com/user-attachments/assets/235a105d-495a-48cc-90ca-03cf73436c3c)
+![k8s 애플리케이션 다이어그램](https://github.com/user-attachments/assets/0fecdadb-317c-4d51-ac1c-4fc599f4974c)
 
 ### 변화한 CD 다이어그램
 
@@ -26,7 +26,7 @@
 
 ### 모니터링 + 오토 스케일링 다이어그램
 
-![6단계 모니터링 다이어그램](https://github.com/user-attachments/assets/69076da5-1c34-4ba1-ada0-fbe59062c4b0)
+![6단계 모니터링 다이어그램 v2](https://github.com/user-attachments/assets/6fd45d2a-fcc9-4828-bf18-d5e78c9b7244)
 
 ## 설계 상세 설명
 
