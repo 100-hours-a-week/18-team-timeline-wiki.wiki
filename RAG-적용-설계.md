@@ -65,29 +65,39 @@
 ```mermaid
 graph TD
     A[__START__] --> B[유튜브 댓글 수집]
-    A --> C[댓글 수집]
     
-    %% 문맥 추출 분기
-    B --> D[수집 완료]
-    C --> D
+    %% 수집 및 쿼리 생성
+    B --> D[댓글 수집 완료]
     D --> D1[댓글 기반 쿼리 생성]
-  
+
+    %% 문맥 보충 필요 여부 판단
+    D1 --> check{문맥 보충이 필요한가?}
+
+    check --> |인물, 장소, 시간 포함| ner[NER 기반 엔티티 추출]
+    check --> |키워드 부족 등| keyword[Keyword 추출 및 유사도 기반 판단]
+    check --> |충분한 문맥| reactionClassify[댓글 반응 분류 -긍/부정/중립-]
+
     %% 외부 지식 기반 흐름
-    D1 --> E1[외부 문서 검색 - Wikipedia 등]
-    E1 --> F1[관련 문서 정제 및 요약]
+    ner --> sourceSelect{정보 출처 선택}
+    keyword --> sourceSelect
+    sourceSelect --> wiki[Wikipedia 검색]
+    sourceSelect --> web[웹 검색]
+    wiki --> docProcess1[외부 문서 정제 및 요약]
+    web --> docProcess1
 
     %% 내부 타임라인 기반 흐름
-    D --> D2[내부 타임라인 DB에서 관련 있는 카드를 검색]
-    D2 --> F2[타임라인 카드 정제]
-    D --> |기존 타임라인 내용 제공|G
-    %% 병합 및 LLM 입력
-    F1 --> G[댓글 + 외부/내부 문맥 → LLM 입력]
-    F2 --> G
+    D1 --> timelineSearch[내부 타임라인에서 카드 검색]
+    timelineSearch --> docProcess2[타임라인 카드 정제]
 
-    %% 분석 및 출력
-    G --> H[LLM 감정 분석]
-    H --> I[감정 비율 반환]
-    I --> J[__END__]
+    %% 문맥 통합 및 분석
+    docProcess1 --> mergeContext[문맥 통합 → LLM 입력]
+    docProcess2 --> mergeContext
+    reactionClassify --> feedbackLog
+    mergeContext --> sentimentAnalysis[LLM 감정 분석]
+    sentimentAnalysis --> ratioOutput[감정 비율 반환]
+    ratioOutput --> feedbackLog[피드백 로그 기록 및 개선 학습]
+
+    feedbackLog --> END[__END__]
 
 
 ```
