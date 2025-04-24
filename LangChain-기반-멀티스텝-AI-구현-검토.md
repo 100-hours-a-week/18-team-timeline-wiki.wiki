@@ -689,12 +689,18 @@ graph TD
 ### 요약 그래프(전체)
 ```mermaid
 graph TD
-    
-    Post[START] --> Summary_total[전체 요약 생성]
-    Summary_total --> Check_total{요약 평가}
-    Check_total -- 부적절(score < 85) --> Summary_total
-    Check_total -- 적절(score ≥ 85) --> END
-    Check_total -- retry limit error <br> cnt >3 --> END
+    Post[🚀 START - 사용자 입력] --> Summary_total[📝 전체 요약 생성]
+
+    Summary_total --> Check_total{📊 요약 평가<br>Score ≥ 85?}
+
+    Check_total -- 부적절 <br> score < 85 --> RetryCheck{🔁 재시도 가능?<br>cnt < 3?}
+    RetryCheck -- Yes --> Summary_total
+    RetryCheck -- No --> Log[🪵 로그 기록]
+    RetryCheck --> Log
+    Check_total -- 적절 (score ≥ 85) --> Log
+
+    Log --> END[✅ END]
+
 ```
 ### 댓글 분류 그래프
 ```mermaid
