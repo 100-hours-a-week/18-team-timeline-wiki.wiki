@@ -175,6 +175,7 @@ REST API Best Practice 문서 ⬇️ <br />
 SMTP 서버 | Google Gmail<br/>AWS SES | - 하루 500건 무료 발송, 간단한 설정과 풍부한 가이드 기반 낮은 연동 난이도<br/>- 매월 62,000건 무료 발송, AWS 인프라와의 높은 통합성
 정적 파일 저장 | AWS S3 | - 데이터 손실 위험이 낮고, AWS 인프라와의 높은 통합성
 DB | JPA<br/>MySQL<br/>Redis | - 데이터 구조가 고정되어 있는 상태에서 테이블 간 관계를 나타내기 유리하고, JPA 및 Spring Boot와의 호환성이 높음<br/>- JWT의 Refresh Token을 저장하여 보안성 향상
+이벤트 스트리밍 | Apache Kafka | - 관심사 분리 관점에서 기능을 모듈화하고 분산서버 구조를 설계<br/>- 비동기적 이벤트 처리를 통한 서비스 응답 속도 개선 및 시스템 성능 향상
 API 문서화 도구 | Goolge Sheet<br/>Swagger | - API 설계 단계에서 실시간 협업에 유리, 표 형식을 통해 직관적 이해 가능<br/>- 개발 단계에서 API 문서를 자동 생성하여 변경 사항을 빠르게 확인 및 공유<br/>- 테스트 UI를 통해 단위 API 테스트를 수행
 자동화 스크립트 | Spring SchedulerWebClientJackson | - 주기적 실행 로직<br/>- API 호출을 통한 HTTP 요청 처리<br/>- JSON 응답 파싱
 배포 | Docker<br/>AWS EC2<br/>CI/CD |  [클라우드 Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud-Wiki)
