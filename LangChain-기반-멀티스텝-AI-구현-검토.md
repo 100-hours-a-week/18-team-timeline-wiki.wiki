@@ -737,7 +737,7 @@ graph TD
 
     check --> |인물, 장소, 시간 포함| ner[NER 기반 엔티티 추출]
     check --> |키워드 부족 등| keyword[Keyword 추출 및 유사도 기반 판단]
-    check --> |충분한 문맥| reactionClassify[댓글 반응 분류 -긍/부정/중립-]
+    check --> |충분한 문맥| mergeContext
 
     %% 외부 지식 기반 흐름
     ner --> sourceSelect{정보 출처 선택}
@@ -754,7 +754,6 @@ graph TD
     %% 문맥 통합 및 분석
     docProcess1 --> mergeContext[문맥 통합 → LLM 입력]
     docProcess2 --> mergeContext
-    reactionClassify --> feedbackLog
     mergeContext --> sentimentAnalysis[LLM 감정 분석]
     sentimentAnalysis --> ratioOutput[감정 비율 반환]
     ratioOutput --> feedbackLog[피드백 로그 기록 및 개선 학습]
