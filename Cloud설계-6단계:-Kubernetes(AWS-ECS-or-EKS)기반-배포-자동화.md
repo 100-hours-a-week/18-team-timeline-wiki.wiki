@@ -13,13 +13,17 @@
 
 ### EKS 클러스터 다이어그램
 
-![k8s diagram drawio](https://github.com/user-attachments/assets/a343b747-ba60-4840-8b62-451e1df06060)
+![k8s diagram-k8s cluster diagram drawio](https://github.com/user-attachments/assets/072c1ffa-db5a-4f54-9731-e318e190d574)
 
 ### 클러스터 내 애플리케이션 배포 구조
 
 #### dev-stage cluster
 
+![6단계 dev+stage 클러스터 애플리케이션 다이어그램](https://github.com/user-attachments/assets/1db11121-e358-4e16-9d8d-a6e21cddc4c6)
+
 #### prod cluster
+
+![6단계 prod 클러스터 애플리케이션 다이어그램](https://github.com/user-attachments/assets/02579799-3b69-4815-9507-3bf872b75b50)
 
 ### 변화한 CD 다이어그램
 
