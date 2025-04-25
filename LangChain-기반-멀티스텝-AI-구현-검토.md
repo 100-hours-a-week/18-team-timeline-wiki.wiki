@@ -86,6 +86,9 @@ graph TD
     end
 ```
 
+<details>
+<summary>Python 코드</summary>
+
 ```python
 import re
 import json
@@ -224,9 +227,11 @@ if __name__ == "__main__":
 
 
 ```
+</details>
 
+<details>
+<summary>결과 보기</summary>
 
-### 결과
 ```
 ✅ 요약+평가 완료 | score=92
 ⚠️ 평가 예외: Expecting ',' delimiter: line 3 column 14 (char 185)
@@ -286,6 +291,10 @@ if __name__ == "__main__":
 
 ⏱️ 총 소요 시간: 14.42s
 ```
+
+</details>
+
+
 ## LangChain 적용 흐름
 ```mermaid
 graph TD
@@ -327,6 +336,9 @@ graph TD
     end
 
 ```
+
+<details>
+<summary>Python 코드</summary>
 
 ```python
 import re
@@ -433,6 +445,11 @@ if __name__ == "__main__":
 
 ```
 
+</details>
+
+<details>
+<summary>결과 보기</summary>
+
 ```text
 🚀 LangGraph 병렬 실행 시작 (총 10개)
 
@@ -521,6 +538,8 @@ if __name__ == "__main__":
 
 ⏱️ 총 소요 시간: 16.38s
 ```
+
+</details>
 
 # 싱글스텝 vs 멀티스텝 에이전트 비교
 
