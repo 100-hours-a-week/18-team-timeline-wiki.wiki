@@ -25,7 +25,7 @@
 
 ![6단계 prod 클러스터 애플리케이션 다이어그램](https://github.com/user-attachments/assets/02579799-3b69-4815-9507-3bf872b75b50)
 
-### Kafka 클러스터 다이어그
+### Kafka 클러스터 다이어그램
 
 ### 변화한 CD 다이어그램
 
