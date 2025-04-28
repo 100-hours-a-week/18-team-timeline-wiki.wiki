@@ -183,7 +183,6 @@
 | 5 | 2 |Docker 환경 도입| 1 | eric.hwang, cinnamon.lee, ian.ryu| 컨테이너 환경 변경 |
 | 5 | 3 |CI 파이프라인 수정| 1 | eric.hwang, cinnamon.lee| 컨테이너 환경으로 변경됨에 따른 CI 파이프라인 수정|
 | 5 | 3 |CD 파이프라인 수정| 1 | eric.hwang, ian.ryu| 컨테이너 환경으로 변경됨에 따른 CD 파이프라인 수정|
-
 | 6 | 2 | v2 기능 클라우드 전환 작업 | 3 | ian.ryu, eric.hwang | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
 | 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | 여러 파이프라인을 통합하고 연동 구조까지 잡아야 하므로 검토와 테스트 범위가 큼 |
 | 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | 연동 방식 조사 중심이므로 구현보다는 정보 수집 및 정리가 주 목적 |
