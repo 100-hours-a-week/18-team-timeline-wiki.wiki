@@ -6,20 +6,25 @@
 <br />
 
 ## 목차
+> ### 개발 일정
 > - [개발 일정](#개발-일정)
+> ### 설계
+> 1. [ERD 설계](#ERD-설계)
+> 2. [API 설계](#API-설계)
+> 3. [기술 검토 및 선정](#기술-검토-및-선정)
+> 4. [도메인 테스스펙](#도메인-테크스펙)
+> 5. [인증/인가 설계]()
+> 6. [비동기 아키텍처 흐름 테크스펙]()
+> ### 개발
 > - [컨벤션 룰](#컨벤션-룰)
 > - [트러블 슈팅](#트러블-슈팅)
-> - [ERD 설계](#ERD-설계)
-> - [API 설계](#API-설계)
-> - [기술 검토 및 선정](#기술-검토-및-선정)
-> - [도메인 테스스펙](#도메인-테크스펙)
 > - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
 > - [코드 품질 관리 도구](#코드-품질-관리-도구)
 
 <br />
 <br />
 
-## 개발 일정
+# 개발 일정
 | 기간 | 주요 작업 | 비고 |
 |------|-------------|-------------|
 | 03/31 ~ 04/06 | 서비스 기획: 린 캔버스 | |
@@ -35,6 +40,92 @@
 
 <br />
 <br />
+<br />
+
+# 설계
+
+## 1. ERD 설계
+![ERD Image](https://github.com/user-attachments/assets/64ed42a0-9ca8-4b50-842a-8647bb312f50)
+
+ERD ⬇️ <br />
+<a href="https://www.erdcloud.com/d/XXy5H4nRssFLLNprk">
+  <img src="https://img.shields.io/badge/erdcloud 바로가기-black?style=for-the-badge&logo=mysql&logoColor=yellow">
+</a>
+
+테이블 정의서 ⬇️ <br />
+<a href="https://incongruous-soil-3de.notion.site/18-_ERD-1d561094f68980fc9f26f4b8098e844d?pvs=4">
+  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
+</a>
+
+<br />
+<br />
+
+## 2. API 설계
+<!-- 1. [API 인증 흐름](API 인증 흐름 링크) -->
+<!-- 2. [API 응답 규격](응답 규격 링크) -->
+<!-- 3. [에러 메세지 목록](에러 목록 링크) -->
+
+API 명세서 ⬇️ <br />
+<a href="https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0">
+  <img src="https://img.shields.io/badge/Google Sheet 바로가기-black?style=for-the-badge&logo=googlesheets&logoColor=yellow">
+</a>
+
+REST API Best Practice 문서 ⬇️ <br />
+<a href="https://www.notion.so/REST-API-Best-Practice-1d96db0ef40c809b8dd9c8ca021611a8?pvs=4">
+  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
+</a>
+
+<br />
+<br />
+
+## 3. 기술 검토 및 선정
+
+역할 | 기술 스택 | 설명
+-- | -- | --
+서버 개발 | Java(JDK 21)<br/>Spring<br/>Spring Boot | - 최신 LTS 버전으로, 장기적인 안정성과 보안 패치가 보장<br/>- Java 기반 프레임워크로, POJO 프로그래밍을 통해 변화와 확장에 유연하게 대처<br/>- Spring 설정과 배포를 간편하게 하는 프레임워크
+인증/인가 | Spring Security<br/>JWT<br/>OAuth2 | - 보안 아키텍처 기본 제공 및 JWT와 OAuth2 기반 인증을 유연하게 확장 가능 <br/>- 세션 인증과 달리 별도 DB 저장이 필요하지 않으므로 수평 확장에 유리<br/>- 카카오 소셜 로그인
+SMTP 서버 | Google Gmail<br/>AWS SES | - 하루 500건 무료 발송, 간단한 설정과 풍부한 가이드 기반 낮은 연동 난이도<br/>- 매월 62,000건 무료 발송, AWS 인프라와의 높은 통합성
+정적 파일 저장 | AWS S3 | - 데이터 손실 위험이 낮고, AWS 인프라와의 높은 통합성
+DB | JPA<br/>MySQL<br/>Redis | - 데이터 구조가 고정되어 있는 상태에서 테이블 간 관계를 나타내기 유리하고, JPA 및 Spring Boot와의 호환성이 높음<br/>- JWT의 Refresh Token을 저장하여 보안성 향상
+이벤트 스트리밍 | Apache Kafka | - 관심사 분리 관점에서 기능을 모듈화하고 분산서버 구조를 설계<br/>- 비동기적 이벤트 처리를 통한 서비스 응답 속도 개선 및 시스템 성능 향상
+API 문서화 도구 | Goolge Sheet<br/>Swagger | - API 설계 단계에서 실시간 협업에 유리, 표 형식을 통해 직관적 이해 가능<br/>- 개발 단계에서 API 문서를 자동 생성하여 변경 사항을 빠르게 확인 및 공유<br/>- 테스트 UI를 통해 단위 API 테스트를 수행
+자동화 스크립트 | Spring SchedulerWebClientJackson | - 주기적 실행 로직<br/>- API 호출을 통한 HTTP 요청 처리<br/>- JSON 응답 파싱
+배포 | Docker<br/>AWS EC2<br/>CI/CD |  [클라우드 Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud-Wiki)
+
+<br/>
+
+기술 스택 문서 ⬇️ <br />
+<a href="https://www.notion.so/1db6db0ef40c807d9966e6271cd53de4?pvs=4">
+  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
+</a>
+
+<br />
+<br />
+
+## 4. 도메인 테크스펙
+
+도메인 타입 | 도메인 네임 | 문서
+-- | -- | --
+회원 | `/users` |<a href="https://incongruous-soil-3de.notion.site/1dc61094f68980f5879dcf917443038a?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+인증/인가| `/auth` |<a href="https://incongruous-soil-3de.notion.site/1dd61094f68980f88202d0bab65a7a63?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+타임라인 | `/news` |<a href="https://incongruous-soil-3de.notion.site/1dd61094f68980f88202d0bab65a7a63?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+투표 | `/polls` | <a href="https://incongruous-soil-3de.notion.site/1df61094f689804190e8e343a4c1b584?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+
+<br />
+<br />
+
+## 5. 인증/인가 설계
+
+<br />
+<br />
+
+## 6. 비동기 아키텍처 흐름 테크스펙
+
+<br />
+<br />
+<br />
+
+# 개발
 
 ## 컨벤션 룰
 
@@ -129,76 +220,6 @@ deploy |
 
 ## 트러블 슈팅
 - [1. 트러블 슈팅 제목](링크)
-
-<br />
-<br />
-
-## ERD 설계
-![ERD Image](https://github.com/user-attachments/assets/64ed42a0-9ca8-4b50-842a-8647bb312f50)
-
-ERD ⬇️ <br />
-<a href="https://www.erdcloud.com/d/XXy5H4nRssFLLNprk">
-  <img src="https://img.shields.io/badge/erdcloud 바로가기-black?style=for-the-badge&logo=mysql&logoColor=yellow">
-</a>
-
-테이블 정의서 ⬇️ <br />
-<a href="https://incongruous-soil-3de.notion.site/18-_ERD-1d561094f68980fc9f26f4b8098e844d?pvs=4">
-  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
-</a>
-
-<br />
-<br />
-
-## API 설계
-<!-- 1. [API 인증 흐름](API 인증 흐름 링크) -->
-<!-- 2. [API 응답 규격](응답 규격 링크) -->
-<!-- 3. [에러 메세지 목록](에러 목록 링크) -->
-
-API 명세서 ⬇️ <br />
-<a href="https://docs.google.com/spreadsheets/d/1igP9JajoZO6TfKZO6gsBdjbvkaK8mHlD7vKtxnnJPrw/edit?gid=0#gid=0">
-  <img src="https://img.shields.io/badge/Google Sheet 바로가기-black?style=for-the-badge&logo=googlesheets&logoColor=yellow">
-</a>
-
-REST API Best Practice 문서 ⬇️ <br />
-<a href="https://www.notion.so/REST-API-Best-Practice-1d96db0ef40c809b8dd9c8ca021611a8?pvs=4">
-  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
-</a>
-
-<br />
-<br />
-
-## 기술 검토 및 선정
-
-역할 | 기술 스택 | 설명
--- | -- | --
-서버 개발 | Java(JDK 21)<br/>Spring<br/>Spring Boot | - 최신 LTS 버전으로, 장기적인 안정성과 보안 패치가 보장<br/>- Java 기반 프레임워크로, POJO 프로그래밍을 통해 변화와 확장에 유연하게 대처<br/>- Spring 설정과 배포를 간편하게 하는 프레임워크
-인증/인가 | Spring Security<br/>JWT<br/>OAuth2 | - 보안 아키텍처 기본 제공 및 JWT와 OAuth2 기반 인증을 유연하게 확장 가능 <br/>- 세션 인증과 달리 별도 DB 저장이 필요하지 않으므로 수평 확장에 유리<br/>- 카카오 소셜 로그인
-SMTP 서버 | Google Gmail<br/>AWS SES | - 하루 500건 무료 발송, 간단한 설정과 풍부한 가이드 기반 낮은 연동 난이도<br/>- 매월 62,000건 무료 발송, AWS 인프라와의 높은 통합성
-정적 파일 저장 | AWS S3 | - 데이터 손실 위험이 낮고, AWS 인프라와의 높은 통합성
-DB | JPA<br/>MySQL<br/>Redis | - 데이터 구조가 고정되어 있는 상태에서 테이블 간 관계를 나타내기 유리하고, JPA 및 Spring Boot와의 호환성이 높음<br/>- JWT의 Refresh Token을 저장하여 보안성 향상
-이벤트 스트리밍 | Apache Kafka | - 관심사 분리 관점에서 기능을 모듈화하고 분산서버 구조를 설계<br/>- 비동기적 이벤트 처리를 통한 서비스 응답 속도 개선 및 시스템 성능 향상
-API 문서화 도구 | Goolge Sheet<br/>Swagger | - API 설계 단계에서 실시간 협업에 유리, 표 형식을 통해 직관적 이해 가능<br/>- 개발 단계에서 API 문서를 자동 생성하여 변경 사항을 빠르게 확인 및 공유<br/>- 테스트 UI를 통해 단위 API 테스트를 수행
-자동화 스크립트 | Spring SchedulerWebClientJackson | - 주기적 실행 로직<br/>- API 호출을 통한 HTTP 요청 처리<br/>- JSON 응답 파싱
-배포 | Docker<br/>AWS EC2<br/>CI/CD |  [클라우드 Wiki](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud-Wiki)
-
-<br/>
-
-기술 스택 문서 ⬇️ <br />
-<a href="https://www.notion.so/1db6db0ef40c807d9966e6271cd53de4?pvs=4">
-  <img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow">
-</a>
-
-<br />
-<br />
-
-## 도메인 테크스펙
-
-도메인 타입 | 도메인 네임 | 문서
--- | -- | --
-회원 | `/users` |<a href="https://incongruous-soil-3de.notion.site/1dc61094f68980f5879dcf917443038a?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
-인증/인가| `/auth` |<a href="https://incongruous-soil-3de.notion.site/1dd61094f68980f88202d0bab65a7a63?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
-타임라인 | `/news` |<a href="https://incongruous-soil-3de.notion.site/1dd61094f68980f88202d0bab65a7a63?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
-투표 | `/polls` | <a href="https://incongruous-soil-3de.notion.site/1df61094f689804190e8e343a4c1b584?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
 
 <br />
 <br />
