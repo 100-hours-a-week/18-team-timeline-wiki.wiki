@@ -190,6 +190,18 @@ API 문서화 도구 | Goolge Sheet<br/>Swagger | - API 설계 단계에서 실�
 <br />
 <br />
 
+## 도메인 테크스펙
+
+도메인 타입 | 도메인 네임 | 문서
+-- | -- | --
+회원 | `/users` |<a href="https://incongruous-soil-3de.notion.site/1dc61094f68980f5879dcf917443038a?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+인증/인가| `/auth` |<a href="https://incongruous-soil-3de.notion.site/1dd61094f68980f88202d0bab65a7a63?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+타임라인 | `/news` |<a href="https://incongruous-soil-3de.notion.site/1dd61094f68980f88202d0bab65a7a63?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+투표 | `/polls` | <a href="https://incongruous-soil-3de.notion.site/1df61094f689804190e8e343a4c1b584?pvs=4"><img src="https://img.shields.io/badge/Notion 바로가기-black?style=for-the-badge&logo=notion&logoColor=yellow"></a>
+
+<br />
+<br />
+
 ## 배포 환경 및 CI/CD 파이프라인
 > 관련 구성 및 파이프라인 설명 작성
 
