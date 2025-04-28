@@ -183,22 +183,12 @@
 | 5 | 2 |Docker 환경 도입| 1 | eric.hwang, cinnamon.lee, ian.ryu| 컨테이너 환경 변경 |
 | 5 | 3 |CI 파이프라인 수정| 1 | eric.hwang, cinnamon.lee| 컨테이너 환경으로 변경됨에 따른 CI 파이프라인 수정|
 | 5 | 3 |CD 파이프라인 수정| 1 | eric.hwang, ian.ryu| 컨테이너 환경으로 변경됨에 따른 CD 파이프라인 수정|
-| 6 | 2 | v2 기능 클라우드 전환 작업 | 3 | ian.ryu, eric.hwang | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
-| 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | 여러 파이프라인을 통합하고 연동 구조까지 잡아야 하므로 검토와 테스트 범위가 큼 |
-| 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | 연동 방식 조사 중심이므로 구현보다는 정보 수집 및 정리가 주 목적 |
-| 7 | 2 | 3차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 설계 단계에서 완성도에 따라 난이도가 갈릴 것으로 보임 |
-| 7 | 3 | 3차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
-| 7 | 4 | 컨테이너 오케스트레이션 환경 전환 | 2 | ian.ryu | ECS에서 EKS로 전환 시 고려사항 많고 설정 변경도 많아 비교적 복잡함 |
-| 7 | 5 | 상태 기반 헬스 모니터링 체계 전환 | 2 | cinnamon.lee, eric.hwang | 단순 로그 수집을 넘어 상태 기반 감지 기능을 새로 구성해야 함 |
-| 7 | 6 | 헬스 모니터링 기반 Auto Healing 구성 | 2 | cinnamon.lee, eric.hwang | 모니터링 시스템과 연계한 복구 자동화 설정으로 연동 요소가 있음 |
-| 8 | 2 | 4차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 설계 단계에서 완성도에 따라 난이도가 갈릴 것으로 보임 |
-| 8 | 3 | 4차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
-| 8 | 4 | 부하 분산 설계 및 구축 | 4 | eric.hwang, cinnamon.lee, ian.ryu | ALB 등 부하 분산 설계와 실제 설정이 포함되어 작업량 큼 |
-| 8 | 5 | 보안 취약점 분석 | 3 | eric.hwang | 보안 스캔 및 정책 점검 위주의 단독 작업으로 시간은 중간 수준 |
-| 9 | 2 | Grafana 설정 | 1 | eric.hwang | 기본 시각화 도구 구성만 포함되어 있어 상대적으로 간단함 |
-| 9 | 3 | Prometheus 설정 | 3 | ian.ryu | 메트릭 수집 도구로 서비스 연동까지 포함되어 설정 범위가 큼 |
-| 9 | 4 | 보안 취약점 방어 구축 | 3 | eric.hwang, cinnamon.lee | 그룹 설정, 정책 적용, 테스트 등 포함된 작업으로 시간 소요 큼 |
-| 9 | 5 | Elastic search 도입 검토 | 2 | cinnamon.lee | 로그 탐색을 위한 초기 구조 설계와 검토 중심으로 시간은 보통 수준 |
-
+| 6 | 1 | 4단계 인프라 환경 안정화  | 5 | eric.hwang, cinnamon.lee,  ian.ryu| 컨테이너 인프라 환경 도입 및 CI/CD 파이프라인의 변화로 예상치 못 한 오류가 많을 것으로 예상됨 |
+| 6 | 2 | 5단계 kubeadm 환경 도입 검토 | 4 | eric.hwang, cinnamon.lee,  ian.ryu| eks없이 AWS 환경에서 k8s 클러스터 구축을 해야하므로 면밀한 검토가 필요해 보임 |
+| 7 | 1 | 5단계 인프라 스트럭처 구축 및 kubeadm 환경 도입 | 5 | eric.hwang, cinnamon.lee,  ian.ryu| 인프라 스트럭처 및 애플리케이션 배포 구조가 많이 변경될 것으로 예상됨. 특히 kafka 도입이 시도될 수 있음. |
+| 7 | 2 | 5단계 CI/CD 수정| 4 | eric.hwang, cinnamon.lee,  ian.ryu| 클라우드 인프라 환경 변경에 따른 CI/CD 파이프라인 수정, argoCD 및 dev, stage 환경 등에 대한 추가 검토가 필요해 보임. |
+| 8 | 1 | 5단계 인프라 환경 안정화 | 3 | eric.hwang, cinnamon.lee,  ian.ryu| 5단계 환경 버그 수정 및 고도화 |
+| 8 | 2 | 6단계 인프라 환경 검토 | 2 | eric.hwang, cinnamon.lee,  ian.ryu| 6단계 eks 환경 검토, 8 스프린트가 짧은 관계로 상대적으로 간단하게 진행 후 9 스프린트에서 추가 작업|
+| 9 | 1 | 6단계 인프라 환경 검토 및 구축 | 7 | eric.hwang, cinnamon.lee,  ian.ryu| 최종 인프라 스트럭처 구축 및 eks 도입. 이 때부터 kafka 도입이 확실하며 차후 스프린트가 없으므로 구축 및 안정화 작업을 동시에 진행행 |
 
 **플래닝 포인트 합계: 70**
