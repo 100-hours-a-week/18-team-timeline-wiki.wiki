@@ -18,7 +18,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 | 항목 | 내용 |
 |------|------|
 | 인프라 구성 | AWS EC2 인스턴스 1개 |
-| 설치 위치 | React(FE), Spring Boot(BE), MySQL(DB) 전부 동일 인스턴스 |
+| 설치 위치 | React(FE), Spring Boot(BE), MySQL(DB), Redis 전부 동일 인스턴스 |
 | 배포 방식 | GitHub → EC2 직접 clone → 수동 빌드 & 실행 (로컬 빌드 아님) |
 | 자동화 수준 | CI/CD 미도입 상태, 모든 단계 수동 진행 |
 
@@ -27,7 +27,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 ### 배포 시점
 - 기준: 기능 단위 개발 완료 또는 버그 수정 반영 직후
 - 빈도: MVP 단계에서는 보통 주 1회 이하, 혹은 수시
-- 시간대: 카테부 입실 시간 후 오전 10시
+- 시간대: 카테부 입실 시간 후 오전 8분 50분(핫토픽 생성 시간 확도)
 - 담당자 : 클라우드 팀
 
 ### 배포 절차 시나리오
@@ -42,8 +42,8 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 3. GitHub 저장소에서 코드 clone
 4. 프론트엔드(React) 빌드
 5. 백엔드(Spring Boot) 빌드 및 실행
-6. AI 모듈 실행 (예: Flask 또는 FastAPI)
-7. MySQL DB 상태 점검 (필요 시 초기화)
+6. GCP AI 모듈 실행 (FastAPI)
+7. MySQL DB 상태 점검 
 8. 전체 서비스 상태 확인
 - 프론트엔드 포트 (ex. 3000), 백엔드 API 포트 (ex. 8080), AI 포트 확인
 - /health, /status, /ping 등의 엔드포인트 응답 확인
@@ -52,14 +52,14 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 ## 3. 구성도 및 명세 작성
 | 항목 | 내용 |
 |------|------|
-| 프론트엔드 | React |
+| 프론트엔드 | Nginx, React |
 | 백엔드 | Spring Boot |
-| 데이터베이스 | MySQL |
-| AI | fastAPI or Flask |
+| 데이터베이스 | MySQL, Redis |
+| AI | GCP, fastAPI |
 | Cloud | AWS EC2 |
 
 ### 수작업 배포 아키텍처 다이어그램
-![image](https://github.com/user-attachments/assets/c504cc0a-ff33-4d40-b30c-dc1c781ddf46)
+![image](https://github.com/user-attachments/assets/38c09945-4d10-466d-9ee1-e9ff0bd4de6c)
 
 #### GCP 예상 비용
 
