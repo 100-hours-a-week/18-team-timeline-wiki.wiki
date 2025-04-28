@@ -5,19 +5,27 @@
 
 ## 1. Docker 도입 전략 설명서
 
-### 1.1 Docker 도입 필요성
+### 1.1 Docker 도입 결정 및 범위
 
-- **환경 불일치 문제 해결**  
-  Docker로 OS, 라이브러리, 설정값까지 패키징하여 개발/운영 환경 일치를 보장할 수 있다.
+#### 도입 배경 및 필요성 (Why)
 
-- **배포 자동화 및 표준화**  
-  이미지 pull 및 run 만으로 수초 내 배포가 가능하다.
+현재 우리 서비스는 프론트엔드(React + Nginx), 백엔드(Spring Boot), DB(RDS MySQL)로 구성되어 있으며, EC2 기반의 수동 배포 구조를 사용하고 있습니다.  
+Docker 도입은 다음과 같은 문제를 해결하고자 결정되었습니다.
 
-- **멀티 언어/멀티 런타임 대응**  
-  AWS(React, Spring Boot)와 GCP(Flask) 간 기술 스택 차이를 Docker로 일관성 있게 관리할 수 있다.
+- 환경 차이 문제 해소: 개발자 로컬 환경과 운영 서버 간 Java, Nginx, Node 버전 차이로 발생하는 이슈 최소화
+- 배포 안정성 향상: 컨테이너 이미지 단위 배포로 인해 변경 없는 구성요소는 재배포 없이 유지
+- 배포 속도 단축: 이미지 빌드 → 레지스트리 푸시 → EC2 Pull → 실행까지 일관된 자동화 가능
+- 멀티존 확장 대비: C zone 추가 등 확장 시 동일 이미지로 빠르게 서버 증설 가능
+- 프론트 동적 페이지 대응: SSR 구성 혹은 클라이언트 렌더링 기반 동적 페이지도 이미지화 가능
 
-- **리소스 격리와 효율화**  
-  컨테이너 단위로 자원을 격리하여 EC2 인스턴스를 효율적으로 사용할 수 있다.
+#### Docker 도입 범위
+
+| 구성요소 | Docker화 여부 | 이유 |
+|:---|:---|:---|
+| 프론트엔드 (React + Nginx) | ✅ | SSR 대응 필요, 빌드 + 정적 파일 + 서버 통합 운영 |
+| 백엔드 (Spring Boot) | ✅ | 실행환경(JDK 등) 포함 관리 용이 |
+| RDS (MySQL) | ❌ | AWS RDS 관리형 서비스로 운영, 컨테이너화 불필요 |
+| Jenkins, Scouter, Grafana | ✅ | 자체 서비스 구성 요소는 모두 Docker화하여 이미지 관리 통일성 확보 |
 
 ---
 
@@ -34,9 +42,9 @@
 
 ### 1.3 Docker 이미지 관리 전략
 
-- **태깅:** `서비스명:버전` (`backend:1.0.3`)
-- **레지스트리:** AWS ECR (AI는 GCP Artifact Registry)
-- **보안:** 최소권한 베이스 이미지, Private 인증 사용
+- 태깅: 서비스명:버전 (예: backend:1.0.3)
+- 레지스트리: AWS ECR (AI 서버는 GCP Artifact Registry)
+- 보안: 최소권한 베이스 이미지 사용, Private 인증 적용
 
 ---
 
@@ -45,9 +53,10 @@
 | 항목 | 수작업 배포 | Docker 컨테이너화 |
 |:---|:---|:---|
 | 배포 | 파일 업로드, 수작업 설정 | 이미지 pull & run |
-| 운영 | 서버별 설정 편차 | 일관된 컨테이너 |
-| 복구 | 수시간 | 수분 |
-| 스케일 아웃 | 복잡 | 간단 수평 확장 |
+| 운영 | 서버별 설정 편차 | 일관된 컨테이너 설정 |
+| 복구 | 수시간 소요 | 수분 이내 복구 |
+| 스케일 아웃 | 복잡한 작업 필요 | 컨테이너 수평 확장 |
+
 
 ---
 
@@ -157,23 +166,37 @@ services:
 
 ---
 
-## 4. Prod 배포 전략 (배포 스크립트 + Rolling Update)
+## 4. Prod 배포 전략 (Jenkins + Docker Compose 기반 Rolling Update)
 
 ### 4.1 배포 방식 개요
 
-- Blue/Green 방식 적용 (새 버전 컨테이너를 띄우고 검증 후 트래픽 전환)
-- Rolling Update 기본 (컨테이너 순차 교체)
-- ECS 또는 EKS 기반 확장 고려
+- GitHub Push → Jenkins 빌드 트리거 → Docker 이미지 빌드 및 ECR Push → EC2 서버 SSH 접속 → docker-compose를 통한 Rolling Update 적용
+- ECS 없이 EC2 서버에 직접 docker-compose로 배포 자동화
+- 기존 EC2 인프라를 그대로 활용하여 추가 비용 없이 자동 배포 구축
+- Rolling Update 방식을 유지하여 무중단 배포 실현
+- Blue/Green 배포 전략은 스크립트와 docker-compose backup 파일을 활용해 수동 롤백이 가능하도록 설계
 
 ---
 
-### 4.2 Rolling Update 방법 (Docker Compose 사용시)
+### 4.2 Jenkins 기반 자동 Rolling Update 흐름
 
-Zero downtime 배포 순서:
+1. GitHub Push 발생
+2. Jenkins 빌드 잡 트리거
+3. Docker 이미지 빌드 및 AWS ECR Push
+4. Jenkins가 EC2 서버에 SSH 접속
+5. 서버 내 docker-compose를 이용하여 최신 이미지 Pull 및 서비스 무중단 업데이트 수행
+6. 헬스체크 수행 → 실패 시 자동 롤백 스크립트 실행
 
-1. docker-compose로 새 이미지 업데이트
-2. 헬스체크 통과 확인
-3. 실패 시 롤백
+---
+
+### 4.3 Rolling Update 방법 (Docker Compose 사용)
+
+**Zero downtime 배포 절차**
+
+1. 새 Docker 이미지 pull
+2. 기존 컨테이너 down
+3. 새로운 컨테이너 up
+4. Health Check 실패 시 즉시 롤백
 
 **배포 스크립트 예시 (Shell)**
 
@@ -202,27 +225,64 @@ curl -f http://localhost:8080/actuator/health || {
 echo "배포 성공 완료"
 ```
 
-- `{account_id}`, `{region}` 은 환경에 맞게 교체
-- 실패 시 자동 롤백 처리
+※ `{account_id}`, `{region}` 등은 실제 환경에 맞게 교체 필요
 
 ---
 
-### 4.3 GCP AI 서버 Rolling Update 방법
+### 4.4 dev 환경 DB 운영 방식 (MySQL 컨테이너 + Storage 마운트)
 
-GKE 기반 RollingUpdate 설정:
+- 개발 환경(dev)에서는 별도 AWS RDS를 사용하지 않고,  
+  EC2 인스턴스 내에 MySQL 컨테이너를 띄워 운영
+- 데이터 유실 방지를 위해 MySQL 컨테이너의 `/var/lib/mysql` 경로를 EC2 호스트 스토리지에 마운트하여 관리
+- 주요 설정
 
-```yaml
-strategy:
-  type: RollingUpdate
-  rollingUpdate:
-    maxUnavailable: 1
-    maxSurge: 1
-```
+| 항목 | 설정 내용 |
+|:---|:---|
+| 컨테이너 이미지 | mysql:8.0 |
+| 마운트 경로 | EC2 `/mnt/data/mysql` → 컨테이너 `/var/lib/mysql` |
+| 백업 전략 | 주기적으로 S3에 Snapshot 업로드 예정 |
 
-- 파드 하나씩 교체하여 안정성 확보
-- 실패 시 Deployment 롤백 기능 사용
+**이유**  
+- 컨테이너 재시작/삭제 시에도 데이터 유실 방지
+- 서버 재부팅/컨테이너 재배포 이후에도 DB 데이터 유지
+- dev 환경에서도 실제 운영과 유사한 구조로 신뢰성 확보
 
 ---
+
+## 5. 모니터링 및 로그 저장 정책
+
+### 5.1 로그 수집 및 저장 계획
+
+- 모든 서비스 컨테이너의 로그를 EC2 서버 로컬 디스크에만 저장하지 않고,  
+  S3 버킷에 실시간 업로드하여 중앙 집중식으로 관리
+- 수집 대상 로그
+  - 프론트엔드 Nginx 액세스 로그 / 에러 로그
+  - 백엔드(Spring Boot) 애플리케이션 로그
+  - MySQL DB 로그
+  - Docker Engine 로그
+
+---
+
+### 5.2 로그 수집 방법
+
+- Fluentd 또는 CloudWatch Agent를 EC2에 설치하여,  
+  컨테이너 로그를 실시간 수집
+- 수집된 로그를 S3로 전송하여 장기 저장 및 분석
+- 필요 시 Athena/Glue 기반 로그 쿼리/분석 환경도 연동 가능
+
+---
+
+### 5.3 기대 효과
+
+| 항목 | 설명 |
+|:---|:---|
+| 서버 디스크 사용량 최소화 | 로컬 저장 없이 바로 업로드 |
+| 장애 분석 용이 | 장애 발생 시 로그 신속 확보 |
+| 보안성 강화 | EC2 장애 발생해도 로그 데이터 안전하게 보존 |
+| 운영 효율성 향상 | 장기 보관 및 대량 분석 가능 |
+
+---
+
 
 # ✦ 최종 요약
 
