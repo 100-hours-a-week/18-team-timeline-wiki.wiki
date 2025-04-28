@@ -35,4 +35,22 @@
 
 ## 설계 상세 설명 및 타당성 보고서
 
+### 1. Prod cluster 설계
+
+#### 1-1. Ingress + Frontend
+
+#### 1-2. backend
+
+#### 1-3. kafka
+
+### 2. Dev + Stage 설계
+
+#### 2-1. dev
+
+#### 2-2. stage
+
+### 3. CD 설계
+
+### 4. HPA + Monitoring 설계
+
 ## Kubernetes 리소스 명세서
