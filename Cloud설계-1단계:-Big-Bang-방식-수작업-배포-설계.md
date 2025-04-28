@@ -59,7 +59,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 | Cloud | AWS EC2 |
 
 ### 수작업 배포 아키텍처 다이어그램
-![image](https://github.com/100-hours-a-week/18-team-timeline-wiki/blob/main/Bigbang_cloud_architecture.png)
+![image](https://github.com/100-hours-a-week/18-team-timeline-wiki/blob/main/bigbang_modified.png)
 
 ### 도입 배경
 
