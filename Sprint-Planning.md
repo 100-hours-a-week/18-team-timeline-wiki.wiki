@@ -164,21 +164,26 @@
 
 | 스프린트 | 우선 순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
 |----------|-------------|--------|------------------|----------|------|
-| 2 | 2 | 1차 아키텍처 설계 및 검토 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 간단한 형태로 구현할 것이므로 검토 적을 것으로 예 |
-| 2 | 2 | 2차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | CI/CD, Slack 연동 등 고려하여 검토 |
-| 2 | 3 | 3차 아키텍처 설계 | 3 | eric.hwang, cinnamon.lee, ian.ryu | 부하 분산 포함, 중간 난이도 |
-| 2 | 4 | 4차 아키텍처 설계 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 운영 도구 포함 아키텍처 검토 |
-| 3 | 2 | 1차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
-| 3 | 3 | S3 버킷 및 정적 파일 설정 | 1 | eric.hwang | 정책 설정과 퍼블릭 액세스 차단 등 기본 작업만 포함되어 작업량이 적음 |
-| 3 | 3 | Cloudwatch Agent 구축 | 2 | eric.hwang | 에이전트 설치 및 로그 수집 구성 필요, 기본적인 구성이나 연동 테스트 포함 |
-| 3 | 3 | DNS 설정 | 1 | ian.ryu | 기본 네임서버 연결만 설정하면 되어 빠르게 처리 가능 |
-| 3 | 2 | ECS 초기 구성 | 2 | cinnamon.lee, ian.ryu | 초기 환경 설정과 태스크 정의가 포함되어 있으며, 인프라 연동도 일부 요구됨 |
-| 4 | 3 | v1 주요 기능 클라우드로 전환 작업 | 6 | eric.hwang, ian.ryu, cinnamon.lee| 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
-| 4 | 4 | RDS 인스턴스 구성 | 3 | cinnamon.lee | 보안 그룹, 서브넷 그룹 등 포함되며 연동 테스트도 필요함 |
-| 5 | 2 | 2차 아키텍처 검토 | 2 | eric.hwang, cinnamon.lee, ian.ryu | 설계 단계에서 완성도에 따라 난이도가 갈릴 것으로 보임 |
-| 5 | 2 | 2차 VPC 구축 | 1 | eric.hwang, cinnamon.lee, ian.ryu | 이미 설계된 네트워크 구조를 바탕으로 구축만 하면 되기 때문에 시간 소요 적음 |
-| 5 | 5 | Terraform 기반 인프라화 | 3 | eric.hwang, ian.ryu | 모듈 구조 설계, 초기 적용, 검증까지 포함되어 있어 시간이 많이 소요됨 |
-| 5 | 6 | CI/CD 기초 구성 | 3 | cinnamon.lee | 코드 배포 자동화를 위한 파이프라인 기본 구성으로 비교적 단독 진행 가능 |
+| 2 | 1 | 클라우드 설계 회의 | 3 | eric.hwang, cinnamon.lee, ian.ryu | 설계 문서 작성을 위해  1~6단계 인프라 스트럭처 회의 및 확정, 정확하게 정하지 않고 이후 단계 진행 시 나중에 수정할 사항이 많아질 수 있으므로 정확한 진행이 중요함.|
+| 2 | 2 | 클라우드 설계 1단계 문서 작성 | 1 | eric.hwang | 회의 내용 토대로 조사하며 작성 |
+| 2 | 2 | 클라우드 설계 2단계 문서 작성 | 1 | cinnamon.lee | 회의 내용 토대로 조사하며 작성 |
+| 2 | 2 | 클라우드 설계 3단계 문서 작성 | 1 | ian.ryu | 회의 내용 토대로 조사하며 작성 |
+| 2 | 2 | 클라우드 설계 4단계 문서 작성 | 1 | eric.hwang | 회의 내용 토대로 조사하며 작성 |
+| 2 | 2 | 클라우드 설계 5단계 문서 작성 | 1 | cinnamon.lee | 회의 내용 토대로 조사하며 작성 |
+| 2 | 2 | 클라우드 설계 6단계 문서 작성 | 1 | ian.ryu | 회의 내용 토대로 조사하며 작성 |
+| 3 | 2 | 클라우드 설계 4~6단계 문서 마무리| 1 | eric.hwang, cinnamon.lee, ian.ryu | Sprint 2에서 못 끝낸 내용 마무리|
+| 3 | 1 |Big-bang 배포 전 테스트| 1 | eric.hwang, cinnamon.lee, ian.ryu |배포 전 테스트, 배포 범위가 크지 않아 별로 오래 걸리지 않을 것으로 예상|
+| 3 | 1 |Big-bang 배포| 1 | eric.hwang, cinnamon.lee, ian.ryu |배포 범위가 크지 않아 별로 오래 걸리지 않을 것으로 예상|
+| 3 | 1 |Big-bang 배포 후 테스트| 1 | eric.hwang, cinnamon.lee, ian.ryu |배포 후 버그 픽스 및 수정사항 업로드|
+| 3 | 3 |초기 CI/CD 파이프라인 구축| 3 | eric.hwang, cinnamon.lee, ian.ryu | 초기 CI/CD 파이프라인 구축, 설계 문서 토대로 구축을 진행하나 면밀한 검토가 들어가지 않아 시간이 소모될 것으로 예상 |
+| 4 | 1 |CI 파이프라인 보완| 3 | eric.hwang, cinnamon.lee | 초기 구축된 CI 파이프라인 버그 수정 및 고도화로 다른 팀과의 연계 및 개발 일정을 맞춰야되서 시간이 필요해 보임 |
+| 4 | 1 |CD 파이프라인 보완| 3 | eric.hwang, ian.ryu| 초기 구축된 CI 파이프라인 버그 수정 및 고도화로 다른 팀과의 연계 및 개발 일정을 맞춰야되서 시간이 필요해 보임 |
+| 4 | 2 |Docker 환경 도입 검토| 3 | eric.hwang, cinnamon.lee, ian.ryu| Docker 환경 변환을 위한 검토, CI/CD 파이프라인에도 변화가 생기므로 시간이 소모될 것으로 보임 |
+| 5 | 1 |4단계 인프라 스트럭처 검토 및 구성| 3 | eric.hwang, cinnamon.lee, ian.ryu| 컨테이너 인프라 환경만이 아닌 고도화된 인프라 스트럭처가 구성될 예정이기에 시간이 필요해 보임.|
+| 5 | 2 |Docker 환경 도입| 1 | eric.hwang, cinnamon.lee, ian.ryu| 컨테이너 환경 변경 |
+| 5 | 3 |CI 파이프라인 수정| 1 | eric.hwang, cinnamon.lee| 컨테이너 환경으로 변경됨에 따른 CI 파이프라인 수정|
+| 5 | 3 |CD 파이프라인 수정| 1 | eric.hwang, ian.ryu| 컨테이너 환경으로 변경됨에 따른 CD 파이프라인 수정|
+
 | 6 | 2 | v2 기능 클라우드 전환 작업 | 3 | ian.ryu, eric.hwang | 로컬 개발된 기능을 클라우드에서 운영 가능하게 전환하는 작업으로 예상 리스크와 조정 범위가 큼 |
 | 6 | 3 | CI/CD 고도화 및 통합 | 4 | cinnamon.lee, eric.hwang | 여러 파이프라인을 통합하고 연동 구조까지 잡아야 하므로 검토와 테스트 범위가 큼 |
 | 6 | 3 | Slack 연동 및 jira 조사 | 2 | cinnamon.lee, eric.hwang | 연동 방식 조사 중심이므로 구현보다는 정보 수집 및 정리가 주 목적 |
