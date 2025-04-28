@@ -11,8 +11,7 @@
 <br/>
 
 ## 클라우드 인프라 스트럭처
-
-![3단계 클라우드 인프라 스트럭처](https://github.com/user-attachments/assets/f3eac281-be41-4890-aba9-cf3ec569dc23)
+![k8s diagram-3단계 인프라 스트럭처 drawio (1)](https://github.com/user-attachments/assets/19cee9e0-e8d1-4266-bf60-2d8dbf4b609d)
 
 **3단계 CD RDS 도입 이유:**
 
