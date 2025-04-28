@@ -42,11 +42,14 @@
 | FastAPI 코드 구현 | 2025-05-02 → 2025-05-02 | james.lee |
 | FastAPI 서버 호스팅 | 2025-05-03 → 2025-05-03 | cole.choi, james.lee |
 | 백엔드와의 통신 테스트 및 디버깅 | 2025-05-04 → 2025-05-09 | cole.choi, james.lee |
-| 1차 VPC 구축                  | 2025년 04월 28일 → 2025년 04월 29일 | eric.hwang, cinnamon.lee, ian.ryu     |
-| S3 버킷 및 정적 파일 설정         | 2025년 04월 30일 → 2025년 05월 01일 | eric.hwang                             |
-| CloudWatch Agent 구축         | 2025년 05월 02일 → 2025년 05월 03일 | eric.hwang                             |
-| DNS 설정                      | 2025년 05월 03일 → 2025년 05월 04일 | ian.ryu                                |
-| ECS 초기 구성                 | 2025년 05월 06일 → 2025년 05월 09일 | cinnamon.lee, ian.ryu                 |
+| 1, 2, 3 단계 문서 고도화 및 확정   | 2025-04-28 → 2025-04-29 | eric.hwang, cinnamon.lee, ian.ryu     |
+| 4, 5, 6 단계 문서 마무리   | 2025-04-29 → 2025-04-29 | eric.hwang, cinnamon.lee, ian.ryu     |
+| 비용 산정, CI 공부, CD(Jenkins) 공부          | 2025-04-30 → 2025-04-30 | eric.hwang, cinnamon.lee, ian.ryu                            |
+| Big-bang 배포 전 테스트          | 2025-05-01 → 2025-05-01 | eric.hwang, cinnamon.lee, ian.ryu                             |
+| Big-bang 배포  | 2025-05-01 → 2025-05-01 | eric.hwang, cinnamon.lee, ian.ryu                             |
+| Big-bang 배포 후 테스트 및 수정                     | 2025-05-02 → 2025-05-02 | eric.hwang, cinnamon.lee, ian.ryu |                          
+| 초기 CI/CD 파이프라인 구축                 | 2025-05-07 → 2025-05-09 | eric.hwang, cinnamon.lee, ian.ryu                 |
+
 
 # ✅ 스프린트 4 (2025.05.12 – 2025.05.23)
 | 이름 (업무 항목)                       | 기간                              | 담당자                              |
