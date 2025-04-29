@@ -61,6 +61,15 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 ### 수작업 배포 아키텍처 다이어그램
 ![image](https://github.com/user-attachments/assets/38c09945-4d10-466d-9ee1-e9ff0bd4de6c)
 
+#### AWS 예상 비용
+##### 예상비용: 16.96달러(30일기준), 2만4천원 
+- EC2: 14.24 | t3.medium , 하루 9시간
+- CloudWatch: 1.72  | (수집된 데이터 (1 GB), Infrequent Access 로그: 수집된 데이터 (0 GB), CloudWatch Logs로 전송된 표준 로그 (0 GB), CloudWatch Logs로 전송된 Infrequent Access 로그 (1 GB), S3에 전송된 로그: 수집된 데이터 (1 GB),)
+- S3 : 0.1 | (S3 Standard 스토리지 (4 GB 기준 월) DT 인바운드: Internet (0 월별 TB), DT 아웃바운드: Not selected (0 월별 TB))
+- Route53: 0.9 | 호스팅 영역 (1), 호스팅 영역의 추가 레코드 ()
+- Vpc: 0
+
+
 #### GCP 예상 비용
 
 | 조합 | 시간당 금액 | 하루 8시간 금액 | 한 달(30일) 금액 |
