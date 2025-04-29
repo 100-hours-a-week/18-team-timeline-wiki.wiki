@@ -11,9 +11,11 @@
 <br/>
 
 ## 클라우드 인프라 스트럭처
-![k8s diagram-3단계 인프라 스트럭처 drawio (1)](https://github.com/user-attachments/assets/19cee9e0-e8d1-4266-bf60-2d8dbf4b609d)
+![k8s diagram-3단계 인프라 스트럭처 drawio (2)](https://github.com/user-attachments/assets/6eb1c442-9b05-47a9-8b79-0c4789c73e16)
 
-**3단계 CD RDS 도입 이유:**
+### 비용 계산
+
+### 3단계 CD RDS 도입 이유
 
 현재 우리 서비스는 Blue-Green 배포 전략을 사용하고 있으며, 배포 시마다 새로운 인스턴스를 생성하여 아티팩트를 내려받는 구조로 운영됩니다. 또한 롤백 가능성을 고려해, 기존 배포 환경(Blue)을 6시간 동안 유지하고 있습니다.
 
