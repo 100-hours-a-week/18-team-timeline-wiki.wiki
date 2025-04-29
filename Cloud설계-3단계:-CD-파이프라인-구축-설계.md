@@ -11,9 +11,31 @@
 <br/>
 
 ## 클라우드 인프라 스트럭처
-![k8s diagram-3단계 인프라 스트럭처 drawio (2)](https://github.com/user-attachments/assets/6eb1c442-9b05-47a9-8b79-0c4789c73e16)
+
+![k8s diagram-3단계 인프라 스트럭처 drawio (3)](https://github.com/user-attachments/assets/c763f921-c239-4488-9b8a-add5d31dd4b5)
 
 ### 비용 계산
+
+| 항목 |월간 비용 |내용       |비고  |
+|:---|:---|:---|:---|
+|RDS|10.64$| - Single-AZ<br> - db.t4g.small</br> - 60 Hours/week<br> - RDS 프록시 X<br> - gp2 20GB<br> - CloudWatch Insights X||
+|EC2-jenkins|0.00$| - free-tier 사용||
+|EC2-Monitoring|0.00$| - free-tier 사용||
+|EC2-main|12.95~23.79$| - t3.medium(vCPU: 2, RAM: 4GB)~t3.large(vCPU: 2, RAM: 8GB)<br> - 60 Hours/week<br> - 모니터링 활성화 | - 어림 잡아 RAM 3.1~3.5GB 내에서 처리가 될 것으로 보임. <br> - 모니터링 후, 성능이 부족하면 t3.large로 Vertical Scaling |
+
+**총 비용**: 23.59 ~ 34.43$(33939.40 ~ 49535.13원)
+
+### GCP 예상 비용
+
+| 조합 | 시간당 금액 | 하루 8시간 금액 | 월간 비 |
+|:---|:---|:---|:---|
+| n1-standard-2 + T4 | $0.096 + $0.35 = **$0.446** | 0.446 × 8 = **$3.568** | 3.568 × 30 = **$107.04** |
+| n1-standard-2 + L4 | $0.096 + $0.514 = **$0.61** | 0.61 × 8 = **$4.88** | 4.88 × 30 = **$146.4** |
+
+현재 선정된 모델이 충분히 돌아가는 스펙이며 L4의 경우, 더 성능이 좋은 모델이 가동 가능하다. 
+두 조합 모두 기본 지원 금액 300$ 내에서 2달 사용이 가능할 것으로 판단된다.
+
+<br>
 
 ### 3단계 CD RDS 도입 이유
 
