@@ -696,30 +696,16 @@ graph TD
     
     QualityCheck -- 📉 낮음 --> RetryCheck{🔁 재시도 가능?<br>시도 수 < 3?}
     RetryCheck -- ✅ 가능 --> Summary_total
-    RetryCheck -- ❌ 불가 --> Fallback[🧭 Fallback 요약 적용]
+    RetryCheck -- ❌ 불가 --> Fallback[🧭 Fallback 요약 적용] --> Save
 
-    QualityCheck -- ✅ 적절 --> Title[🗂️ 제목 생성]
-    Fallback --> Title
-
-    %% 제목 생성 이후 평가 흐름 추가
-    Title --> TitleQualityCheck{🧪 제목 품질 평가<br>Score ≥ 80?}
-    TitleQualityCheck -- 📉 낮음 --> TitleRetryCheck{🔁 재시도 가능?<br>시도 수 < 3?}
-    TitleRetryCheck -- ✅ 가능 --> Title
-    TitleRetryCheck -- ❌ 불가 --> TitleFallback[🧭 Fallback 제목 생성]
-
-    TitleQualityCheck -- ✅ 적절 --> Tag[🏷️ 카테고리 분류]
-    TitleFallback --> Tag
-
-    Tag --> Save[💾 결과 저장]
+    QualityCheck -- ✅ 적절 --> Save[💾 결과 저장]
     Save --> Log[🪵 처리 로그 기록]
-    Log --> END[✅ END]
-
-
+    Log --> END[END]
 ```
 ### 요약 그래프(전체)
 ```mermaid
 graph TD
-    Post[🚀 START - 사용자 입력] --> Summary_total[📝 전체 요약 생성]
+    Post[__START__] --> Summary_total[📝 전체 요약 생성]
 
     Summary_total --> Check_total{📊 요약 평가<br>Score ≥ 85?}
 
@@ -731,14 +717,28 @@ graph TD
     RetryCheck -- ❌ 불가 --> FailLogType{🪵 실패 유형 판단}
     FailLogType -- 품질 문제 --> LogQuality[🧾 품질 문제 로그]
     FailLogType -- 시스템 오류 --> LogSystem[🧯 시스템 오류 로그]
-    LogQuality --> END
-    LogSystem --> END
+    LogQuality --> SaveSummary
+    LogSystem --> SaveSummary
 
     %% 평가 성공 분기
-    Check_total -- ✅ 적절 (score ≥ 85) --> Save[💾 요약 결과 저장]
-    Save --> FeedbackReady[🗳️ 사용자 피드백 준비]
+    Check_total -- ✅ 적절 (score ≥ 85) --> SaveSummary[💾 요약 결과 저장]
+
+    %% 제목 생성 흐름
+    SaveSummary --> Title[📝 제목 생성]
+    Title --> TitleQualityCheck{🧪 제목 품질 평가<br>Score ≥ 80?}
+
+    TitleQualityCheck -- 📉 낮음 --> TitleRetryCheck{🔁 재시도 가능?<br>시도 수 < 3?}
+    TitleRetryCheck -- ✅ 가능 --> Title
+    TitleRetryCheck -- ❌ 불가 --> TitleFallback[🧭 Fallback 제목 생성]
+
+    TitleQualityCheck -- ✅ 적절 --> Tag[🏷️ 카테고리 분류]
+    TitleFallback --> Tag
+
+    Tag --> SaveMeta[💾 메타데이터 저장]
+    SaveMeta --> FeedbackReady[🗳️ 사용자 피드백 준비]
     FeedbackReady --> LogSuccess[📌 성공 로그 기록]
-    LogSuccess --> END[✅ END]
+    LogSuccess --> END[__END__]
+
 
 
 ```
