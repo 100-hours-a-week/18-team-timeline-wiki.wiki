@@ -77,9 +77,9 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 | 항목 | 설명 |
 |------|------|
 | 서비스 상황 | - 초기 MVP 단계로 기능이 단순함<br>- 빠른 피드백 확보와 기능 검증 목적 |
-| 인프라 구조 | 하나의 EC2 인스턴스에 FE(React), BE(Spring Boot), DB(MySQL) 구성 |
+| 인프라 구조 | 하나의 EC2 인스턴스에 FE(React), BE(Spring Boot), DB(MySQL), Redis 구성 |
 | 기술 스택 | AWS EC2, GitHub 사용 (CI 미도입) |
-| 배포 자동화 수준 | 대부분 수작업(SCP, SSH 방식) |
+| 배포 자동화 수준 | EC2에서 Git clone |
 
 ✅ **결론**:  
 현재는 Big Bang 방식이 단순하고 신속하게 적용 가능하여 적합함.  
@@ -89,7 +89,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 
 ### 배포 절차 설명서
 
-#### Frontend (React
+#### Frontend (React)
 | 항목 | 내용 |
 |------|------|
 | 담당자 | cinnamon, ian.ryu, eric.hwang |
@@ -97,15 +97,49 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 | 배포 위치 | `/home/18_tamnara/frontend/` |
 | 예상 소요 시간 | 약 2~3분 |
 
+- Node.js 설치 확인 (node -v, npm -v)
 ```bash
-ssh -i <key.pem> ec2-user@<EC2-IP>
+curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -
+sudo yum install -y nodejs
+```
+
+- EC2에서 React 프로젝트 clone & build
+```bash
+# 1. EC2 접속
+ssh -i <your-key.pem> ec2-user@<your-ec2-ip>
+
+# 2. frontend 폴더 생성 및 이동
+mkdir -p ~/frontend
 cd ~/frontend
-git pull origin main
+
+# 3. GitHub에서 프로젝트 clone
+git clone https://github.com/<your-username>/<your-frontend-repo>.git .
+
+# 4. Node 패키지 설치
 npm install
+
+# 5. React 빌드
 npm run build
+
+# 6. Nginx 설정 (build 디렉토리를 루트로 서비스)
+# /etc/nginx/nginx.conf 수정
+sudo vim /etc/nginx/nginx.conf
+# 예시
+# server {
+#     listen 80;
+#     server_name _;
+#     location / {
+#         root /home/ec2-user/frontend/build;
+#         index index.html;
+#         try_files $uri /index.html;
+#     }
+# }
+
+# 7. Nginx 재시작
 sudo nginx -t
 sudo systemctl reload nginx
 ```
+
 
 #### Backend (Spring)
 
@@ -116,18 +150,56 @@ sudo systemctl reload nginx
 | 배포 위치 | `/home/18_tamnara/backend/` |
 | 예상 소요 시간 | 약 3~5분 |
 
+- Java 설치 확인 (java -version)
+- EC2에서 Spring Boot 프로젝트 clone & build
+
 ```bash
-ssh -i <key.pem> ec2-user@<EC2-IP>
+# 1. EC2 접속
+ssh -i <your-key.pem> ec2-user@<your-ec2-ip>
+
+# 2. backend 폴더 생성 및 이동
+mkdir -p ~/backend
 cd ~/backend
-git pull origin main
+
+# 3. GitHub에서 프로젝트 clone
+git clone https://github.com/<your-username>/<your-backend-repo>.git .
+
+# 4. 프로젝트 빌드
 ./gradlew clean build
+
+# 5. 기존 서비스 중단
 sudo systemctl stop backend.service
+
+# 6. 새로운 JAR 파일 교체
 cp build/libs/*.jar app.jar
+
+# 7. backend 서비스 재시작
 sudo systemctl start backend.service
 sudo systemctl status backend.service
 ```
+📌 주의: backend.service는 EC2에 미리 systemd 등록되어 있어야 함.
+(backend.service 예시)
 
-#### AI (Flask)
+```bash
+# /etc/systemd/system/backend.service
+
+[Unit]
+Description=Spring Boot Backend
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/backend
+ExecStart=/usr/bin/java -jar /home/ec2-user/backend/app.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+
+#### AI (FastAPI)
 
 | 항목 | 내용 |
 |------|------|
@@ -136,13 +208,86 @@ sudo systemctl status backend.service
 | 배포 위치 | `/home/18_tamnara/ai/` |
 | 예상 소요 시간 | 약 3~4분 |
 
+- Python 설치 확인 (python3 --version)
+- GCP VM에서 FastAPI 프로젝트 clone & build
+
 ```bash
-ssh -i <key.pem> ec2-user@<EC2-IP>
-cd ~/ai
-git pull origin main
+ssh -i <your-key.pem> <username>@<public-ip>
+
+# 패키지 업데이트
+sudo apt update -y
+sudo apt upgrade -y
+
+# git 설치
+sudo apt install git -y
+
+# python3, pip 설치
+sudo apt install python3 python3-pip -y
+
+# venv 설치
+sudo apt install python3-venv -y
+
+```
+
+- FastAPI 서버 코드 가져오기 및 준비
+
+```bash
+# 홈 디렉토리 이동
+cd ~
+
+# ai 디렉토리 만들기
+mkdir ai
+cd ai
+
+# GitHub에서 코드 clone
+git clone https://github.com/<your-username>/<your-ai-repo>.git .
+
+# 가상환경 생성
+python3 -m venv venv
+
+# 가상환경 진입
 source venv/bin/activate
+
+# 라이브러리 설치
+pip install --upgrade pip
 pip install -r requirements.txt
-sudo systemctl restart ai.service
+
+```
+- 시스템 서비스 등록 (systemd)
+서버 재부팅 후에도 자동으로 FastAPI가 돌아가도록 한다.
+
+```bash
+sudo vim /etc/systemd/system/ai.service
+```
+
+- ai.service 내용 예시
+```bash
+[Unit]
+Description=FastAPI AI Server
+After=network.target
+
+[Service]
+User=<your-username>
+WorkingDirectory=/home/<your-username>/ai
+Environment="PATH=/home/<your-username>/ai/venv/bin"
+ExecStart=/home/<your-username>/ai/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+
+# systemd 명령어
+# systemd 데몬 리로드
+sudo systemctl daemon-reload
+
+# 서비스 활성화
+sudo systemctl enable ai.service
+
+# 서비스 시작
+sudo systemctl start ai.service
+
+# 서비스 상태 확인
 sudo systemctl status ai.service
 
 ```
