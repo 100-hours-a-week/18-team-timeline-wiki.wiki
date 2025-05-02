@@ -175,9 +175,9 @@
 | 3 | 1 |Big-bang 배포 전 테스트| 1 | eric.hwang, cinnamon.lee, ian.ryu |배포 전 테스트, 배포 범위가 크지 않아 별로 오래 걸리지 않을 것으로 예상|
 | 3 | 1 |Big-bang 배포| 1 | eric.hwang, cinnamon.lee, ian.ryu |배포 범위가 크지 않아 별로 오래 걸리지 않을 것으로 예상|
 | 3 | 1 |Big-bang 배포 후 테스트| 1 | eric.hwang, cinnamon.lee, ian.ryu |배포 후 버그 픽스 및 수정사항 업로드|
-| 3 | 3 |초기 CI/CD 파이프라인 구축| 3 | eric.hwang, cinnamon.lee, ian.ryu | 초기 CI/CD 파이프라인 구축, 설계 문서 토대로 구축을 진행하나 면밀한 검토가 들어가지 않아 시간이 소모될 것으로 예상 |
-| 4 | 1 |CI 파이프라인 보완| 3 | eric.hwang, cinnamon.lee | 초기 구축된 CI 파이프라인 버그 수정 및 고도화로 다른 팀과의 연계 및 개발 일정을 맞춰야되서 시간이 필요해 보임 |
-| 4 | 1 |CD 파이프라인 보완| 3 | eric.hwang, ian.ryu| 초기 구축된 CI 파이프라인 버그 수정 및 고도화로 다른 팀과의 연계 및 개발 일정을 맞춰야되서 시간이 필요해 보임 |
+| 3 | 3 |초기 CI/CD 파이프라인 구축 계획| 3 | eric.hwang, cinnamon.lee, ian.ryu | 초기 CI/CD 파이프라인 구축, 설계 문서 토대로 구축을 진행하나 면밀한 검토가 들어가지 않아 시간이 소모될 것으로 예상 |
+| 4 | 1 |CI 파이프라인 구축 및 보완| 3 | eric.hwang, cinnamon.lee | 초기 구축된 CI 파이프라인 버그 수정 및 고도화로 다른 팀과의 연계 및 개발 일정을 맞춰야되서 시간이 필요해 보임 |
+| 4 | 1 |CD 파이프라인 구축 및 보완| 3 | eric.hwang, ian.ryu| 초기 구축된 CI 파이프라인 버그 수정 및 고도화로 다른 팀과의 연계 및 개발 일정을 맞춰야되서 시간이 필요해 보임 |
 | 4 | 2 |Docker 환경 도입 검토| 3 | eric.hwang, cinnamon.lee, ian.ryu| Docker 환경 변환을 위한 검토, CI/CD 파이프라인에도 변화가 생기므로 시간이 소모될 것으로 보임 |
 | 5 | 1 |4단계 인프라 스트럭처 검토 및 구성| 3 | eric.hwang, cinnamon.lee, ian.ryu| 컨테이너 인프라 환경만이 아닌 고도화된 인프라 스트럭처가 구성될 예정이기에 시간이 필요해 보임.|
 | 5 | 2 |Docker 환경 도입| 1 | eric.hwang, cinnamon.lee, ian.ryu| 컨테이너 환경 변경 |
