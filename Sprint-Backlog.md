@@ -37,18 +37,19 @@
 | 메인 페이지, 카테고리 기능 UI 구현 | 2025-05-01 → 2025-05-01 | selina.jo |
 | 북마크, 타임라인 업데이트 기능 UI 구현 | 2025-05-02 → 2025-05-02 | zoe.hong |
 | API 테스트 (로그인/타임라인 생성 등) | 2025-05-03 → 2025-05-03 | selina.jo, zoe.hong |
+| 백엔드 개발 및 프론트엔드 개발 시작 | 2025-05-03 → 2025-05-07 | selina.jo, zoe.hong |
 | 유튜브 댓글 스크래핑 | 2025-04-28 → 2025-04-29 | james.lee |
 | 구글 트렌드 기반 핫이슈 스크래핑 | 2025-04-30 → 2025-05-01 | cole.choi |
 | FastAPI 코드 구현 | 2025-05-02 → 2025-05-02 | james.lee |
 | FastAPI 서버 호스팅 | 2025-05-03 → 2025-05-03 | cole.choi, james.lee |
 | 백엔드와의 통신 테스트 및 디버깅 | 2025-05-04 → 2025-05-09 | cole.choi, james.lee |
 | 1, 2, 3 단계 문서 고도화 및 확정   | 2025-04-28 → 2025-04-29 | eric.hwang, cinnamon.lee, ian.ryu     |
-| 4, 5, 6 단계 문서 마무리   | 2025-04-29 → 2025-04-29 | eric.hwang, cinnamon.lee, ian.ryu     |
+| 4, 5, 6 단계 문서 작성   | 2025-04-29 → 2025-04-29 | eric.hwang, cinnamon.lee, ian.ryu     |
 | 비용 산정, CI 공부, CD(Jenkins) 공부          | 2025-04-30 → 2025-04-30 | eric.hwang, cinnamon.lee, ian.ryu                            |
-| Big-bang 배포 전 테스트          | 2025-05-01 → 2025-05-01 | eric.hwang, cinnamon.lee, ian.ryu                             |
-| Big-bang 배포  | 2025-05-01 → 2025-05-01 | eric.hwang, cinnamon.lee, ian.ryu                             |
-| Big-bang 배포 후 테스트 및 수정                     | 2025-05-02 → 2025-05-02 | eric.hwang, cinnamon.lee, ian.ryu |                          
-| 초기 CI/CD 파이프라인 구축                 | 2025-05-07 → 2025-05-09 | eric.hwang, cinnamon.lee, ian.ryu                 |
+| Big-bang 배포 전략 논의| 2025-05-01 → 2025-05-01 | eric.hwang, cinnamon.lee, ian.ryu                             |
+| Big-bang 1차 배포 (백엔드-AI 연결성 체크)  | 2025-05-02 → 2025-05-02 | eric.hwang, cinnamon.lee, ian.ryu                             |
+| Big-bang 배포 후 테스트 및 수정       | 2025-05-07 → 2025-05-07 | eric.hwang, cinnamon.lee, ian.ryu |                          
+| Big-bang 2, 3차 배포 (프론트-백엔드-AI)| 2025-05-07 → 2025-05-09 | eric.hwang, cinnamon.lee, ian.ryu                 |
 
 
 # ✅ 스프린트 4 (2025.05.12 – 2025.05.23)
