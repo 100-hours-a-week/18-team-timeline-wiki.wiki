@@ -58,8 +58,9 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 | AI | GCP, fastAPI |
 | Cloud | AWS EC2 |
 
+
 ### 수작업 배포 아키텍처 다이어그램
-![image](https://github.com/user-attachments/assets/38c09945-4d10-466d-9ee1-e9ff0bd4de6c)
+![image](https://github.com/user-attachments/assets/13dd9e5b-9083-411d-8f5c-93b51bc56e12)
 
 #### AWS 예상 비용
 ##### 예상비용: 16.96달러(30일기준), 2만4천원 
@@ -155,7 +156,7 @@ sudo systemctl reload nginx
 | 항목 | 내용 |
 |------|------|
 | 담당자 | cinnamon, ian.ryu, eric.hwang |
-| 사용 도구 | Git, Java 17, Gradle, systemd |
+| 사용 도구 | Git, Java 21, Gradle |
 | 배포 위치 | `/home/18_tamnara/backend/` |
 | 예상 소요 시간 | 약 3~5분 |
 
@@ -166,47 +167,55 @@ sudo systemctl reload nginx
 # 1. EC2 접속
 ssh -i <your-key.pem> ec2-user@<your-ec2-ip>
 
-# 2. backend 폴더 생성 및 이동
-mkdir -p ~/backend
-cd ~/backend
+# 2. Java 21 및 Git 설치
+sudo apt update
+sudo apt install openjdk-21-jdk git -y
+java -version
 
 # 3. GitHub에서 프로젝트 clone
-git clone https://github.com/<your-username>/<your-backend-repo>.git .
+git clone --branch develop https://github.com/ 18-team-timeline-be.git
 
 # 4. 프로젝트 빌드
 ./gradlew clean build
 
-# 5. 기존 서비스 중단
-sudo systemctl stop backend.service
+# 5. 새로운 JAR 파일 교체
+cd build/libs
+java -jar backend-0.0.1-SNAPSHOT.jar
+or 백그라운드 실행
+nohup java -jar backend-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
 
-# 6. 새로운 JAR 파일 교체
-cp build/libs/*.jar app.jar
-
-# 7. backend 서비스 재시작
-sudo systemctl start backend.service
-sudo systemctl status backend.service
+# 6. 서버 상태 확인
+ps -ef | grep java
+ss -tuln | grep 8080
+curl localhost:8080
 ```
-📌 주의: backend.service는 EC2에 미리 systemd 등록되어 있어야 함.
-(backend.service 예시)
+#### DB(MySQL - EC2)
 
 ```bash
-# /etc/systemd/system/backend.service
+sudo apt update
+sudo apt install mysql-server -y
+sudo systemctl start mysql
+sudo systemctl enable mysql
 
-[Unit]
-Description=Spring Boot Backend
-After=network.target
+외부접속 허용
+sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
 
-[Service]
-User=ec2-user
-WorkingDirectory=/home/ec2-user/backend
-ExecStart=/usr/bin/java -jar /home/ec2-user/backend/app.jar
-SuccessExitStatus=143
-Restart=always
-RestartSec=3
+bind-address = 0.0.0.0로 수정 후 저장
 
-[Install]
-WantedBy=multi-user.target
+sudo systemctl restart mysql
+
+MySQL 접속 및 DB, 계정 생성
+sudo mysql -u root
+CREATE DATABASE tamnara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'spring'@'%' IDENTIFIED BY 'spring123!';
+GRANT ALL PRIVILEGES ON tamnara.* TO 'spring'@'%';
+FLUSH PRIVILEGES;
+
+
+ MySQL 방화벽 열기
+보안 그룹 인바운드: 포트 3306 허용 (소스: 10.0.0.8 또는 0.0.0.0/0)
 ```
+
 
 #### AI (FastAPI)
 
