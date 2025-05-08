@@ -18,7 +18,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 | 항목 | 내용 |
 |------|------|
 | 인프라 구성 | AWS EC2 인스턴스 1개 |
-| 설치 위치 | React(FE), Spring Boot(BE), MySQL(DB), Redis 전부 동일 인스턴스 |
+| 설치 위치 | React(FE), Spring Boot(BE), MySQL(DB) (FE & BE 인스턴스 1, DB 인스턴스 1)|
 | 배포 방식 | GitHub → EC2 직접 clone → 수동 빌드 & 실행 (로컬 빌드 아님) |
 | 자동화 수준 | CI/CD 미도입 상태, 모든 단계 수동 진행 |
 
