@@ -60,7 +60,8 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 
 
 ### 수작업 배포 아키텍처 다이어그램
-![image](https://github.com/user-attachments/assets/13dd9e5b-9083-411d-8f5c-93b51bc56e12)
+![image](https://github.com/user-attachments/assets/c3a802c5-a1ce-49a4-9f53-a71b444a758b)
+
 
 #### AWS 예상 비용
 ##### 예상비용: 16.96달러(30일기준), 2만4천원 
