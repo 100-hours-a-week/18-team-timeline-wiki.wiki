@@ -222,7 +222,7 @@ FLUSH PRIVILEGES;
 | 항목 | 내용 |
 |------|------|
 | 담당자 | cinnamon, ian.ryu, eric.hwang |
-| 사용 도구 | Git, Python 3.11, pip, virtualenv, systemd |
+| 사용 도구 | Git, Python 3.11, pip, poetry |
 | 배포 위치 | `/home/18_tamnara/ai/` |
 | 예상 소요 시간 | 약 3~4분 |
 
@@ -253,10 +253,6 @@ sudo apt install python3-venv -y
 # 홈 디렉토리 이동
 cd ~
 
-# ai 디렉토리 만들기
-mkdir ai
-cd ai
-
 # GitHub에서 코드 clone
 git clone https://github.com/<your-username>/<your-ai-repo>.git .
 
@@ -269,44 +265,6 @@ source venv/bin/activate
 # 라이브러리 설치
 pip install --upgrade pip
 pip install -r requirements.txt
-
-```
-- 시스템 서비스 등록 (systemd)
-서버 재부팅 후에도 자동으로 FastAPI가 돌아가도록 한다.
-
-```bash
-sudo vim /etc/systemd/system/ai.service
-```
-
-- ai.service 내용 예시
-```bash
-[Unit]
-Description=FastAPI AI Server
-After=network.target
-
-[Service]
-User=<your-username>
-WorkingDirectory=/home/<your-username>/ai
-Environment="PATH=/home/<your-username>/ai/venv/bin"
-ExecStart=/home/<your-username>/ai/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
-Restart=always
-RestartSec=3
-
-[Install]
-WantedBy=multi-user.target
-
-# systemd 명령어
-# systemd 데몬 리로드
-sudo systemctl daemon-reload
-
-# 서비스 활성화
-sudo systemctl enable ai.service
-
-# 서비스 시작
-sudo systemctl start ai.service
-
-# 서비스 상태 확인
-sudo systemctl status ai.service
 
 ```
 
