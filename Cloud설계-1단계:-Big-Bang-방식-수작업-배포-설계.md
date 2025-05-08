@@ -60,7 +60,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 
 
 ### 수작업 배포 아키텍처 다이어그램
-![image](https://github.com/user-attachments/assets/c3a802c5-a1ce-49a4-9f53-a71b444a758b)
+![image](https://github.com/user-attachments/assets/38c09945-4d10-466d-9ee1-e9ff0bd4de6c)
 
 
 #### AWS 예상 비용
