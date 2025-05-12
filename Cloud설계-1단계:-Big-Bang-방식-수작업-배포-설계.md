@@ -65,7 +65,7 @@ Big Bang 배포는 전체 시스템을 한 번에 배포하여 변경사항을 �
 
 #### AWS 예상 비용
 ##### 예상비용: 16.96달러(30일기준), 2만4천원 
-- EC2: 14.24 | t3.medium , 하루 9시간
+- EC2: 14.24 | t3.large , 하루 9시간
 - CloudWatch: 1.72  | (수집된 데이터 (1 GB), Infrequent Access 로그: 수집된 데이터 (0 GB), CloudWatch Logs로 전송된 표준 로그 (0 GB), CloudWatch Logs로 전송된 Infrequent Access 로그 (1 GB), S3에 전송된 로그: 수집된 데이터 (1 GB),)
 - S3 : 0.1 | (S3 Standard 스토리지 (4 GB 기준 월) DT 인바운드: Internet (0 월별 TB), DT 아웃바운드: Not selected (0 월별 TB))
 - Route53: 0.9 | 호스팅 영역 (1), 호스팅 영역의 추가 레코드 ()
@@ -149,7 +149,16 @@ sudo vim /etc/nginx/nginx.conf
 # 7. Nginx 재시작
 sudo nginx -t
 sudo systemctl reload nginx
+
+# 8. Frontend 재배포
+
+npm run build
+sudo rm -rf /var/www/html/*
+sudo cp -r dist/* /var/www/html/
+sudo systemctl restart nginx
+
 ```
+
 
 
 #### Backend (Spring)
@@ -166,7 +175,7 @@ sudo systemctl reload nginx
 
 ```bash
 # 1. EC2 접속
-ssh -i <your-key.pem> ec2-user@<your-ec2-ip>
+ssh -i <your-key.pem> ubuntu@<your-ec2-ip>
 
 # 2. Java 21 및 Git 설치
 sudo apt update
@@ -179,13 +188,20 @@ git clone --branch develop https://github.com/ 18-team-timeline-be.git
 # 4. 프로젝트 빌드
 ./gradlew clean build
 
-# 5. 새로운 JAR 파일 교체
+# 5. export 정보
+export JDISCORD_WEBHOOK_URL=
+export JWT_SECRET_CODE=
+export KAKAO_CLIENT_ID=
+export KAKAO_REDIRECT_URI=
+export AI_API_SERVER=
+
+# 6. 새로운 JAR 파일 교체
 cd build/libs
 java -jar backend-0.0.1-SNAPSHOT.jar
 or 백그라운드 실행
 nohup java -jar backend-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
 
-# 6. 서버 상태 확인
+# 7. 서버 상태 확인
 ps -ef | grep java
 ss -tuln | grep 8080
 curl localhost:8080
@@ -208,7 +224,7 @@ sudo systemctl restart mysql
 MySQL 접속 및 DB, 계정 생성
 sudo mysql -u root
 CREATE DATABASE tamnara CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'spring'@'%' IDENTIFIED BY 'spring123!';
+CREATE USER '****'@'%' IDENTIFIED BY '******';
 GRANT ALL PRIVILEGES ON tamnara.* TO 'spring'@'%';
 FLUSH PRIVILEGES;
 
