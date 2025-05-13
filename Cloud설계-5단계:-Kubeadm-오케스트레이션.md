@@ -45,7 +45,10 @@ React + Nginx 프론트엔드, Spring Boot 백엔드, Jenkins, Scouter, Grafana 
 
 ## 구성도 및 기술 명세
 
+
 ## Kubeadm 클러스터 아키텍처 다이어그램
+<img width="607" alt="스크린샷 2025-05-13 13 03 36" src="https://github.com/user-attachments/assets/17c39f3d-0bde-426a-a546-0fe6cba46a4f" />
+
 
 ## 오케스트레이션 설계 설명
 
