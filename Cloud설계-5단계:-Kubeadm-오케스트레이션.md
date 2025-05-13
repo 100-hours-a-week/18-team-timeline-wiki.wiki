@@ -44,7 +44,18 @@ React + Nginx 프론트엔드, Spring Boot 백엔드, Jenkins, Scouter, Grafana 
 
 
 ## 구성도 및 기술 명세
+해당 아키텍처는 AWS Cloud 내에 퍼블릭 서브넷과 프라이빗 서브넷을 분리하여 구성한 Kubeadm 기반 Kubernetes 클러스터로, CI/CD 자동화, 고가용성, 보안, 모니터링 체계를 함께 구현하고 있습니다. 
 
+### 퍼블릭 서브넷
+- Jenkins EC2: GitHub Actions와 통합되어 이미지 빌드 및 Amazon ECR 푸시 수행
+- Grafana EC2: Prometheus 메트릭을 시각화하는 모니터링 대시보드 제공
+- NAT Gateway: 프라이빗 서브넷에서 외부 인터넷으로 나가는 트래픽을 지원
+
+### 프라이빗 서브넷
+- Master Node (1개): kube-apiserver, controller-manager, scheduler, etcd 등 Control Plane 구성
+- Worker Node #1: FE(React)
+- Worker Node #2: BE(SpringBoot)
+- Amazon RDS (MySQL): 모든 서비스에서 접근 가능한 공통 데이터베이스, 고가용성 구성
 
 ## Kubeadm 클러스터 아키텍처 다이어그램
 <img width="607" alt="스크린샷 2025-05-13 13 03 36" src="https://github.com/user-attachments/assets/17c39f3d-0bde-426a-a546-0fe6cba46a4f" />
@@ -52,4 +63,54 @@ React + Nginx 프론트엔드, Spring Boot 백엔드, Jenkins, Scouter, Grafana 
 
 ## 오케스트레이션 설계 설명
 
+### Kubeadm 도입 목적 및 기대 효과
+
+항목 | 설명
+-- | --
+확장성 | HPA 및 Metrics Server 기반 수평 확장 지원 (CPU 60% 이상 시 자동 확장)
+가용성 | 워커 노드 장애 시 파드 자동 재스케줄링 및 서비스 연속성 보장
+운영 편의성 | Helm Chart와 ArgoCD를 통한 GitOps 자동화 배포 구성
+모니터링 | Prometheus & Grafana 연동으로 메트릭 수집 및 시각화
+보안성 | 퍼블릭-프라이빗 서브넷 분리, NAT Gateway 및 IAM을 통한 통신 제한
+
+### 오케스트레이션 세부 전략
+- 디플로이먼트 단위: FE, BE 등의 모듈들은 각기 다른 Deployment로 구성
+- 배포 전략: GitHub Actions → ECR → Jenkins(CD) → Kubernetes (Helm chart 기반 배포 자동화)
+
 ## 구체적인 설정 명세
+
+```bash
+kubeadm 주요 명령어
+
+kubeadm init --pod-network-cidr=192.168.0.0/16
+kubeadm join <MASTER_IP>:6443 --token <TOKEN> --discovery-token-ca-cert-hash sha256:<HASH>
+
+```
+
+```bash
+배포 YAML 예시 (Backend)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: be-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: springboot-app
+        image: myrepo/backend:1.0.0
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DB_HOST
+          value: my-rds-instance.rds.amazonaws.com
+```
