@@ -4,7 +4,6 @@
 
 > - [클라우드 인프라 스트럭처](#클라우드-인프라-스트럭처)
 > - [Kubernetes 아키텍처 다이어그램](#kubernetes-아키텍처-다이어그램)
-> - [설계 상세 설명 및 타당성 보고서](#설계-상세-설명-및-타당성-보고서)
 > - [Kubernetes 리소스 명세서](#kubernetes-리소스-명세서)
 
 ## 클라우드 인프라 스트럭처
@@ -132,22 +131,273 @@ ECR 등 AWS 서비스와의 원활한 통합으로 모니터링, 로깅, 배포�
 전환은 서비스의 확장성, 민첩성, 안정성을 크게 향상시켰고, EKS 도입을 통해 운영 부담을 줄여 개발 생산성을
 높이는 효과를 얻었다
 
-### 1. Prod cluster 설계
-
-#### 1-1. Ingress + Frontend
-
-#### 1-2. backend
-
-#### 1-3. kafka
-
-### 2. Dev + Stage 설계
-
-#### 2-1. dev
-
-#### 2-2. stage
-
-### 3. CD 설계
-
-### 4. HPA + Monitoring 설계
-
 ## Kubernetes 리소스 명세서
+
+본 문서는 Dev, Stage, Prod 환경을 위한 Kubernetes 리소스를 정의하고 각 구성 요소에 대한 간단한 설명을 포함합니다. CD 설계 문서를 기반으로 하며, EKS 환경에서의 실 배포를 가정합니다.
+
+---
+
+## 디렉토리 구조
+
+```bash
+k8s/
+├── dev/
+│   ├── namespace.yaml         # 개발 네임스페이스 정의
+│   ├── deployment.yaml        # dev용 앱 배포 리소스
+│   ├── service.yaml           # ClusterIP 서비스
+│   └── ingress.yaml           # dev 도메인용 Ingress 정의
+├── stage/
+│   ├── namespace.yaml         # 스테이징 네임스페이스 정의
+│   ├── deployment.yaml        # stage용 앱 배포 리소스
+│   ├── service.yaml           # ClusterIP 서비스
+│   └── ingress.yaml           # stage 도메인용 Ingress 정의
+└── prod/
+    ├── namespace.yaml         # 운영 네임스페이스 정의
+    ├── deployment.yaml        # 운영 환경 배포 설정 (replica 증가)
+    ├── service.yaml           # 외부 노출을 위한 LoadBalancer 서비스
+    ├── ingress.yaml           # 실제 서비스 도메인 대응 Ingress
+    ├── hpa.yaml               # HPA 설정 (CPU 기준)
+    └── monitoring.yaml        # Prometheus 모니터링 설정
+```
+
+---
+
+## dev 환경 리소스
+
+### `dev/namespace.yaml`
+
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+```
+
+> 개발용 네임스페이스로 리소스 격리를 위함.
+
+### `dev/deployment.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  namespace: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: my-app-container
+          image: my-app:latest
+          ports:
+            - containerPort: 80
+```
+
+> dev 환경은 테스트 용도이므로 replica 수는 최소화.
+
+### `dev/service.yaml`
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app-service
+  namespace: dev
+spec:
+  selector:
+    app: my-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+```
+
+> 내부 통신용 서비스 정의.
+
+### `dev/ingress.yaml`
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-app-ingress
+  namespace: dev
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: dev.myapp.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: my-app-service
+                port:
+                  number: 80
+```
+
+> 개발 환경에서 사용할 도메인 기반 라우팅.
+
+---
+
+## stage 환경 리소스
+
+(stage는 dev와 거의 동일하되 네임스페이스, 도메인만 변경)
+
+### `stage/namespace.yaml`, `deployment.yaml`, `service.yaml`, `ingress.yaml`
+
+* 네임스페이스: `stage`
+* 도메인: `stage.myapp.example.com`
+* replica 수: 2 (pre-prod 검증 수준)
+
+---
+
+## prod 환경 리소스
+
+### `prod/namespace.yaml`
+
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod
+```
+
+> 운영 리소스를 위한 별도 네임스페이스.
+
+### `prod/deployment.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  namespace: prod
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: my-app-container
+          image: my-app:latest
+          ports:
+            - containerPort: 80
+```
+
+> 운영 환경에 맞게 replica 수 증가 (3개 이상).
+
+### `prod/service.yaml`
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app-service
+  namespace: prod
+spec:
+  selector:
+    app: my-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
+```
+
+> 외부 노출을 위한 서비스, AWS LB 연결 목적.
+
+### `prod/ingress.yaml`
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-app-ingress
+  namespace: prod
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: myapp.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: my-app-service
+                port:
+                  number: 80
+```
+
+> 사용자 접근을 위한 실 서비스 도메인 Ingress.
+
+### `prod/hpa.yaml`
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: my-app-hpa
+  namespace: prod
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: my-app
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
+```
+
+> CPU 사용률 기준 자동 스케일링 설정.
+
+### `prod/monitoring.yaml`
+
+```yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: my-app-monitor
+  namespace: prod
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: my-app
+  endpoints:
+    - port: http
+      interval: 30s
+  namespaceSelector:
+    matchNames:
+      - prod
+```
+
+> Prometheus Operator 기반 모니터링 연동.
+
+---
+
+해당 리소스들은 CD 파이프라인에서 각 환경으로 자동 배포될 수 있도록 GitOps 구조 (예: ArgoCD)와의 연동을 고려해 관리됩니다.
