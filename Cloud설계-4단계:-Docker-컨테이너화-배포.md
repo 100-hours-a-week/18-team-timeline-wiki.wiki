@@ -2,29 +2,31 @@
 
 
 # Docker 컨테이너화 기반 클라우드 배포 설계 보고서
-# 📑 목차
 
-- [1. Docker 도입 전략 설명서](#1-docker-도입-전략-설명서)
-  - [1.1 Docker 도입 결정 및 범위](#11-docker-도입-결정-및-범위)
-  - [1.2 Docker 도입으로 인한 기대 효과](#12-docker-도입으로-인한-기대-효과)
-  - [1.3 Docker 이미지 관리 전략](#13-docker-이미지-관리-전략)
-  - [1.4 기존 배포와 Docker 기반 비교](#14-기존-배포와-docker-기반-비교)
-- [2. 컨테이너 구조 다이어그램 설명](#2-컨테이너-구조-다이어그램-설명)
-  - [2.1 컨테이너 상세](#21-컨테이너-상세)
-- [3. 기술 구성 명세](#3-기술-구성-명세)
-  - [3.1 Dockerfile 예시](#31-dockerfile-예시)
-  - [3.2 Docker Compose(dev 환경)](#32-docker-composedev-환경)
-  - [3.3 컨테이너 리소스 할당 계획](#33-컨테이너-리소스-할당-계획)
-- [4. Prod 배포 전략 (Jenkins + Docker Compose 기반 Rolling Update)](#4-prod-배포-전략-jenkins--docker-compose-기반-rolling-update)
-  - [4.1 배포 방식 개요](#41-배포-방식-개요)
-  - [4.2 Jenkins 기반 자동 Rolling Update 흐름](#42-jenkins-기반-자동-rolling-update-흐름)
-  - [4.3 Rolling Update 방법 (Docker Compose 사용)](#43-rolling-update-방법-docker-compose-사용)
-  - [4.4 dev 환경 DB 운영 방식](#44-dev-환경-db-운영-방식)
-- [5. 모니터링 및 로그 저장 정책](#5-모니터링-및-로그-저장-정책)
-  - [5.1 로그 수집 및 저장 계획](#51-로그-수집-및-저장-계획)
-  - [5.2 로그 수집 방법](#52-로그-수집-방법)
-  - [5.3 기대 효과](#53-기대-효과)
-- [✦ 최종 요약](#-최종-요약)
+## 목차
+
+> - [Docker 도입 전략 설명서](#1-docker-도입-전략-설명서)  
+>   - [Docker 도입 결정 및 범위](#11-docker-도입-결정-및-범위)  
+>   - [Docker 도입으로 인한 기대 효과](#12-docker-도입으로-인한-기대-효과)  
+>   - [Docker 이미지 관리 전략](#13-docker-이미지-관리-전략)  
+>   - [기존 배포와 Docker 기반 비교](#14-기존-배포와-docker-기반-비교)  
+> - [컨테이너 구조 다이어그램 설명](#2-컨테이너-구조-다이어그램-설명)  
+>   - [컨테이너 상세](#21-컨테이너-상세)  
+> - [기술 구성 명세](#3-기술-구성-명세)  
+>   - [Dockerfile 예시](#31-dockerfile-예시)  
+>   - [Docker Compose(dev 환경)](#32-docker-composedev-환경)  
+>   - [컨테이너 리소스 할당 계획](#33-컨테이너-리소스-할당-계획)  
+> - [Prod 배포 전략 (Jenkins + Docker Compose 기반 Rolling Update)](#4-prod-배포-전략-jenkins--docker-compose-기반-rolling-update)  
+>   - [배포 방식 개요](#41-배포-방식-개요)  
+>   - [Jenkins 기반 자동 Rolling Update 흐름](#42-jenkins-기반-자동-rolling-update-흐름)  
+>   - [Rolling Update 방법 (Docker Compose 사용)](#43-rolling-update-방법-docker-compose-사용)  
+>   - [dev 환경 DB 운영 방식](#44-dev-환경-db-운영-방식)  
+> - [모니터링 및 로그 저장 정책](#5-모니터링-및-로그-저장-정책)  
+>   - [로그 수집 및 저장 계획](#51-로그-수집-및-저장-계획)  
+>   - [로그 수집 방법](#52-로그-수집-방법)  
+>   - [기대 효과](#53-기대-효과)  
+> - [✦ 최종 요약](#-최종-요약)  
+
 
 
 ## 1. Docker 도입 전략 설명서
