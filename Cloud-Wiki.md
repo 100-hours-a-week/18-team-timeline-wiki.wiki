@@ -55,6 +55,14 @@
 - 설정 및 스크립트 명세
 - 추가 자료(선택)
 ### [4. Docker 컨테이너화 배포](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud%EC%84%A4%EA%B3%84-4%EB%8B%A8%EA%B3%84:-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)
+1. Docker 도입 전략 수립
+2. 컨테이너 아키텍처 설계
+3. 이미지 관리 및 배포 자동화
+4. 모니터링 및 로그 정책 수립
+제출 항목
+- Docker 기반 인프라 구성도
+- Docker 도입 설명서
+- Dockerfile, Compose, 배포 스크립트 등 명세
 
 ### [5. Kubeadm 오케스트레이션](https://github.com/100-hours-a-week/18-team-timeline-wiki/wiki/Cloud%EC%84%A4%EA%B3%84-5%EB%8B%A8%EA%B3%84:-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 
